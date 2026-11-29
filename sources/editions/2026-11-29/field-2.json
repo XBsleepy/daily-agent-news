@@ -1,0 +1,58 @@
+{
+  "field": "field-2",
+  "date": "2026-11-29",
+  "items": [
+    {
+      "title": "Claude Apps：将生成的 Artifact 安装为桌面应用",
+      "summary": "Anthropic 于 11 月 24 日推出 Mac 和 Windows 的 Artifact 安装功能测试版。应用拥有独立窗口和图标，可以调用 Claude 与连接器，并按用户授权使用通知、快捷键及本地文件等能力。底层 Artifact 更新会同步到应用，为个人和办公 Agent 提供轻量的专用交互界面。",
+      "intro": "从一次性生成的工作成果到持续使用的个人软件，Artifact 正成为 Agent 能力的交付载体。",
+      "detail": "安装不要求用户自行打包或签名；运行时需要登录 Claude Desktop 并联网。默认权限等同浏览器，额外桌面能力及完整计算机访问分别需要授权；应用更新会重新请求权限，组织管理员可控制权限层级。",
+      "findings": "已公开的示例包括文件整理器、图像编辑器、终端辅助工具和系统状态应用；功能面向各订阅层级逐步开放。",
+      "why_it_matters": "适合探索 Personal Agent 自动生成、维护并复用面向单个用户工作流的工具与界面，以及能力扩展时的权限管理。",
+      "published": "2026-11-24",
+      "score": 95,
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "deployment",
+        "safety",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Anthropic 官方发布",
+          "url": "https://claude.com/resources/articles/install-as-app"
+        },
+        {
+          "name": "Claude 帮助中心",
+          "url": "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
+        }
+      ]
+    },
+    {
+      "title": "Thinking Machines Inkling 2 Mini：循环 Transformer 与本地 Agent",
+      "summary": "11 月 20 日发布的开放权重模型采用 26.4B MoE，中间层对每个 token 重复运行三次，整体权重内存约 20GB。官方报告 DeepSWE v1.1 通过率 48.2%，SWE-bench Pro v2 Hard 为 77.9%。可变循环研究模型的无显式思维链任务时长指标从一次循环的 16 秒提高到三次的 37 秒。",
+      "intro": "循环架构尝试在不增加独立参数的情况下提高计算深度，并兼顾端侧 Agent 推理。",
+      "detail": "模型有 3.4B 活跃参数，考虑循环后每 token 对应 5.4B 权重激活量；主体使用 NVFP4、末四层使用 MXFP8。可变循环版本用于分离不同计算深度的效果。",
+      "findings": "增加循环对长上下文及串行推理有帮助，但知识密集型指标并未随之改善。官方展示了离线笔记本运行和工具使用；不同模型的部分基准 Harness 配置并不相同。",
+      "why_it_matters": "为本地 Personal Agent 和前沿模型委派的低成本执行器提供候选，也适合研究隐式推理深度与可观测性。",
+      "published": "2026-11-20",
+      "score": 94,
+      "topics": [
+        "training",
+        "deployment",
+        "personal",
+        "coding",
+        "tool-use",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Thinking Machines Lab 官方发布",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
+        }
+      ]
+    }
+  ]
+}

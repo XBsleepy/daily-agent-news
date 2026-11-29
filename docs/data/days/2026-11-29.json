@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "demo": false,
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T08:30:00+08:00",
+  "fields": [
+    {
+      "id": "field-1",
+      "name": "模型训练与数据"
+    },
+    {
+      "id": "field-2",
+      "name": "Personal Agent"
+    },
+    {
+      "id": "field-3",
+      "name": "Code / Work / Life Agent"
+    },
+    {
+      "id": "field-4",
+      "name": "RSI / AI4AI / 自进化"
+    },
+    {
+      "id": "field-5",
+      "name": "Agent / 后训练"
+    }
+  ],
+  "topic_groups": [
+    {
+      "id": "research",
+      "name": "研究主题"
+    },
+    {
+      "id": "scenario",
+      "name": "应用场景"
+    },
+    {
+      "id": "format",
+      "name": "信息类型"
+    }
+  ],
+  "topics": [
+    {
+      "id": "memory",
+      "name": "长期记忆",
+      "group": "research"
+    },
+    {
+      "id": "skills",
+      "name": "技能学习",
+      "group": "research"
+    },
+    {
+      "id": "self-evolution",
+      "name": "自我进化",
+      "group": "research"
+    },
+    {
+      "id": "continual-learning",
+      "name": "持续学习",
+      "group": "research"
+    },
+    {
+      "id": "tool-use",
+      "name": "工具使用",
+      "group": "research"
+    },
+    {
+      "id": "training",
+      "name": "训练与蒸馏",
+      "group": "research"
+    },
+    {
+      "id": "data-synthesis",
+      "name": "数据合成",
+      "group": "research"
+    },
+    {
+      "id": "environments",
+      "name": "环境构建",
+      "group": "research"
+    },
+    {
+      "id": "evaluation",
+      "name": "评测与验证",
+      "group": "research"
+    },
+    {
+      "id": "safety",
+      "name": "安全与权限",
+      "group": "research"
+    },
+    {
+      "id": "deployment",
+      "name": "运行与部署",
+      "group": "research"
+    },
+    {
+      "id": "personal",
+      "name": "个人助手",
+      "group": "scenario"
+    },
+    {
+      "id": "work",
+      "name": "办公协作",
+      "group": "scenario"
+    },
+    {
+      "id": "coding",
+      "name": "软件工程",
+      "group": "scenario"
+    },
+    {
+      "id": "science",
+      "name": "科研发现",
+      "group": "scenario"
+    },
+    {
+      "id": "benchmark",
+      "name": "评测基准",
+      "group": "format"
+    },
+    {
+      "id": "framework",
+      "name": "方法与框架",
+      "group": "format"
+    },
+    {
+      "id": "product",
+      "name": "产品与产业",
+      "group": "format"
+    }
+  ],
+  "brief": "周末补录：聚焦模型与机器人 Harness 共同进化、软件交付 Agent、可验证训练数据、个人应用生成与本地循环模型。五项进展首次收录于本站，原始发布日为 11 月 20—25 日。",
+  "items": [
+    {
+      "title": "SenseNova-RoboRSI-27B：模型与机器人 Harness 共同进化",
+      "summary": "商汤团队基于执行失败迭代 Harness，再用更新工具采集教师轨迹并训练学生模型。RoboDojo 进度评分从 Preview 的 10.0 提升至 34.7，三轮实验中联合更新均优于单独更新。相同权重迁移至实体机器人后，拾放和堆叠分别成功 6/10 和 9/10 次。",
+      "intro": "11 月 25 日公开的技术报告探索小模型能否自行选择机器人控制方式并根据执行结果纠错。",
+      "detail": "Harness 同时提供 VLA 轨迹和代码控制接口；每轮根据失败或低效动作更新工具，再用教师在新接口下的示范微调 27B 学生。VLA2Agent 从现有演示中抽取末端执行器目标位置，训练模型直接预测精确动作。",
+      "findings": "RoboDojo 结果使用 seed 0、layout 0，评测不提供任务专用技能。加入 VLA2Agent 后，末端位置误差中位数由 119.7 mm 降至 51.6 mm；实体实验未在具身后训练中使用真实机器人数据。",
+      "why_it_matters": "为模型与工具共同演化、失败驱动数据采集和跨仿真器迁移提供可操作范式。可继续研究多随机种子稳定性及 RL 替代教师示范的收益。",
+      "published": "2026-11-25",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "data-synthesis",
+        "tool-use",
+        "environments",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "SenseNova 技术报告",
+          "url": "https://huggingface.co/blog/sensenova/roborsi"
+        },
+        {
+          "name": "开放权重模型卡",
+          "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B"
+        }
+      ],
+      "id": "news-20261129-01"
+    },
+    {
+      "title": "Anthropic Claude Ship：PR 审查、修复和批准的 Agent 工作流",
+      "summary": "11 月 23 日发布的 Claude Ship 将代码审查、PR Steward 和 Claude Approvals 串联起来。Agent 可处理 CI 失败、合并冲突及审查反馈，并依据团队规则决定是否批准 PR。它把 Coding Agent 从代码生成延伸至交付环节，同时保留人工审批边界。",
+      "intro": "Coding Agent 提升编码速度后，审查、反复修复与审批可能成为工程交付瓶颈。",
+      "detail": "Code Review 负责多角度检查及验证发现；PR Steward 处理修复并说明修改及回退方式，但不负责批准或合并；Claude Approvals 按团队策略作批准决策。团队可控制启用范围及需要人工审查的变更。",
+      "findings": "Code Review 已正式可用，后两类 Agent 处于 beta。Anthropic 报告其内部团队在 6 月至 9 月间合并 PR 数超过两倍，同时回退比例降低逾 40%；这是包含代码审查在内的整体流程变化，并非 Ship 单独的因果实验。",
+      "why_it_matters": "提供真实软件交付链作为 Agent 环境的产品范例，可研究 CI、Review 和审批反馈如何形成分阶段训练奖励。",
+      "published": "2026-11-23",
+      "score": 97,
+      "fields": [
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "coding",
+        "work",
+        "tool-use",
+        "deployment",
+        "safety",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Anthropic 官方发布",
+          "url": "https://claude.com/resources/articles/introducing-claude-ship"
+        }
+      ],
+      "id": "news-20261129-02"
+    },
+    {
+      "title": "Certify What You Plant：为合成推理数据验证真实难度",
+      "summary": "研究指出合成逻辑题预设的证明深度不一定等于实际最短证明深度。作者审计八套数据集，发现部分标称深度为 5 的题目仅需约两次特定规则应用，并提出独立可检查的证明证书。混合不同深度与类型的认证数据，在相同数据量下对 Qwen3 0.6B 至 8B 的迁移效果更好。",
+      "intro": "11 月 24 日提交、26 日公开批次中的研究针对程序化合成训练数据存在捷径的问题。",
+      "detail": "在给定推理规则集下计算最短证明、所有证明必须包含的步骤、最小证明数量以及不可缺少的前提。根据已证明的捷径目录构造符合目标结构的问题，并为每道题生成可独立核验的证书。",
+      "findings": "ProofWriter 和 Blocksworld 存在受结构强制的深度；FLDx2 和 ZebraLogic 则出现标称难度与必要推理步骤不一致的现象。训练实验显示混合认证题型优于同规模 FLDx2 式推导数据。",
+      "why_it_matters": "Agent RL 任务合成不能仅按生成轨迹长度设定难度，还应检查最短有效策略、捷径和验证器是否真正约束目标能力。",
+      "published": "2026-11-24",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "topics": [
+        "data-synthesis",
+        "training",
+        "evaluation",
+        "benchmark",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.33303"
+        }
+      ],
+      "id": "news-20261129-03"
+    },
+    {
+      "title": "Claude Apps：将生成的 Artifact 安装为桌面应用",
+      "summary": "Anthropic 于 11 月 24 日推出 Mac 和 Windows 的 Artifact 安装功能测试版。应用拥有独立窗口和图标，可以调用 Claude 与连接器，并按用户授权使用通知、快捷键及本地文件等能力。底层 Artifact 更新会同步到应用，为个人和办公 Agent 提供轻量的专用交互界面。",
+      "intro": "从一次性生成的工作成果到持续使用的个人软件，Artifact 正成为 Agent 能力的交付载体。",
+      "detail": "安装不要求用户自行打包或签名；运行时需要登录 Claude Desktop 并联网。默认权限等同浏览器，额外桌面能力及完整计算机访问分别需要授权；应用更新会重新请求权限，组织管理员可控制权限层级。",
+      "findings": "已公开的示例包括文件整理器、图像编辑器、终端辅助工具和系统状态应用；功能面向各订阅层级逐步开放。",
+      "why_it_matters": "适合探索 Personal Agent 自动生成、维护并复用面向单个用户工作流的工具与界面，以及能力扩展时的权限管理。",
+      "published": "2026-11-24",
+      "score": 95,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "deployment",
+        "safety",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Anthropic 官方发布",
+          "url": "https://claude.com/resources/articles/install-as-app"
+        },
+        {
+          "name": "Claude 帮助中心",
+          "url": "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
+        }
+      ],
+      "id": "news-20261129-04"
+    },
+    {
+      "title": "Thinking Machines Inkling 2 Mini：循环 Transformer 与本地 Agent",
+      "summary": "11 月 20 日发布的开放权重模型采用 26.4B MoE，中间层对每个 token 重复运行三次，整体权重内存约 20GB。官方报告 DeepSWE v1.1 通过率 48.2%，SWE-bench Pro v2 Hard 为 77.9%。可变循环研究模型的无显式思维链任务时长指标从一次循环的 16 秒提高到三次的 37 秒。",
+      "intro": "循环架构尝试在不增加独立参数的情况下提高计算深度，并兼顾端侧 Agent 推理。",
+      "detail": "模型有 3.4B 活跃参数，考虑循环后每 token 对应 5.4B 权重激活量；主体使用 NVFP4、末四层使用 MXFP8。可变循环版本用于分离不同计算深度的效果。",
+      "findings": "增加循环对长上下文及串行推理有帮助，但知识密集型指标并未随之改善。官方展示了离线笔记本运行和工具使用；不同模型的部分基准 Harness 配置并不相同。",
+      "why_it_matters": "为本地 Personal Agent 和前沿模型委派的低成本执行器提供候选，也适合研究隐式推理深度与可观测性。",
+      "published": "2026-11-20",
+      "score": 94,
+      "fields": [
+        "field-1",
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "deployment",
+        "personal",
+        "coding",
+        "tool-use",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Thinking Machines Lab 官方发布",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
+        }
+      ],
+      "id": "news-20261129-05"
+    }
+  ]
+}

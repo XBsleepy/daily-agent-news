@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "demo": false,
-  "date": "2026-11-28",
-  "generated_at": "2026-11-28T08:30:00+08:00",
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T08:30:00+08:00",
   "fields": [
     {
       "id": "field-1",
@@ -131,205 +131,165 @@
       "group": "format"
     }
   ],
-  "brief": "今日主线：科学 Agent 的真实迭代评测、模型自主上下文管理、记忆采用与权重编程的能力边界。周末精选 11 月 26 日公开批次中此前尚未入榜的七项研究，补充子任务委派及知识库自组织。",
+  "brief": "周末补录：聚焦模型与机器人 Harness 共同进化、软件交付 Agent、可验证训练数据、个人应用生成与本地循环模型。五项进展首次收录于本站，原始发布日为 11 月 20—25 日。",
   "items": [
     {
-      "id": "news-20261128-01",
-      "title": "REE：科研 Agent 的开放式研究入学考试",
-      "summary": "REE 从五大科学领域、23 个方向选取 100 项经专家审核的开放式研究问题，要求 Agent 在 12 小时内迭代改进可运行的初始方案。Claude Opus 5.5 和 GPT-6.1 Sol 分别在 86% 和 81% 的任务上超过指定专家方案。两者平均在前两小时便超过基准，最佳方案主要来自对已有专业方法的调整或组合。",
-      "intro": "科研评测需要衡量从可运行基线到更好结果的真实迭代能力。",
-      "detail": "每题给出起始方案，将 Agent 的改进结果与可比条件下的既有专家方案映射到统一分数；研究同时分析执行过程。",
-      "findings": "四个前沿 Agent 参加评测；两款领先系统在五大领域均取得超过指定专家基线的结果。",
-      "why_it_matters": "适合构建以真实研究问题、可运行种子及客观结果为核心的 AutoResearch 环境，进一步研究原创方法发现与已有方法组合的区别。",
-      "published": "2026-11-25",
-      "score": 100,
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.34646"
-        }
-      ],
-      "topics": [
-        "science",
-        "benchmark",
-        "evaluation",
-        "environments"
-      ],
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-4",
-        "field-5"
-      ]
-    },
-    {
-      "id": "news-20261128-02",
-      "title": "NVIDIA NOOA：让模型自主管理上下文",
-      "summary": "NVIDIA 在 NOOA Harness 中提供上下文 API，让模型自行决定何时及如何压缩历史，而不是由外层固定触发。32K 预算下 GPT-6.1 在 OfficeQA Pro v2 上从 21% 升至 56%，Kimi 在取得收益的同时最多减少 41% 输入 token。通过复用编辑后未改变后缀的 KV Cache，每次请求预填充计算量最多减少 15%。",
-      "intro": "长程 Agent 的上下文容量有限，压缩策略直接影响证据保留。",
-      "detail": "在文档研究和机器学习工程任务上，比较模型自主压缩与 Harness 自动压缩，预算从 8K 到 512K；进一步评估推理引擎的缓存编辑支持。",
-      "findings": "不同模型的 API 使用频次与压缩时机差异明显，提示词也会影响行为；缓存优化未带来可测的准确率变化。",
-      "why_it_matters": "值得将上下文操作加入 Agent RL 动作空间，并协同设计模型训练、Harness 和推理服务。",
+      "title": "SenseNova-RoboRSI-27B：模型与机器人 Harness 共同进化",
+      "summary": "商汤团队基于执行失败迭代 Harness，再用更新工具采集教师轨迹并训练学生模型。RoboDojo 进度评分从 Preview 的 10.0 提升至 34.7，三轮实验中联合更新均优于单独更新。相同权重迁移至实体机器人后，拾放和堆叠分别成功 6/10 和 9/10 次。",
+      "intro": "11 月 25 日公开的技术报告探索小模型能否自行选择机器人控制方式并根据执行结果纠错。",
+      "detail": "Harness 同时提供 VLA 轨迹和代码控制接口；每轮根据失败或低效动作更新工具，再用教师在新接口下的示范微调 27B 学生。VLA2Agent 从现有演示中抽取末端执行器目标位置，训练模型直接预测精确动作。",
+      "findings": "RoboDojo 结果使用 seed 0、layout 0，评测不提供任务专用技能。加入 VLA2Agent 后，末端位置误差中位数由 119.7 mm 降至 51.6 mm；实体实验未在具身后训练中使用真实机器人数据。",
+      "why_it_matters": "为模型与工具共同演化、失败驱动数据采集和跨仿真器迁移提供可操作范式。可继续研究多随机种子稳定性及 RL 替代教师示范的收益。",
       "published": "2026-11-25",
       "score": 99,
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.34147"
-        }
-      ],
-      "topics": [
-        "memory",
-        "tool-use",
-        "deployment",
-        "framework",
-        "work"
-      ],
       "fields": [
         "field-1",
-        "field-2",
         "field-3",
-        "field-5"
-      ]
-    },
-    {
-      "id": "news-20261128-03",
-      "title": "TASK Memory：结合文本记忆、激活引导和知识编辑",
-      "summary": "研究发现正确记忆即使已经检索进上下文，也可能被模型忽略、错误应用或与旧版本混淆。TASK 结合文本笔记、可移除知识编辑与激活引导来控制记忆的实际使用。十个模型—数据集组合中的记忆忽略率降至最高 1.5%，邻近事实误用率由 39.2% 降至 7.5%。",
-      "intro": "外部记忆系统不仅要找到正确事实，还要解决模型参数知识与最新记忆之间的冲突。",
-      "detail": "文本保存内容，知识编辑提供模型内寻址，激活向量按查询控制是否采用记忆；三者共享地址但引导向量本身不存储事实。",
-      "findings": "300 条记忆时比 BM25 RAG 高 16.4 个百分点，优势持续至 3000 条；MQuAKE 多跳准确率增加 7.5 个百分点。",
-      "why_it_matters": "适合研究长期 Personal Agent 的记忆采用、版本更新和可撤销知识机制，而非只优化检索准确率。",
-      "published": "2026-11-25",
-      "score": 98,
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.34762"
-        }
-      ],
-      "topics": [
-        "memory",
-        "personal",
-        "continual-learning",
-        "framework"
-      ],
-      "fields": [
-        "field-1",
-        "field-2",
         "field-4",
         "field-5"
-      ]
-    },
-    {
-      "id": "news-20261128-04",
-      "title": "FWSP：确定性前向权重编程及其能力边界",
-      "summary": "FWSP 将此前由 LLM 执行的前向权重编程拆为确定性的探测、定位、算子选择和验证流程。自动算子路由成功率为 83.3%，同工具库的 27B LLM 为 33.3%。研究还展示了前向编辑受限于子空间纠缠及冻结表示范围的情形，为理解直接权重编辑的适用边界提供依据。",
-      "intro": "权重空间编程是否必须依赖 LLM 作为优化器，是判断其自进化价值的重要问题。",
-      "detail": "采用分层算子与配对验证；针对推理模型提出基于协方差白化的 Protected FisherGate，使编辑与常规推理状态正交，并研究结合 LoRA 的补充适配方式。",
-      "findings": "DeepSeek-R1-0528-8B 的单个数学校准补丁在 1K 预算下达到 84.2% HumanEval pass@1；研究跨五类模态、十三个模型检验算子边界。",
-      "why_it_matters": "与此前权重编程研究形成互补，提示 RSI 需要区分可代数化编辑、需要梯度的适配以及真正的自主算法发现。",
-      "published": "2026-11-25",
-      "score": 97,
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.34612"
-        }
       ],
       "topics": [
         "self-evolution",
         "training",
+        "data-synthesis",
+        "tool-use",
+        "environments",
+        "evaluation",
         "framework"
       ],
-      "fields": [
-        "field-1",
-        "field-4",
-        "field-5"
-      ]
-    },
-    {
-      "id": "news-20261128-05",
-      "title": "Partial Routing：从历史轨迹学习子任务委派",
-      "summary": "Partial Routing 从强弱模型的既有执行轨迹提取反复出现的子任务，并估计各模型在这些子任务上的质量和成本。执行时由前沿模型动态决定是否委派，无需训练任一模型。在留出的 ViBench 任务上得分由 70.2 提至 78.5 且成本降低 19%，Terminal-Bench 4.0 通过率由 54% 提至 61%。",
-      "intro": "整任务路由忽略了复杂工作流中简单和困难步骤混合的现象。",
-      "detail": "通过过去运行提取任务分解和委派指导，以参数控制委派范围；主模型在执行期间保留决策权。",
-      "findings": "在只提供子任务分解而不使用辅助模型的实验中，两项基准成本也有下降，Terminal-Bench 通过率提高。",
-      "why_it_matters": "值得研究以实际轨迹为种子的委派策略、跨任务泛化和能力—成本联合优化。",
-      "published": "2026-11-24",
-      "score": 96,
       "sources": [
         {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.33402"
+          "name": "SenseNova 技术报告",
+          "url": "https://huggingface.co/blog/sensenova/roborsi"
+        },
+        {
+          "name": "开放权重模型卡",
+          "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B"
         }
+      ],
+      "id": "news-20261129-01"
+    },
+    {
+      "title": "Anthropic Claude Ship：PR 审查、修复和批准的 Agent 工作流",
+      "summary": "11 月 23 日发布的 Claude Ship 将代码审查、PR Steward 和 Claude Approvals 串联起来。Agent 可处理 CI 失败、合并冲突及审查反馈，并依据团队规则决定是否批准 PR。它把 Coding Agent 从代码生成延伸至交付环节，同时保留人工审批边界。",
+      "intro": "Coding Agent 提升编码速度后，审查、反复修复与审批可能成为工程交付瓶颈。",
+      "detail": "Code Review 负责多角度检查及验证发现；PR Steward 处理修复并说明修改及回退方式，但不负责批准或合并；Claude Approvals 按团队策略作批准决策。团队可控制启用范围及需要人工审查的变更。",
+      "findings": "Code Review 已正式可用，后两类 Agent 处于 beta。Anthropic 报告其内部团队在 6 月至 9 月间合并 PR 数超过两倍，同时回退比例降低逾 40%；这是包含代码审查在内的整体流程变化，并非 Ship 单独的因果实验。",
+      "why_it_matters": "提供真实软件交付链作为 Agent 环境的产品范例，可研究 CI、Review 和审批反馈如何形成分阶段训练奖励。",
+      "published": "2026-11-23",
+      "score": 97,
+      "fields": [
+        "field-3",
+        "field-5"
       ],
       "topics": [
         "coding",
+        "work",
         "tool-use",
         "deployment",
-        "framework"
+        "safety",
+        "product"
       ],
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-5"
-      ]
+      "sources": [
+        {
+          "name": "Anthropic 官方发布",
+          "url": "https://claude.com/resources/articles/introducing-claude-ship"
+        }
+      ],
+      "id": "news-20261129-02"
     },
     {
-      "id": "news-20261128-06",
-      "title": "Knowledge-Base Gradient Descent：用问答反馈演化知识库结构",
-      "summary": "该方法以问题和期望答案为学习信号，根据回答错误生成知识库结构修改候选。每轮重建知识库并仅保留降低学习损失的编辑，使图 Schema 或关联文档随任务反馈演化。在研究论文集合上，更新后的结构提升留出合成问题的平均 Answer F1，而在人类问题上图 Schema 提升、知识卡片下降。",
-      "intro": "传统知识库结构通常由人工决定，未必适配实际查询分布。",
-      "detail": "用问答误差诊断结构问题，随机化候选编辑选择并将损失变化表达为选择概率的导数；联合编辑作为单独候选处理交互效应。",
-      "findings": "图 Schema 在每个实验文档上均提高留出合成问题表现，但不同表示在人类问题上的泛化方向不同。",
-      "why_it_matters": "适合研究持久知识库的反馈驱动自组织，以及合成查询分布与真实使用分布之间的差距。",
-      "published": "2026-11-25",
-      "score": 94,
+      "title": "Certify What You Plant：为合成推理数据验证真实难度",
+      "summary": "研究指出合成逻辑题预设的证明深度不一定等于实际最短证明深度。作者审计八套数据集，发现部分标称深度为 5 的题目仅需约两次特定规则应用，并提出独立可检查的证明证书。混合不同深度与类型的认证数据，在相同数据量下对 Qwen3 0.6B 至 8B 的迁移效果更好。",
+      "intro": "11 月 24 日提交、26 日公开批次中的研究针对程序化合成训练数据存在捷径的问题。",
+      "detail": "在给定推理规则集下计算最短证明、所有证明必须包含的步骤、最小证明数量以及不可缺少的前提。根据已证明的捷径目录构造符合目标结构的问题，并为每道题生成可独立核验的证书。",
+      "findings": "ProofWriter 和 Blocksworld 存在受结构强制的深度；FLDx2 和 ZebraLogic 则出现标称难度与必要推理步骤不一致的现象。训练实验显示混合认证题型优于同规模 FLDx2 式推导数据。",
+      "why_it_matters": "Agent RL 任务合成不能仅按生成轨迹长度设定难度，还应检查最短有效策略、捷径和验证器是否真正约束目标能力。",
+      "published": "2026-11-24",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "topics": [
+        "data-synthesis",
+        "training",
+        "evaluation",
+        "benchmark",
+        "framework"
+      ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.34841"
+          "url": "https://arxiv.org/abs/2611.33303"
         }
       ],
-      "topics": [
-        "memory",
-        "self-evolution",
-        "continual-learning",
-        "framework"
+      "id": "news-20261129-03"
+    },
+    {
+      "title": "Claude Apps：将生成的 Artifact 安装为桌面应用",
+      "summary": "Anthropic 于 11 月 24 日推出 Mac 和 Windows 的 Artifact 安装功能测试版。应用拥有独立窗口和图标，可以调用 Claude 与连接器，并按用户授权使用通知、快捷键及本地文件等能力。底层 Artifact 更新会同步到应用，为个人和办公 Agent 提供轻量的专用交互界面。",
+      "intro": "从一次性生成的工作成果到持续使用的个人软件，Artifact 正成为 Agent 能力的交付载体。",
+      "detail": "安装不要求用户自行打包或签名；运行时需要登录 Claude Desktop 并联网。默认权限等同浏览器，额外桌面能力及完整计算机访问分别需要授权；应用更新会重新请求权限，组织管理员可控制权限层级。",
+      "findings": "已公开的示例包括文件整理器、图像编辑器、终端辅助工具和系统状态应用；功能面向各订阅层级逐步开放。",
+      "why_it_matters": "适合探索 Personal Agent 自动生成、维护并复用面向单个用户工作流的工具与界面，以及能力扩展时的权限管理。",
+      "published": "2026-11-24",
+      "score": 95,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
       ],
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "deployment",
+        "safety",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Anthropic 官方发布",
+          "url": "https://claude.com/resources/articles/install-as-app"
+        },
+        {
+          "name": "Claude 帮助中心",
+          "url": "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
+        }
+      ],
+      "id": "news-20261129-04"
+    },
+    {
+      "title": "Thinking Machines Inkling 2 Mini：循环 Transformer 与本地 Agent",
+      "summary": "11 月 20 日发布的开放权重模型采用 26.4B MoE，中间层对每个 token 重复运行三次，整体权重内存约 20GB。官方报告 DeepSWE v1.1 通过率 48.2%，SWE-bench Pro v2 Hard 为 77.9%。可变循环研究模型的无显式思维链任务时长指标从一次循环的 16 秒提高到三次的 37 秒。",
+      "intro": "循环架构尝试在不增加独立参数的情况下提高计算深度，并兼顾端侧 Agent 推理。",
+      "detail": "模型有 3.4B 活跃参数，考虑循环后每 token 对应 5.4B 权重激活量；主体使用 NVFP4、末四层使用 MXFP8。可变循环版本用于分离不同计算深度的效果。",
+      "findings": "增加循环对长上下文及串行推理有帮助，但知识密集型指标并未随之改善。官方展示了离线笔记本运行和工具使用；不同模型的部分基准 Harness 配置并不相同。",
+      "why_it_matters": "为本地 Personal Agent 和前沿模型委派的低成本执行器提供候选，也适合研究隐式推理深度与可观测性。",
+      "published": "2026-11-20",
+      "score": 94,
       "fields": [
         "field-1",
         "field-2",
-        "field-4",
+        "field-3",
         "field-5"
-      ]
-    },
-    {
-      "id": "news-20261128-07",
-      "title": "Puzzling-Bench：带社区验证答案的 23,777 道谜题",
-      "summary": "Puzzling-Bench 从 2014—2026 年 Puzzling Stack Exchange 整理 23,777 道含社区确认答案的谜题，并保留提示、标签与创建日期。九款模型在共享 255 题上的最高准确率为 GPT-6.1 的 74.8%，其中 17 题无人解出。九模型理论最优组合可达 91%，而移除多模态试验中的图片使两款最佳模型分别下降 24 和 35 个百分点。",
-      "intro": "人类构造的谜题可补充标准推理题库，并支持不同解题能力的诊断。",
-      "detail": "采用标准化精确匹配与 LLM Judge 两级评分，三位来自两个模型家族的评判器一致率为 95%—97%；保留时间信息用于训练截止日期后的污染检查。",
-      "findings": "模型失败具有较强相关性，贪心组合中第二名只额外解出一题；254 道题晚于六款受测模型的训练截止日期。",
-      "why_it_matters": "可用于研究人类来源的推理训练数据、多模态推理、提示增益以及多模型协作上限。",
-      "published": "2026-11-25",
-      "score": 92,
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.34331"
-        }
       ],
       "topics": [
-        "evaluation",
-        "data-synthesis",
-        "benchmark"
+        "training",
+        "deployment",
+        "personal",
+        "coding",
+        "tool-use",
+        "product"
       ],
-      "fields": [
-        "field-1",
-        "field-5"
-      ]
+      "sources": [
+        {
+          "name": "Thinking Machines Lab 官方发布",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
+        }
+      ],
+      "id": "news-20261129-05"
     }
   ]
 }

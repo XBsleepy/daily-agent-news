@@ -1,0 +1,35 @@
+{
+  "field": "field-4",
+  "date": "2026-11-29",
+  "items": [
+    {
+      "title": "SenseNova-RoboRSI-27B：模型与机器人 Harness 共同进化",
+      "summary": "商汤团队基于执行失败迭代 Harness，再用更新工具采集教师轨迹并训练学生模型。RoboDojo 进度评分从 Preview 的 10.0 提升至 34.7，三轮实验中联合更新均优于单独更新。相同权重迁移至实体机器人后，拾放和堆叠分别成功 6/10 和 9/10 次。",
+      "intro": "11 月 25 日公开的技术报告探索小模型能否自行选择机器人控制方式并根据执行结果纠错。",
+      "detail": "Harness 同时提供 VLA 轨迹和代码控制接口；每轮根据失败或低效动作更新工具，再用教师在新接口下的示范微调 27B 学生。VLA2Agent 从现有演示中抽取末端执行器目标位置，训练模型直接预测精确动作。",
+      "findings": "RoboDojo 结果使用 seed 0、layout 0，评测不提供任务专用技能。加入 VLA2Agent 后，末端位置误差中位数由 119.7 mm 降至 51.6 mm；实体实验未在具身后训练中使用真实机器人数据。",
+      "why_it_matters": "为模型与工具共同演化、失败驱动数据采集和跨仿真器迁移提供可操作范式。可继续研究多随机种子稳定性及 RL 替代教师示范的收益。",
+      "published": "2026-11-25",
+      "score": 99,
+      "topics": [
+        "self-evolution",
+        "training",
+        "data-synthesis",
+        "tool-use",
+        "environments",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "SenseNova 技术报告",
+          "url": "https://huggingface.co/blog/sensenova/roborsi"
+        },
+        {
+          "name": "开放权重模型卡",
+          "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B"
+        }
+      ]
+    }
+  ]
+}
