@@ -1,0 +1,52 @@
+{
+  "field": "field-2",
+  "date": "2026-11-30",
+  "items": [
+    {
+      "title": "HoMe：面向长期记忆系统的 Harness 自动优化",
+      "summary": "HoMe 将记忆构建、维护、检索与回答的代码、提示词和配置统一纳入迭代搜索。通过会话级记忆版本和执行轨迹定位共性失败，再借助快速测试、自适应采样与记忆复用减少评测成本。ReMe 在两个长期记忆基准上各进行六次正式候选评测后，找到任务表现更好且查询 Token 更少的 Harness。",
+      "intro": "长期个人助手的记忆行为由整套执行框架决定，单纯允许自由编辑并不能保证产生结构性改进。",
+      "detail": "候选可以从任一已评测版本派生，并修改任意组件；通过候选门控鼓励早期结构探索，以会话版本记录和失败执行轨迹辅助定位问题。",
+      "findings": "在 LongMemEval-S 与 BEAM 上验证，完整初始评测之后每个基准仅需六次正式候选评测即可改进原有强基线。",
+      "why_it_matters": "可以把记忆管理当作可测量、可版本化的持续自进化对象，并同时优化任务效果和推理成本。",
+      "published": "2026-11-25",
+      "score": 99,
+      "topics": [
+        "memory",
+        "personal",
+        "self-evolution",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34624"
+        }
+      ]
+    },
+    {
+      "title": "ZeroHero：从零训练不足 50M 参数的专用语言 Agent",
+      "summary": "ZeroHero 使用大模型成功交互轨迹预训练不足 5000 万参数的小型专用 Agent，再使用 PPO 在环境中继续训练。后训练同时利用环境奖励与教师对生成推理的监督。在 WebShop 接近教师表现，并在 Crafter 训练轨迹及 Alfworld-Dialogue 留出任务中超过各自示范教师。",
+      "intro": "研究探索专门的交互环境中是否需要大规模通用预训练模型作为 Agent 策略。",
+      "detail": "每个环境单独收集专家成功轨迹，使用交互历史预测专家响应；PPO 阶段让学生自主交互，并对其动作伴随的语言施加推理对齐监督。",
+      "findings": "Crafter 要理解文本观察并行动，WebShop 要将购物要求转化为查询，Alfworld-Dialogue 要主动澄清后执行家务。不同环境分别训练，不能视为单一通用小模型。",
+      "why_it_matters": "适合研究大模型规划器与廉价领域执行器的分工，以及小模型从交互数据学习专门策略的能力下限。",
+      "published": "2026-11-25",
+      "score": 98,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "personal",
+        "environments",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34635"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "field": "field-1",
+  "date": "2026-11-30",
+  "items": [
+    {
+      "title": "METR：AI 研发能力评测更新与真实环境难度",
+      "summary": "METR 将旧时间跨度评测与更难的 TH2 任务结合，估算时间跨度约每 3.6 个月翻倍。前沿模型在可快速验证的编码和优化任务上表现强劲，但缺少明确反馈时的判断力仍落后于专家。将同等时长任务的环境生命周期成本翻倍，难度惩罚约相当于 Agent 时间跨度减半。",
+      "intro": "11 月 20 日发布的季度评测更新针对传统软件任务趋于饱和和真实科研难以自动评估的问题。",
+      "detail": "新增 TH2 包含 36 项、12 个任务家族，结合多个得分阈值、人工参考与研究者估计；另以项目反应理论构建 METR Capability Index。",
+      "findings": "可验证 TH2 子集的前沿模型估算时间跨度最高约 27 小时；多 Agent 协作在反馈快速且指标明确的任务更有帮助。整体公开前沿能力趋势未显示强烈的加速或减速证据。",
+      "why_it_matters": "研发评测应同时记录环境构建、执行和评分成本，并扩展到弱反馈、开放目标与判断力任务。",
+      "published": "2026-11-20",
+      "score": 100,
+      "topics": [
+        "evaluation",
+        "environments",
+        "science",
+        "coding",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "METR 官方研究",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        }
+      ]
+    },
+    {
+      "title": "ZeroHero：从零训练不足 50M 参数的专用语言 Agent",
+      "summary": "ZeroHero 使用大模型成功交互轨迹预训练不足 5000 万参数的小型专用 Agent，再使用 PPO 在环境中继续训练。后训练同时利用环境奖励与教师对生成推理的监督。在 WebShop 接近教师表现，并在 Crafter 训练轨迹及 Alfworld-Dialogue 留出任务中超过各自示范教师。",
+      "intro": "研究探索专门的交互环境中是否需要大规模通用预训练模型作为 Agent 策略。",
+      "detail": "每个环境单独收集专家成功轨迹，使用交互历史预测专家响应；PPO 阶段让学生自主交互，并对其动作伴随的语言施加推理对齐监督。",
+      "findings": "Crafter 要理解文本观察并行动，WebShop 要将购物要求转化为查询，Alfworld-Dialogue 要主动澄清后执行家务。不同环境分别训练，不能视为单一通用小模型。",
+      "why_it_matters": "适合研究大模型规划器与廉价领域执行器的分工，以及小模型从交互数据学习专门策略的能力下限。",
+      "published": "2026-11-25",
+      "score": 98,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "personal",
+        "environments",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34635"
+        }
+      ]
+    },
+    {
+      "title": "DART：从失败推理轨迹中挖掘多样化后训练数据",
+      "summary": "DART 将错误数学推理轨迹拆成步骤，按位置加权不确定性排序，再针对关键步骤生成多样化替代分支。对 DeepMath-103K 中贪心解码未解出的题目，在相同生成轨迹数量下比独立采样多覆盖 37% 的题目，单条有效轨迹成本降低 30%。用所得数据后训练 Llama-3.1-8B，在六项数学评测设置中的五项获得最高点估计。",
+      "intro": "困难问题中独立采样很难获得通过答案验证器的轨迹，已失败的轨迹也可能包含可利用的正确前缀。",
+      "detail": "依据不确定性选择分支点，利用参考答案引导与元思考生成不同候选，再补全并验证整条推理链。",
+      "findings": "每个恢复题目的估算生成成本与独立 Monte Carlo 采样接近；每条有效轨迹成本下降，评测覆盖 MATH-500 和 AIME。",
+      "why_it_matters": "可探索将分支点定位和失败前缀复用迁移至 Coding Agent 或长程工具调用的训练轨迹合成。",
+      "published": "2026-11-25",
+      "score": 97,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34928"
+        }
+      ]
+    },
+    {
+      "title": "VLA Data Flywheel：失败分布驱动的训练场景生成",
+      "summary": "研究从重建的真实场景出发，插入任务相关实体并按模型失败条件动态分配合成数据额度。五轮训练后，遮挡行人场景中 ReCogDrive 关键阶段无碰撞率由 39.0% 提升至 76.5%，AutoVLA 由 26.1% 提升至 57.9%。真实车辆实验中，未使用实车训练数据的 ReCogDrive 安全通过次数由 1/5 提升至 4/5。",
+      "intro": "目标平台行为要求与已有训练数据不匹配时，可通过构造缺失场景补齐数据。",
+      "detail": "按任务条件和难度建立失败地图，每轮重新评估并向失败率较高的条件分配更多生成配额；在遮挡行人和停车标志让行任务验证。",
+      "findings": "细粒度评测显示提升主要来自提前减速，行人出现之后的制动仍有限；停车线前停车率也有提升，顺序学习时存在性能权衡。",
+      "why_it_matters": "为针对弱点的数据合成、课程调度、配对控制场景以及跨仿真与现实评测提供实例。",
+      "published": "2026-11-25",
+      "score": 96,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "environments",
+        "evaluation",
+        "continual-learning",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34698"
+        }
+      ]
+    },
+    {
+      "title": "Theory Induction：从题目中归纳并合并可复用理论",
+      "summary": "在长度匹配条件下，为 Qwen3-14B 提供适当概率理论使 pass@1 从 37% 提升至 83%，正确解答中位 Token 从 10.2K 减至 6.3K。研究通过植入未公开定理，检验模型能否从训练问题与代码探索中自主归纳理论。在经典问题族上，合并多份不完整理论笔记恢复了理想理论 61% 的收益，优于最佳单份笔记的 47%。",
+      "intro": "研究将理论的价值定义为对后续求解能力和推理成本的改善，而不是笔记文本本身的完整程度。",
+      "detail": "控制上下文长度并比较理论与示例，使用定制概率问题族分离归纳和知识回忆；强模型探索训练题、撰写理论，再合并多份独立笔记。",
+      "findings": "在三个植入理论的问题族上，归纳恢复的收益分别为 60%、48% 和接近零；求解预算增加时，显式理论的增益减小。",
+      "why_it_matters": "可以将可执行实验、经验抽象、多 Agent 知识合并及留出任务验证连接成科研 Skill 学习闭环。",
+      "published": "2026-11-25",
+      "score": 95,
+      "topics": [
+        "skills",
+        "self-evolution",
+        "science",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34751"
+        }
+      ]
+    },
+    {
+      "title": "Distillation Repair：定向修复蒸馏模型的可信度退化",
+      "summary": "研究使用近端 Bregman 响应函数定向修复知识蒸馏产生的可信度退化，不必访问原始蒸馏语料。以替代数据估计曲率，并引入基于优势比的偏好监督，约束对学生模型的修改。实验报告可信度退化最高改善 8%，Perplexity 指标的变化幅度不足 1%。",
+      "intro": "压缩后学生模型可能保留主要下游能力却在可信度指标上退化，直接偏好优化也可能改变教师传递的能力。",
+      "detail": "使用替代数据估计近端 Bregman 响应函数所需曲率，结合正负偏好回答的优势比目标实施局部修复。",
+      "findings": "研究在预训练及后训练蒸馏模型中评估定向行为修复与下游表现保持情况。",
+      "why_it_matters": "为低成本 Agent 执行模型的回归修复提供一条不必重新蒸馏的研究路线。",
+      "published": "2026-11-25",
+      "score": 93,
+      "topics": [
+        "training",
+        "evaluation",
+        "safety",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34831"
+        }
+      ]
+    }
+  ]
+}

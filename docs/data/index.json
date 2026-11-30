@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "demo": false,
-  "date": "2026-11-29",
-  "generated_at": "2026-11-29T08:30:00+08:00",
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T08:35:09+08:00",
   "fields": [
     {
       "id": "field-1",
@@ -131,17 +131,17 @@
       "group": "format"
     }
   ],
-  "brief": "周末补录：聚焦模型与机器人 Harness 共同进化、软件交付 Agent、可验证训练数据、个人应用生成与本地循环模型。五项进展首次收录于本站，原始发布日为 11 月 20—25 日。",
+  "brief": "近期研究补录：重点关注 AI 研发能力评测、记忆 Harness 自进化、小型专用 Agent、失败轨迹数据挖掘与场景生成。七项进展首次收录，原始日期为 11 月 20—25 日。",
   "items": [
     {
-      "title": "SenseNova-RoboRSI-27B：模型与机器人 Harness 共同进化",
-      "summary": "商汤团队基于执行失败迭代 Harness，再用更新工具采集教师轨迹并训练学生模型。RoboDojo 进度评分从 Preview 的 10.0 提升至 34.7，三轮实验中联合更新均优于单独更新。相同权重迁移至实体机器人后，拾放和堆叠分别成功 6/10 和 9/10 次。",
-      "intro": "11 月 25 日公开的技术报告探索小模型能否自行选择机器人控制方式并根据执行结果纠错。",
-      "detail": "Harness 同时提供 VLA 轨迹和代码控制接口；每轮根据失败或低效动作更新工具，再用教师在新接口下的示范微调 27B 学生。VLA2Agent 从现有演示中抽取末端执行器目标位置，训练模型直接预测精确动作。",
-      "findings": "RoboDojo 结果使用 seed 0、layout 0，评测不提供任务专用技能。加入 VLA2Agent 后，末端位置误差中位数由 119.7 mm 降至 51.6 mm；实体实验未在具身后训练中使用真实机器人数据。",
-      "why_it_matters": "为模型与工具共同演化、失败驱动数据采集和跨仿真器迁移提供可操作范式。可继续研究多随机种子稳定性及 RL 替代教师示范的收益。",
-      "published": "2026-11-25",
-      "score": 99,
+      "title": "METR：AI 研发能力评测更新与真实环境难度",
+      "summary": "METR 将旧时间跨度评测与更难的 TH2 任务结合，估算时间跨度约每 3.6 个月翻倍。前沿模型在可快速验证的编码和优化任务上表现强劲，但缺少明确反馈时的判断力仍落后于专家。将同等时长任务的环境生命周期成本翻倍，难度惩罚约相当于 Agent 时间跨度减半。",
+      "intro": "11 月 20 日发布的季度评测更新针对传统软件任务趋于饱和和真实科研难以自动评估的问题。",
+      "detail": "新增 TH2 包含 36 项、12 个任务家族，结合多个得分阈值、人工参考与研究者估计；另以项目反应理论构建 METR Capability Index。",
+      "findings": "可验证 TH2 子集的前沿模型估算时间跨度最高约 27 小时；多 Agent 协作在反馈快速且指标明确的任务更有帮助。整体公开前沿能力趋势未显示强烈的加速或减速证据。",
+      "why_it_matters": "研发评测应同时记录环境构建、执行和评分成本，并扩展到弱反馈、开放目标与判断力任务。",
+      "published": "2026-11-20",
+      "score": 100,
       "fields": [
         "field-1",
         "field-3",
@@ -149,126 +149,59 @@
         "field-5"
       ],
       "topics": [
-        "self-evolution",
-        "training",
-        "data-synthesis",
-        "tool-use",
+        "evaluation",
         "environments",
-        "evaluation",
-        "framework"
-      ],
-      "sources": [
-        {
-          "name": "SenseNova 技术报告",
-          "url": "https://huggingface.co/blog/sensenova/roborsi"
-        },
-        {
-          "name": "开放权重模型卡",
-          "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B"
-        }
-      ],
-      "id": "news-20261129-01"
-    },
-    {
-      "title": "Anthropic Claude Ship：PR 审查、修复和批准的 Agent 工作流",
-      "summary": "11 月 23 日发布的 Claude Ship 将代码审查、PR Steward 和 Claude Approvals 串联起来。Agent 可处理 CI 失败、合并冲突及审查反馈，并依据团队规则决定是否批准 PR。它把 Coding Agent 从代码生成延伸至交付环节，同时保留人工审批边界。",
-      "intro": "Coding Agent 提升编码速度后，审查、反复修复与审批可能成为工程交付瓶颈。",
-      "detail": "Code Review 负责多角度检查及验证发现；PR Steward 处理修复并说明修改及回退方式，但不负责批准或合并；Claude Approvals 按团队策略作批准决策。团队可控制启用范围及需要人工审查的变更。",
-      "findings": "Code Review 已正式可用，后两类 Agent 处于 beta。Anthropic 报告其内部团队在 6 月至 9 月间合并 PR 数超过两倍，同时回退比例降低逾 40%；这是包含代码审查在内的整体流程变化，并非 Ship 单独的因果实验。",
-      "why_it_matters": "提供真实软件交付链作为 Agent 环境的产品范例，可研究 CI、Review 和审批反馈如何形成分阶段训练奖励。",
-      "published": "2026-11-23",
-      "score": 97,
-      "fields": [
-        "field-3",
-        "field-5"
-      ],
-      "topics": [
+        "science",
         "coding",
-        "work",
-        "tool-use",
-        "deployment",
-        "safety",
-        "product"
+        "benchmark"
       ],
       "sources": [
         {
-          "name": "Anthropic 官方发布",
-          "url": "https://claude.com/resources/articles/introducing-claude-ship"
+          "name": "METR 官方研究",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
         }
       ],
-      "id": "news-20261129-02"
+      "id": "news-20261130-01"
     },
     {
-      "title": "Certify What You Plant：为合成推理数据验证真实难度",
-      "summary": "研究指出合成逻辑题预设的证明深度不一定等于实际最短证明深度。作者审计八套数据集，发现部分标称深度为 5 的题目仅需约两次特定规则应用，并提出独立可检查的证明证书。混合不同深度与类型的认证数据，在相同数据量下对 Qwen3 0.6B 至 8B 的迁移效果更好。",
-      "intro": "11 月 24 日提交、26 日公开批次中的研究针对程序化合成训练数据存在捷径的问题。",
-      "detail": "在给定推理规则集下计算最短证明、所有证明必须包含的步骤、最小证明数量以及不可缺少的前提。根据已证明的捷径目录构造符合目标结构的问题，并为每道题生成可独立核验的证书。",
-      "findings": "ProofWriter 和 Blocksworld 存在受结构强制的深度；FLDx2 和 ZebraLogic 则出现标称难度与必要推理步骤不一致的现象。训练实验显示混合认证题型优于同规模 FLDx2 式推导数据。",
-      "why_it_matters": "Agent RL 任务合成不能仅按生成轨迹长度设定难度，还应检查最短有效策略、捷径和验证器是否真正约束目标能力。",
-      "published": "2026-11-24",
-      "score": 96,
+      "title": "HoMe：面向长期记忆系统的 Harness 自动优化",
+      "summary": "HoMe 将记忆构建、维护、检索与回答的代码、提示词和配置统一纳入迭代搜索。通过会话级记忆版本和执行轨迹定位共性失败，再借助快速测试、自适应采样与记忆复用减少评测成本。ReMe 在两个长期记忆基准上各进行六次正式候选评测后，找到任务表现更好且查询 Token 更少的 Harness。",
+      "intro": "长期个人助手的记忆行为由整套执行框架决定，单纯允许自由编辑并不能保证产生结构性改进。",
+      "detail": "候选可以从任一已评测版本派生，并修改任意组件；通过候选门控鼓励早期结构探索，以会话版本记录和失败执行轨迹辅助定位问题。",
+      "findings": "在 LongMemEval-S 与 BEAM 上验证，完整初始评测之后每个基准仅需六次正式候选评测即可改进原有强基线。",
+      "why_it_matters": "可以把记忆管理当作可测量、可版本化的持续自进化对象，并同时优化任务效果和推理成本。",
+      "published": "2026-11-25",
+      "score": 99,
       "fields": [
-        "field-1",
+        "field-2",
+        "field-3",
+        "field-4",
         "field-5"
       ],
       "topics": [
-        "data-synthesis",
-        "training",
+        "memory",
+        "personal",
+        "self-evolution",
         "evaluation",
-        "benchmark",
         "framework"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.33303"
+          "url": "https://arxiv.org/abs/2611.34624"
         }
       ],
-      "id": "news-20261129-03"
+      "id": "news-20261130-02"
     },
     {
-      "title": "Claude Apps：将生成的 Artifact 安装为桌面应用",
-      "summary": "Anthropic 于 11 月 24 日推出 Mac 和 Windows 的 Artifact 安装功能测试版。应用拥有独立窗口和图标，可以调用 Claude 与连接器，并按用户授权使用通知、快捷键及本地文件等能力。底层 Artifact 更新会同步到应用，为个人和办公 Agent 提供轻量的专用交互界面。",
-      "intro": "从一次性生成的工作成果到持续使用的个人软件，Artifact 正成为 Agent 能力的交付载体。",
-      "detail": "安装不要求用户自行打包或签名；运行时需要登录 Claude Desktop 并联网。默认权限等同浏览器，额外桌面能力及完整计算机访问分别需要授权；应用更新会重新请求权限，组织管理员可控制权限层级。",
-      "findings": "已公开的示例包括文件整理器、图像编辑器、终端辅助工具和系统状态应用；功能面向各订阅层级逐步开放。",
-      "why_it_matters": "适合探索 Personal Agent 自动生成、维护并复用面向单个用户工作流的工具与界面，以及能力扩展时的权限管理。",
-      "published": "2026-11-24",
-      "score": 95,
-      "fields": [
-        "field-2",
-        "field-3",
-        "field-5"
-      ],
-      "topics": [
-        "personal",
-        "work",
-        "tool-use",
-        "deployment",
-        "safety",
-        "product"
-      ],
-      "sources": [
-        {
-          "name": "Anthropic 官方发布",
-          "url": "https://claude.com/resources/articles/install-as-app"
-        },
-        {
-          "name": "Claude 帮助中心",
-          "url": "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
-        }
-      ],
-      "id": "news-20261129-04"
-    },
-    {
-      "title": "Thinking Machines Inkling 2 Mini：循环 Transformer 与本地 Agent",
-      "summary": "11 月 20 日发布的开放权重模型采用 26.4B MoE，中间层对每个 token 重复运行三次，整体权重内存约 20GB。官方报告 DeepSWE v1.1 通过率 48.2%，SWE-bench Pro v2 Hard 为 77.9%。可变循环研究模型的无显式思维链任务时长指标从一次循环的 16 秒提高到三次的 37 秒。",
-      "intro": "循环架构尝试在不增加独立参数的情况下提高计算深度，并兼顾端侧 Agent 推理。",
-      "detail": "模型有 3.4B 活跃参数，考虑循环后每 token 对应 5.4B 权重激活量；主体使用 NVFP4、末四层使用 MXFP8。可变循环版本用于分离不同计算深度的效果。",
-      "findings": "增加循环对长上下文及串行推理有帮助，但知识密集型指标并未随之改善。官方展示了离线笔记本运行和工具使用；不同模型的部分基准 Harness 配置并不相同。",
-      "why_it_matters": "为本地 Personal Agent 和前沿模型委派的低成本执行器提供候选，也适合研究隐式推理深度与可观测性。",
-      "published": "2026-11-20",
-      "score": 94,
+      "title": "ZeroHero：从零训练不足 50M 参数的专用语言 Agent",
+      "summary": "ZeroHero 使用大模型成功交互轨迹预训练不足 5000 万参数的小型专用 Agent，再使用 PPO 在环境中继续训练。后训练同时利用环境奖励与教师对生成推理的监督。在 WebShop 接近教师表现，并在 Crafter 训练轨迹及 Alfworld-Dialogue 留出任务中超过各自示范教师。",
+      "intro": "研究探索专门的交互环境中是否需要大规模通用预训练模型作为 Agent 策略。",
+      "detail": "每个环境单独收集专家成功轨迹，使用交互历史预测专家响应；PPO 阶段让学生自主交互，并对其动作伴随的语言施加推理对齐监督。",
+      "findings": "Crafter 要理解文本观察并行动，WebShop 要将购物要求转化为查询，Alfworld-Dialogue 要主动澄清后执行家务。不同环境分别训练，不能视为单一通用小模型。",
+      "why_it_matters": "适合研究大模型规划器与廉价领域执行器的分工，以及小模型从交互数据学习专门策略的能力下限。",
+      "published": "2026-11-25",
+      "score": 98,
       "fields": [
         "field-1",
         "field-2",
@@ -277,19 +210,131 @@
       ],
       "topics": [
         "training",
-        "deployment",
+        "data-synthesis",
         "personal",
-        "coding",
-        "tool-use",
-        "product"
+        "environments",
+        "framework"
       ],
       "sources": [
         {
-          "name": "Thinking Machines Lab 官方发布",
-          "url": "https://thinkingmachines.ai/news/inkling-2-mini/"
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34635"
         }
       ],
-      "id": "news-20261129-05"
+      "id": "news-20261130-03"
+    },
+    {
+      "title": "DART：从失败推理轨迹中挖掘多样化后训练数据",
+      "summary": "DART 将错误数学推理轨迹拆成步骤，按位置加权不确定性排序，再针对关键步骤生成多样化替代分支。对 DeepMath-103K 中贪心解码未解出的题目，在相同生成轨迹数量下比独立采样多覆盖 37% 的题目，单条有效轨迹成本降低 30%。用所得数据后训练 Llama-3.1-8B，在六项数学评测设置中的五项获得最高点估计。",
+      "intro": "困难问题中独立采样很难获得通过答案验证器的轨迹，已失败的轨迹也可能包含可利用的正确前缀。",
+      "detail": "依据不确定性选择分支点，利用参考答案引导与元思考生成不同候选，再补全并验证整条推理链。",
+      "findings": "每个恢复题目的估算生成成本与独立 Monte Carlo 采样接近；每条有效轨迹成本下降，评测覆盖 MATH-500 和 AIME。",
+      "why_it_matters": "可探索将分支点定位和失败前缀复用迁移至 Coding Agent 或长程工具调用的训练轨迹合成。",
+      "published": "2026-11-25",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34928"
+        }
+      ],
+      "id": "news-20261130-04"
+    },
+    {
+      "title": "VLA Data Flywheel：失败分布驱动的训练场景生成",
+      "summary": "研究从重建的真实场景出发，插入任务相关实体并按模型失败条件动态分配合成数据额度。五轮训练后，遮挡行人场景中 ReCogDrive 关键阶段无碰撞率由 39.0% 提升至 76.5%，AutoVLA 由 26.1% 提升至 57.9%。真实车辆实验中，未使用实车训练数据的 ReCogDrive 安全通过次数由 1/5 提升至 4/5。",
+      "intro": "目标平台行为要求与已有训练数据不匹配时，可通过构造缺失场景补齐数据。",
+      "detail": "按任务条件和难度建立失败地图，每轮重新评估并向失败率较高的条件分配更多生成配额；在遮挡行人和停车标志让行任务验证。",
+      "findings": "细粒度评测显示提升主要来自提前减速，行人出现之后的制动仍有限；停车线前停车率也有提升，顺序学习时存在性能权衡。",
+      "why_it_matters": "为针对弱点的数据合成、课程调度、配对控制场景以及跨仿真与现实评测提供实例。",
+      "published": "2026-11-25",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "environments",
+        "evaluation",
+        "continual-learning",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34698"
+        }
+      ],
+      "id": "news-20261130-05"
+    },
+    {
+      "title": "Theory Induction：从题目中归纳并合并可复用理论",
+      "summary": "在长度匹配条件下，为 Qwen3-14B 提供适当概率理论使 pass@1 从 37% 提升至 83%，正确解答中位 Token 从 10.2K 减至 6.3K。研究通过植入未公开定理，检验模型能否从训练问题与代码探索中自主归纳理论。在经典问题族上，合并多份不完整理论笔记恢复了理想理论 61% 的收益，优于最佳单份笔记的 47%。",
+      "intro": "研究将理论的价值定义为对后续求解能力和推理成本的改善，而不是笔记文本本身的完整程度。",
+      "detail": "控制上下文长度并比较理论与示例，使用定制概率问题族分离归纳和知识回忆；强模型探索训练题、撰写理论，再合并多份独立笔记。",
+      "findings": "在三个植入理论的问题族上，归纳恢复的收益分别为 60%、48% 和接近零；求解预算增加时，显式理论的增益减小。",
+      "why_it_matters": "可以将可执行实验、经验抽象、多 Agent 知识合并及留出任务验证连接成科研 Skill 学习闭环。",
+      "published": "2026-11-25",
+      "score": 95,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "skills",
+        "self-evolution",
+        "science",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34751"
+        }
+      ],
+      "id": "news-20261130-06"
+    },
+    {
+      "title": "Distillation Repair：定向修复蒸馏模型的可信度退化",
+      "summary": "研究使用近端 Bregman 响应函数定向修复知识蒸馏产生的可信度退化，不必访问原始蒸馏语料。以替代数据估计曲率，并引入基于优势比的偏好监督，约束对学生模型的修改。实验报告可信度退化最高改善 8%，Perplexity 指标的变化幅度不足 1%。",
+      "intro": "压缩后学生模型可能保留主要下游能力却在可信度指标上退化，直接偏好优化也可能改变教师传递的能力。",
+      "detail": "使用替代数据估计近端 Bregman 响应函数所需曲率，结合正负偏好回答的优势比目标实施局部修复。",
+      "findings": "研究在预训练及后训练蒸馏模型中评估定向行为修复与下游表现保持情况。",
+      "why_it_matters": "为低成本 Agent 执行模型的回归修复提供一条不必重新蒸馏的研究路线。",
+      "published": "2026-11-25",
+      "score": 93,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "evaluation",
+        "safety",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34831"
+        }
+      ],
+      "id": "news-20261130-07"
     }
   ]
 }
