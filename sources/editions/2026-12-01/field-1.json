@@ -1,0 +1,102 @@
+{
+  "field": "field-1",
+  "date": "2026-12-01",
+  "items": [
+    {
+      "title": "DEAL / SRE：从单次真实用户反馈中持续学习",
+      "summary": "研究构建 DEAL 可执行环境，模拟办公助手和 AI 研发任务连续到达、每项任务仅获得一次用户反馈的部署情形。SRE 从隔离的任务快照扩展探索轨迹，以真实反馈为锚点为额外轨迹赋予自奖励。在 Gemma4-E4B-IT 和 Qwen3.5-9B 上，方法改善部署表现及未见任务泛化，同时保留通用能力。",
+      "intro": "用户不愿重复评估同一个任务的多个尝试，常见的记忆和 Skill 更新也不直接改变模型参数。",
+      "detail": "DEAL 提供相关任务流；SRE 将真实交互与隔离环境中的额外探索分开，利用锚定反馈生成训练信号。作者分析了额外探索的收益何时能够超过自奖励误差。",
+      "findings": "单轨迹 RL 的主要问题是探索不足；两个小模型上的实验显示扩展探索有益。",
+      "why_it_matters": "可将真实反馈、环境快照、轨迹合成和在线后训练连接起来，并研究自奖励噪声与用户反馈成本的权衡。",
+      "published": "2026-11-26",
+      "score": 100,
+      "topics": [
+        "training",
+        "continual-learning",
+        "personal",
+        "work",
+        "science",
+        "environments",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.35765"
+        }
+      ]
+    },
+    {
+      "title": "Maco-RL：多任务混合强化学习训练统一 Agent 策略",
+      "summary": "Maco-RL 在统一策略中混合代码修复、终端操作、办公等任务，无需分别训练专家再蒸馏。配额式异步 Rollout 平衡各领域梯度贡献，三缓冲采样在前沿探索、巩固和历史任务间分配算力。Qwen3.5-27B 在五项基准的综合得分由 43.6 提升至 60.1。",
+      "intro": "异构环境执行耗时差距大，直接混合任务可能导致策略更新失衡与 off-policy 偏差。",
+      "detail": "按领域调度异步轨迹，按掌握程度在三个经验缓冲区分配采样预算，并逐步增加新领域。",
+      "findings": "中间阶段综合分为 54.2，扩展后为 60.1；Qwen3.8-27B 也获得约 5.7 分提升。论文 11 月 26 日更新至 v2。",
+      "why_it_matters": "研究重点可转向跨环境采样配额、梯度平衡、慢任务的策略滞后与持续领域扩展。",
+      "published": "2026-11-25",
+      "score": 98,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "coding",
+        "work",
+        "continual-learning",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34703"
+        }
+      ]
+    },
+    {
+      "title": "Sports Agent：线上失败驱动模型与 Harness 共同进化",
+      "summary": "Sports Agent 将结构化数据推理模型、任务 Harness 和反馈引擎联成闭环，以真实执行失败驱动双侧更新。模型侧合成 SQL 问题并蒸馏轨迹，Harness 侧通过独立审计和回归测试更新提示及 Skill。线上产品事实正确率提高 10.5 个百分点，平均延迟降低 41.3%。",
+      "intro": "赛事、用户查询与数据库结构变化会使固定 Agent 配置逐渐失效。",
+      "detail": "SQL-to-Question 扩展覆盖面，图引导合成聚焦错误类型；轨迹过滤后迭代 SFT，再独立开展 RL。Harness 编辑由真实轨迹触发，经过回放和回归门控。",
+      "findings": "30 轮 Harness 演进令综合评分提升 10.8 分；Qwen3.6-35B-A3B 专用模型在体育问答上超过 Qwen3.8-Max，推理效率约为三倍。",
+      "why_it_matters": "适合研究从真实用户失败到数据合成、模型训练、系统配置更新和线上验证的端到端数据飞轮。",
+      "published": "2026-11-25",
+      "score": 97,
+      "topics": [
+        "self-evolution",
+        "training",
+        "data-synthesis",
+        "work",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.33700"
+        }
+      ]
+    },
+    {
+      "title": "WISER-RL：从单个人类示范到自主机器人策略",
+      "summary": "WISER-RL 用冻结 GPT 控制器在扩散策略动作分歧较大时辅助采集成功经验。离线阶段对冲突经验重新加权，同时通过模仿和优势引导 RL 吸收成功与失败轨迹。最终在线 PPO 后，六项 LIBERO 任务与两项真实机器人任务均达到作者报告的 100% 评测成功率。",
+      "intro": "单示范训练的初始策略可能很少成功，使稀疏奖励 RL 缺乏有效反馈。",
+      "detail": "Wake 阶段由策略不确定性触发教师辅助，Sleep 阶段筛选冲突片段并进行离线学习，最后移除辅助执行在线 PPO。",
+      "findings": "实验对应六项仿真与两项实体任务，证明该组合可以将辅助实践转为自主控制。",
+      "why_it_matters": "可探索同样的按需教师干预、经验重放与学生自主执行在长程软件任务中的应用。",
+      "published": "2026-11-25",
+      "score": 93,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "continual-learning",
+        "environments",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34043"
+        }
+      ]
+    }
+  ]
+}

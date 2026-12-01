@@ -1,0 +1,169 @@
+{
+  "field": "field-3",
+  "date": "2026-12-01",
+  "items": [
+    {
+      "title": "DEAL / SRE：从单次真实用户反馈中持续学习",
+      "summary": "研究构建 DEAL 可执行环境，模拟办公助手和 AI 研发任务连续到达、每项任务仅获得一次用户反馈的部署情形。SRE 从隔离的任务快照扩展探索轨迹，以真实反馈为锚点为额外轨迹赋予自奖励。在 Gemma4-E4B-IT 和 Qwen3.5-9B 上，方法改善部署表现及未见任务泛化，同时保留通用能力。",
+      "intro": "用户不愿重复评估同一个任务的多个尝试，常见的记忆和 Skill 更新也不直接改变模型参数。",
+      "detail": "DEAL 提供相关任务流；SRE 将真实交互与隔离环境中的额外探索分开，利用锚定反馈生成训练信号。作者分析了额外探索的收益何时能够超过自奖励误差。",
+      "findings": "单轨迹 RL 的主要问题是探索不足；两个小模型上的实验显示扩展探索有益。",
+      "why_it_matters": "可将真实反馈、环境快照、轨迹合成和在线后训练连接起来，并研究自奖励噪声与用户反馈成本的权衡。",
+      "published": "2026-11-26",
+      "score": 100,
+      "topics": [
+        "training",
+        "continual-learning",
+        "personal",
+        "work",
+        "science",
+        "environments",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.35765"
+        }
+      ]
+    },
+    {
+      "title": "Self-Regression-Test：给自进化 Skill 增加持久行为契约",
+      "summary": "SRT 从历史轨迹合成结果、过程及负向断言，为每个 Skill 建立版本化回归测试。每次编辑根据检查结果选择提交、修复或回滚，无需改动模型权重。四类进化算子和三个基准上，旧能力保留准确率提高 8.3—11.4 个百分点，适应性损失为 0.8—1.5 个百分点。",
+      "intro": "Agent 更新技能可能破坏原有任务依赖的行为，而总体准确率无法定位具体回归。",
+      "detail": "用缓存输入运行断言，语义结果采用五次投票的 LLM 评审；测试定期刷新，编辑失败可尝试有限修复。",
+      "findings": "默认计算开销约 14%；独立审计 600 次更新的 F1 为 0.90。持久测试相比同预算重新生成测试进一步减少能力侵蚀。",
+      "why_it_matters": "持续学习系统需要版本化行为测试，并同时衡量新任务适应、旧能力保留和测试成本。",
+      "published": "2026-11-27",
+      "score": 99,
+      "topics": [
+        "skills",
+        "self-evolution",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.36802"
+        }
+      ]
+    },
+    {
+      "title": "Maco-RL：多任务混合强化学习训练统一 Agent 策略",
+      "summary": "Maco-RL 在统一策略中混合代码修复、终端操作、办公等任务，无需分别训练专家再蒸馏。配额式异步 Rollout 平衡各领域梯度贡献，三缓冲采样在前沿探索、巩固和历史任务间分配算力。Qwen3.5-27B 在五项基准的综合得分由 43.6 提升至 60.1。",
+      "intro": "异构环境执行耗时差距大，直接混合任务可能导致策略更新失衡与 off-policy 偏差。",
+      "detail": "按领域调度异步轨迹，按掌握程度在三个经验缓冲区分配采样预算，并逐步增加新领域。",
+      "findings": "中间阶段综合分为 54.2，扩展后为 60.1；Qwen3.8-27B 也获得约 5.7 分提升。论文 11 月 26 日更新至 v2。",
+      "why_it_matters": "研究重点可转向跨环境采样配额、梯度平衡、慢任务的策略滞后与持续领域扩展。",
+      "published": "2026-11-25",
+      "score": 98,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "coding",
+        "work",
+        "continual-learning",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.34703"
+        }
+      ]
+    },
+    {
+      "title": "Sports Agent：线上失败驱动模型与 Harness 共同进化",
+      "summary": "Sports Agent 将结构化数据推理模型、任务 Harness 和反馈引擎联成闭环，以真实执行失败驱动双侧更新。模型侧合成 SQL 问题并蒸馏轨迹，Harness 侧通过独立审计和回归测试更新提示及 Skill。线上产品事实正确率提高 10.5 个百分点，平均延迟降低 41.3%。",
+      "intro": "赛事、用户查询与数据库结构变化会使固定 Agent 配置逐渐失效。",
+      "detail": "SQL-to-Question 扩展覆盖面，图引导合成聚焦错误类型；轨迹过滤后迭代 SFT，再独立开展 RL。Harness 编辑由真实轨迹触发，经过回放和回归门控。",
+      "findings": "30 轮 Harness 演进令综合评分提升 10.8 分；Qwen3.6-35B-A3B 专用模型在体育问答上超过 Qwen3.8-Max，推理效率约为三倍。",
+      "why_it_matters": "适合研究从真实用户失败到数据合成、模型训练、系统配置更新和线上验证的端到端数据飞轮。",
+      "published": "2026-11-25",
+      "score": 97,
+      "topics": [
+        "self-evolution",
+        "training",
+        "data-synthesis",
+        "work",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.33700"
+        }
+      ]
+    },
+    {
+      "title": "Google Antigravity：生产级多 Agent 编排的工程经验",
+      "summary": "Google 11 月 30 日披露 Antigravity 的生产工程经验，称超过 10 万名内部员工每天使用该工具与 Gemini 4 构建项目。跨包迁移和跨子系统故障调查推动了 Swarm 的实时轨迹可视化与人工干预设计。Orchestrator 的双向重规划和 Hydrogen 的细粒度推理控制也来自日常使用反馈。",
+      "intro": "真实工程存在跨服务依赖、隐式契约、性能权衡与不完整需求，区别于单一缺陷和预置测试的基准。",
+      "detail": "Swarm UI 通过消息板、Agent 列表和交互轨迹图展示协作状态；开发者可以在运行中检查和引导执行。",
+      "findings": "官方称五周内部复杂任务测试直接影响 Swarm 设计；此次为工程经验披露，不是独立性能评测。",
+      "why_it_matters": "生产级 Agent 评测应覆盖跨模块迁移、协作可观察性、动态重规划与人类介入成本。",
+      "published": "2026-11-30",
+      "score": 96,
+      "topics": [
+        "coding",
+        "deployment",
+        "tool-use",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
+        }
+      ]
+    },
+    {
+      "title": "Reinforcement Building：自动优化防御性代码修复 Harness",
+      "summary": "RB 根据可执行补丁测试结果自动改进 Agent、工具、委派关系和记忆，只有验证表现提升才保留更新。无需修改模型参数，在两个开放权重模型和三个留出基准上，修复成功率提升 8.5—36.1 个百分点。在 Gemma-4-31B 上，达到相同成功率所需训练回合比 RLVR 少约 7.4 倍。",
+      "intro": "不同模型版本的最优执行框架可能不同，手动重新设计成本较高。",
+      "detail": "执行测试为修复任务提供客观反馈；优化器提出框架修改，经独立验证后迭代保留。",
+      "findings": "在 SEC-bench 上，相比 ContraFix 的修复成功率相对提高 21%，表明结构搜索是值得比较的优化对象。",
+      "why_it_matters": "可对比模型权重优化与 Harness 优化的收益、样本效率及跨模型迁移能力。",
+      "published": "2026-11-26",
+      "score": 95,
+      "topics": [
+        "self-evolution",
+        "coding",
+        "safety",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.36559"
+        }
+      ]
+    },
+    {
+      "title": "LEAP：以 Lean 形式化动作集合实现可验证机器人控制",
+      "summary": "LEAP 让语言模型先用 Lean 4 描述满足任务目标、物理规律与机器人约束的可行动作集合，而不是直接给出唯一轨迹。系统根据目标函数选择动作，并在执行前检查其是否满足形式化约束。论文在 RoboDojo、RoboCasa365 和 LIBERO-Pro 上验证这一框架。",
+      "intro": "同一操作目标通常有多种可行运动路径，单轨迹策略往往只能在执行后发现错误。",
+      "detail": "共享物理规则库将任务约束和用户偏好分离，采用精确区间算术与可选 Lean 内核进行验证。",
+      "findings": "验证范围取决于动作集合实际编码的约束，不能替代对观测或物理假设的检查。",
+      "why_it_matters": "为具身 Agent 及科学实验 Agent 提供执行前验证思路，并可探索把形式化判定器接入 RL 环境。",
+      "published": "2026-11-26",
+      "score": 94,
+      "topics": [
+        "tool-use",
+        "evaluation",
+        "science",
+        "environments",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.36564"
+        }
+      ]
+    }
+  ]
+}
