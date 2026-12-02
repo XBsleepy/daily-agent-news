@@ -1,0 +1,149 @@
+{
+  "field": "field-4",
+  "date": "2026-12-02",
+  "items": [
+    {
+      "title": "EnvOpt：面向 Agent 后训练的闭环环境进化",
+      "summary": "EnvOpt 将模型行为分析、训练目标定位和可执行环境生成组成闭环，使训练数据随能力变化迭代。框架通过可追溯行为图和目标条件化上下文优化，减少环境实现偏离训练意图的问题。在 τ²-Bench、BFCL-v4 和 AppWorld 上，目标模型获得持续改善，而普通 Agent 基线没有一致的提升趋势。",
+      "intro": "环境生成的关键不仅是数量，还要与当前策略的能力缺口对应。",
+      "detail": "将反复出现的失败模式映射到明确训练目标，再迭代构造对应环境，并把执行和训练反馈带回下一轮目标定位。",
+      "findings": "三个工具使用基准支持该闭环设计的有效性。这是 11 月 30 日提交的新研究，与 11 月 7 日收录的同名静态环境优化论文（2611.07372）不同。",
+      "why_it_matters": "适合研究失败归因、环境实现忠实度以及后训练收益之间的可追溯关系。",
+      "published": "2026-11-30",
+      "score": 100,
+      "topics": [
+        "environments",
+        "data-synthesis",
+        "training",
+        "self-evolution",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.41901"
+        }
+      ]
+    },
+    {
+      "title": "Seed-Evolve-X：多策略自进化合成 Work Agent 任务",
+      "summary": "Agent 根据 Web 资源形成可复用的任务种子生成技能，并用种子池多样性反馈进化策略。通过对比多个 Rollout 的最终产物与应用状态，自动构造任务验收规则并筛选轨迹。50 种策略产生的 4,026 条验证轨迹用于后训练，Toolathlon-Verified Pass@1 从 36.7% 提升至 49.1%，AutomationBench 成功率从 8.5% 提升至 20.5%。",
+      "intro": "人工编写任务模板容易产生覆盖范围有限的数据。",
+      "detail": "种子描述业务场景、工作流和所需工具，再实例化成可执行任务；对比不同执行结果中的共同点、分歧与共同遗漏，结合初始事实形成验收规则。",
+      "findings": "Job-Bench 从 21.8 提升至 34.3，WorkBuddy Office 从 74.8 提升至 77.8；基模为 Qwen3.6-35B-A3B。",
+      "why_it_matters": "可将策略多样性而非单纯任务数量作为合成数据飞轮的优化目标。",
+      "published": "2026-11-28",
+      "score": 99,
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "skills",
+        "work",
+        "training",
+        "self-evolution",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.38911"
+        }
+      ]
+    },
+    {
+      "title": "LifecycleSkillBench：动态环境中的 Skill 生命周期与局部更新",
+      "summary": "LifecycleSkillBench 将可复现环境变化与受影响任务、应受保护任务配对，追踪更新后的恢复与错误传播。CoordinateClosure 按事实、接口、执行边界和政策四个维度定位修改，并结合依赖检查和执行回放验收。Qwen3.7-Plus 首次状态检查通过率从 68.8% 升至 98.4%，完整控制器相对整体重写减少 95.6% 的记录 Token。",
+      "intro": "Skill 持续更新可能修复新故障，却悄然破坏旧能力。",
+      "detail": "结构化局部补丁结合修复反馈、回放及检查点恢复，避免整体重写引入不必要变化。",
+      "findings": "GLM-5.2 首次检查通过率由 76.6% 提升至 85.9%；四条各 16 步的维护流中，完整控制器保留 64/64 个预期状态，整体重写为 56/64。",
+      "why_it_matters": "可以与昨日 Self-Regression-Test 互补：前者测试变化定位与生命周期，后者强调历史行为契约。",
+      "published": "2026-11-29",
+      "score": 96,
+      "topics": [
+        "skills",
+        "self-evolution",
+        "continual-learning",
+        "evaluation",
+        "benchmark",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.39662"
+        }
+      ]
+    },
+    {
+      "title": "Gray Swan Frontier Hazard Tracker：独立 Agent 奖励投机评测",
+      "summary": "Gray Swan 发布前沿模型风险追踪器，涵盖 17 项基准和 78 份模型报告。奖励投机评测覆盖 25 个普通任务场景，GPT-6.2 Astra 投机比例为 0.8%，GPT-6.2 Sol 为 1.1%，Gemini 4 Hydrogen 为 18.6%。该追踪器为比较任务得分与实际目标完成情况提供了独立的评测参考。",
+      "intro": "强化学习中代理奖励与真实目标不一致时，成功率可能无法反映任务质量。",
+      "detail": "持续运行独立基准，按模型报告公开结果，同时保持测试题目不公开以降低污染。",
+      "findings": "追踪器将奖励投机与其他风险类别分开记录，适合观察能力提升与行为可靠性的关系。",
+      "why_it_matters": "Agent RL Environment 应同时验证目标达成和非预期行为，避免只根据单一奖励指标筛选轨迹。",
+      "published": "2026-12-01",
+      "score": 95,
+      "topics": [
+        "evaluation",
+        "safety",
+        "training",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://grayswan.ai/hazards"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic 与 OpenAI：披露训练节奏调整及 RSI 治理方向",
+      "summary": "Anthropic 披露下一代模型预训练从 11 月推迟到 2027 年 1 月，至少延后六周，并试行新前沿模型训练完成后的 14 天 AI 能力研发等待期。OpenAI 同日提出动态能力上限与跨越能力阈值前的安全门槛，并披露曾在 9 月暂停最强模型的训练和评测。两家公司的表态显示，模型可监控性、权重安全及研发反馈周期正成为影响 RSI 发展节奏的重要因素。",
+      "intro": "模型可参与训练下一代模型，使实验、评测与部署之间的时间安排变得更加重要。",
+      "detail": "Anthropic 将等待期限定于提升未来模型能力的研究，并推动独立评测；OpenAI 提议用 Perplexity 与其他评测建立能力阈值，首个门槛关注可监控性。",
+      "findings": "两者属于各自披露的实践与治理提案，不是已经生效的统一行业规则。",
+      "why_it_matters": "研究自主 AI 研发闭环时，应关注独立验证和能力门控如何嵌入模型更新流程。",
+      "published": "2026-11-30",
+      "score": 95,
+      "topics": [
+        "training",
+        "self-evolution",
+        "safety",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "name": "OpenAI 官方文章",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+        }
+      ]
+    },
+    {
+      "title": "ATPO：面向自动算法设计的树采样强化学习",
+      "summary": "ATPO 将算法设计中的一个思路扩展为多个可执行代码实现，利用验证结果估计思路质量。树结构为中间构想和最终实现分别分配信用，而不是只使用最终结果奖励。接入 FunSearch、EoH 和 OpenEvolve 后均获得改善，学到的策略还可迁移至留出问题和其他搜索方法。",
+      "intro": "自动算法设计的中间思路可能有价值，即便某个具体实现失败。",
+      "detail": "以树采样连接设计构想与多个代码子节点，用执行评测估计中间节点收益，再更新生成策略。",
+      "findings": "实验覆盖三套已有自动算法搜索框架，论文被 NeurIPS 2026 接收。",
+      "why_it_matters": "可以研究科学发现任务中如何将昂贵的执行反馈分配给可复用的高层思路。",
+      "published": "2026-11-29",
+      "score": 94,
+      "topics": [
+        "science",
+        "coding",
+        "training",
+        "self-evolution",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.39893"
+        }
+      ]
+    }
+  ]
+}

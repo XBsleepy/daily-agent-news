@@ -1,0 +1,121 @@
+{
+  "field": "field-2",
+  "date": "2026-12-02",
+  "items": [
+    {
+      "title": "JARVIS-Bench：基于真实长期日常记录的 Personal Agent 评测",
+      "summary": "JARVIS-Bench 使用真实用户连续 28—44 天的多模态自我记录、结构化画像及覆盖八个领域的百题隐式偏好调查。统一评估隐式偏好推理、主动帮助预测、情绪感知及跨领域迁移。对 11 个模型家族的 54 款模型进行五种记忆条件测试后发现，记忆与模型规模均带来收益，但前沿模型仍有明显差距。",
+      "intro": "个人智能评测需要超越单轮事实检索与推荐。",
+      "detail": "以统一事件流组织真实日常记录，并用调查和画像约束合成轨迹扩展；比较从无记忆到终身记忆的五种输入设置。",
+      "findings": "四个任务面可分别揭示偏好、主动性、情绪与迁移能力的差异。",
+      "why_it_matters": "适合研究真实用户长程环境构造，以及主动帮助的时机和隐式偏好学习。",
+      "published": "2026-11-30",
+      "score": 97,
+      "topics": [
+        "memory",
+        "personal",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.40844"
+        }
+      ]
+    },
+    {
+      "title": "MobileLLM-R2：2.5B 端侧 Agent 的全流程训练配方",
+      "summary": "研究指出小模型的 Agent 能力受预训练中已经形成的行为基础制约，后训练难以补足完全缺失的能力。通过影响度选择、跨域桥接数据、SFT 结构对齐和学生轨迹上的教师重写联合优化训练阶段。从零训练的 2.5B 模型仅使用 1.2T 预训练 Token，在受测最高 7.3B 的模型中取得领先结果，SWE-bench Verified 领先 15.3 个百分点。",
+      "intro": "端侧 Agent 的内存与计算预算要求小模型在有限容量内同时支持推理和多轮执行。",
+      "detail": "利用性能反馈递归调整预训练与中期数据配比，用采样收益和 readiness predictor 监测后训练潜力，并适配聊天协议与教师轨迹。",
+      "findings": "论文报告在 AIME 2024、LiveCodeBench 等基准上也取得同组领先表现。",
+      "why_it_matters": "可探索预训练数据构成如何决定小模型的工具调用、长程执行及后训练上限。",
+      "published": "2026-11-29",
+      "score": 96,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "personal",
+        "coding",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.39870"
+        }
+      ]
+    },
+    {
+      "title": "LifecycleSkillBench：动态环境中的 Skill 生命周期与局部更新",
+      "summary": "LifecycleSkillBench 将可复现环境变化与受影响任务、应受保护任务配对，追踪更新后的恢复与错误传播。CoordinateClosure 按事实、接口、执行边界和政策四个维度定位修改，并结合依赖检查和执行回放验收。Qwen3.7-Plus 首次状态检查通过率从 68.8% 升至 98.4%，完整控制器相对整体重写减少 95.6% 的记录 Token。",
+      "intro": "Skill 持续更新可能修复新故障，却悄然破坏旧能力。",
+      "detail": "结构化局部补丁结合修复反馈、回放及检查点恢复，避免整体重写引入不必要变化。",
+      "findings": "GLM-5.2 首次检查通过率由 76.6% 提升至 85.9%；四条各 16 步的维护流中，完整控制器保留 64/64 个预期状态，整体重写为 56/64。",
+      "why_it_matters": "可以与昨日 Self-Regression-Test 互补：前者测试变化定位与生命周期，后者强调历史行为契约。",
+      "published": "2026-11-29",
+      "score": 96,
+      "topics": [
+        "skills",
+        "self-evolution",
+        "continual-learning",
+        "evaluation",
+        "benchmark",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.39662"
+        }
+      ]
+    },
+    {
+      "title": "Vernier：一次联合前向选择长期对话记忆证据",
+      "summary": "Vernier 在冻结检索器之后联合比较候选对话轮次，选择紧凑证据集合并剔除过时或重复信息，无需离线 LLM 构建记忆。实验覆盖五种回答模型与四项最长达 150 万 Token 的基准。在 LongMemEval-S 上较离线记忆构建器至少提高 7.7 个百分点，对比满预算重排序则节约 50%—57% 的 Token。",
+      "intro": "逐条独立检索难以处理时间更新和跨会话证据关系，离线摘要还可能损失细节。",
+      "detail": "单次双向前向传播联合评估候选轮次，用固定阈值控制选择预算，保留原始对话文本。",
+      "findings": "LongMemEval-S/M 上比满预算重排序提升 2.5—2.8 个百分点，且 LongMemEval-S 端到端延迟相当。",
+      "why_it_matters": "适合将原始历史保存与低成本动态上下文选择分离，研究更可靠的 Personal Agent 记忆。",
+      "published": "2026-11-30",
+      "score": 95,
+      "topics": [
+        "memory",
+        "personal",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.40954"
+        }
+      ]
+    },
+    {
+      "title": "Grok Build：Cursor 桌面端与终端 Agent Harness 统一",
+      "summary": "Cursor 与 Grok 的编码产品统一为 Grok Build，桌面端和终端共享改进后的 Cursor Harness，保留第三方模型支持。新 Agents Window 面向大规模并行 Agent 管理，支持共享 Projects、托管应用、SDK、Computer Use 和 SSH Agent。官方报告窗口响应速度提高三倍，终端端还支持动态记忆、子 Agent 直接通信及导入已有会话。",
+      "intro": "Coding Agent 正从单人 IDE 助手扩展到团队共享的工程执行系统。",
+      "detail": "将高负载工作移至独立线程，重构 Agent 窗口；终端运行统一 Harness，使多模型调用、工作流及记忆能够跨入口使用。",
+      "findings": "新窗口于 11 月 30 日进入公开测试，12 月 7 日起协作平台的 @Cursor 标签将改为 @Build。",
+      "why_it_matters": "可观察生产级多 Agent 协作、长程会话状态和跨工具迁移的工程实践。",
+      "published": "2026-11-30",
+      "score": 94,
+      "topics": [
+        "coding",
+        "work",
+        "memory",
+        "tool-use",
+        "deployment",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://grok.com/news/cursor-is-now-grok-build"
+        }
+      ]
+    }
+  ]
+}
