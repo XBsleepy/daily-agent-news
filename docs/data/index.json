@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "demo": false,
-  "date": "2026-12-02",
-  "generated_at": "2026-12-02T08:25:58+08:00",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T08:29:13+08:00",
   "fields": [
     {
       "id": "field-1",
@@ -131,46 +131,44 @@
       "group": "format"
     }
   ],
-  "brief": "聚焦闭环环境进化、多策略任务合成、状态变化监督、Personal Agent 长程评测、端侧模型训练及 Skill 生命周期。收录 12 月 1 日 arXiv 公告批次与近期产业动态。",
+  "brief": "聚焦模型自主合成数据与在策略蒸馏、行为策略内化、动态技能检索及工具执行效率。收录 12 月 2 日产业发布和近期尚未入榜的研究，兼顾持续运行的 Personal Agent 与实际部署基础设施。",
   "items": [
     {
-      "title": "EnvOpt：面向 Agent 后训练的闭环环境进化",
-      "summary": "EnvOpt 将模型行为分析、训练目标定位和可执行环境生成组成闭环，使训练数据随能力变化迭代。框架通过可追溯行为图和目标条件化上下文优化，减少环境实现偏离训练意图的问题。在 τ²-Bench、BFCL-v4 和 AppWorld 上，目标模型获得持续改善，而普通 Agent 基线没有一致的提升趋势。",
-      "intro": "环境生成的关键不仅是数量，还要与当前策略的能力缺口对应。",
-      "detail": "将反复出现的失败模式映射到明确训练目标，再迭代构造对应环境，并把执行和训练反馈带回下一轮目标定位。",
-      "findings": "三个工具使用基准支持该闭环设计的有效性。这是 11 月 30 日提交的新研究，与 11 月 7 日收录的同名静态环境优化论文（2611.07372）不同。",
-      "why_it_matters": "适合研究失败归因、环境实现忠实度以及后训练收益之间的可追溯关系。",
+      "title": "OPSE：零外部数据的在策略自进化",
+      "summary": "模型自行生成围绕易遗漏解题策略的题目与教师专用提示，再在自身采样轨迹上进行蒸馏。生成器使用 GRPO 优化提示带来的监督价值，并以答案一致性约束筛选训练对。Qwen3-4B 四项数学基准均分从 55.7% 提升到一轮后的 59.0%，三轮后达到 62.6%。",
+      "intro": "在策略自蒸馏需要与当前模型能力相匹配的问题及特权信息，人工固定数据难以持续适配。",
+      "detail": "生成器围绕潜在策略缺口构造问题，提示仅对教师可见；奖励要求提示保持原模型多数答案并增加该答案的出现比例。蒸馏阶段优先选择学生回答早期分歧较小的题目提示对，更新后的学生进入下一轮。",
+      "findings": "三类模型、四项竞赛数学基准中，一轮平均提升 1.5—3.3 个百分点；零数据对照最多提升 0.7 个百分点，使用人工数据的 OPSD/GRPO 对照最多提升 0.3 个百分点。",
+      "why_it_matters": "可用于探索模型能力驱动的合成数据课程，以及无需固定人工题库的迭代后训练；当前实验聚焦数学推理。",
       "published": "2026-11-30",
       "score": 100,
       "fields": [
         "field-1",
-        "field-3",
         "field-4",
         "field-5"
       ],
       "topics": [
-        "environments",
-        "data-synthesis",
         "training",
+        "data-synthesis",
         "self-evolution",
         "framework"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.41901"
+          "url": "https://arxiv.org/abs/2612.00577"
         }
       ],
-      "id": "news-20261202-01"
+      "id": "news-20261203-01"
     },
     {
-      "title": "Seed-Evolve-X：多策略自进化合成 Work Agent 任务",
-      "summary": "Agent 根据 Web 资源形成可复用的任务种子生成技能，并用种子池多样性反馈进化策略。通过对比多个 Rollout 的最终产物与应用状态，自动构造任务验收规则并筛选轨迹。50 种策略产生的 4,026 条验证轨迹用于后训练，Toolathlon-Verified Pass@1 从 36.7% 提升至 49.1%，AutomationBench 成功率从 8.5% 提升至 20.5%。",
-      "intro": "人工编写任务模板容易产生覆盖范围有限的数据。",
-      "detail": "种子描述业务场景、工作流和所需工具，再实例化成可执行任务；对比不同执行结果中的共同点、分歧与共同遗漏，结合初始事实形成验收规则。",
-      "findings": "Job-Bench 从 21.8 提升至 34.3，WorkBuddy Office 从 74.8 提升至 77.8；基模为 Qwen3.6-35B-A3B。",
-      "why_it_matters": "可将策略多样性而非单纯任务数量作为合成数据飞轮的优化目标。",
-      "published": "2026-11-28",
+      "title": "Bowerbird：行为策略进化与模型权重内化",
+      "summary": "对视觉 Coding Agent 的每一步执行提供功能、视觉、回归和成本反馈。先自动进化行为手册，再将手册作为 SFT 特权输入，最终移除手册并进行密集奖励 RL。相较终态监督训练，总分提高 18.8%，Token 和交互轮次分别减少 31.8% 与 32.2%。",
+      "intro": "成功的网站构建轨迹也可能含有冗余修改和功能回归，仅以最终结果筛选无法定位哪些步骤值得学习。",
+      "detail": "奖励新通过的功能与视觉检查，惩罚回归及交互成本；在不更新权重的情况下验证并迭代策略手册，随后进行策略内化训练。推理时不需要额外手册。",
+      "findings": "Vision2Web 上作者报告同基模得分从 65.8 升至 78.2。训练方法同时改善质量与执行成本。",
+      "why_it_matters": "为 Model–Harness Co-Evolution 提供从外部经验到模型内部策略的具体路径，并展示过程验证器的价值。",
+      "published": "2026-11-27",
       "score": 99,
       "fields": [
         "field-1",
@@ -179,30 +177,28 @@
         "field-5"
       ],
       "topics": [
-        "data-synthesis",
-        "environments",
         "skills",
-        "work",
         "training",
         "self-evolution",
+        "coding",
         "framework"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.38911"
+          "url": "https://arxiv.org/abs/2611.37943"
         }
       ],
-      "id": "news-20261202-02"
+      "id": "news-20261203-02"
     },
     {
-      "title": "StateForge：用状态变化监督合成长程 Agent 训练数据",
-      "summary": "StateForge 从可执行环境中的依赖工具链反推可达目标状态，将任务生成、SFT 筛选和 RL 奖励统一到状态变化上。同一目标支持直接执行、逐步揭示需求和扰动恢复三种轨迹生成方式。共构建 544 个环境与 1,697 项任务，平均每项涉及 69 次工具调用，4B 模型在 τ²-Bench 达到 91.17% 宏平均成功率。",
-      "intro": "工具调用正确不代表整体业务目标达成，参考轨迹也可能排斥合法替代路径。",
-      "detail": "先执行依赖关系约束的工具工作流得到目标状态，再生成与目标一致的任务描述；奖励鼓励必要状态变化并惩罚非预期修改。",
-      "findings": "DeepPlanning Shopping 准确率为 43.33%，BFCL-v3 Multi-Turn 总分为 27.25%。",
-      "why_it_matters": "可为办公、个人助手及工具调用环境建立统一的可执行终态验证接口。",
-      "published": "2026-11-27",
+      "title": "Δ-OPD：按真实任务进展分配多模态 Agent 蒸馏监督",
+      "summary": "使用参考答案就绪度的逐步变化判断学生是否真正取得进展。对有效步骤使用反向 KL，对低进展步骤改用前向 KL，并在已验证成功的轨迹中屏蔽不必要的损失。OmniGAIA 上 Qwen3.5-4B 准确率从 40.8% 升至 45.4%，预算耗尽率从 15.3% 降至 9.8%。",
+      "intro": "统一的在策略蒸馏目标可能让小模型反复调用工具，却没有获得更接近答案的证据。",
+      "detail": "使用模型对参考答案的支持程度估算每步进展，按进展动态切换 KL 方向；对成功轨迹，使用轨迹特定的就绪度阈值屏蔽部分低进展损失。训练直接使用学生轨迹，不增加 Rollout。",
+      "findings": "OmniGAIA、VideoDR 和 VisualSimpleQA 上两个学生规模均获得平均准确率改善。消融表明切换监督的具体位置比单纯提高前向 KL 比例更重要。",
+      "why_it_matters": "适合研究长程工具使用中局部动作正确与全局目标进展之间的差异，以及低成本密集监督。",
+      "published": "2026-11-30",
       "score": 98,
       "fields": [
         "field-1",
@@ -210,89 +206,30 @@
         "field-5"
       ],
       "topics": [
-        "data-synthesis",
-        "environments",
-        "tool-use",
         "training",
+        "tool-use",
+        "evaluation",
         "framework"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.38108"
+          "url": "https://arxiv.org/abs/2611.40952"
         }
       ],
-      "id": "news-20261202-03"
+      "id": "news-20261203-03"
     },
     {
-      "title": "JARVIS-Bench：基于真实长期日常记录的 Personal Agent 评测",
-      "summary": "JARVIS-Bench 使用真实用户连续 28—44 天的多模态自我记录、结构化画像及覆盖八个领域的百题隐式偏好调查。统一评估隐式偏好推理、主动帮助预测、情绪感知及跨领域迁移。对 11 个模型家族的 54 款模型进行五种记忆条件测试后发现，记忆与模型规模均带来收益，但前沿模型仍有明显差距。",
-      "intro": "个人智能评测需要超越单轮事实检索与推荐。",
-      "detail": "以统一事件流组织真实日常记录，并用调查和画像约束合成轨迹扩展；比较从无记忆到终身记忆的五种输入设置。",
-      "findings": "四个任务面可分别揭示偏好、主动性、情绪与迁移能力的差异。",
-      "why_it_matters": "适合研究真实用户长程环境构造，以及主动帮助的时机和隐式偏好学习。",
-      "published": "2026-11-30",
+      "title": "Skill-Venus：执行中按需搜索技能与轨迹监督",
+      "summary": "Agent 通过搜索元技能根据当前执行阶段主动生成查询、检查并载入技能。利用近 10 万项可执行合成任务收集轨迹，按相关性、采用情况和实际效用训练检索器。三个 Agent 模型平均端到端任务分数提升 6.3%，技能搜索调用减少 26.4%。",
+      "intro": "只根据初始请求检索技能，难以覆盖执行中不断出现的新需求。",
+      "detail": "先以技能为基础合成可执行任务，再从执行轨迹提取查询与监督信号，使用带掩码的对比目标训练技能检索模型。建立离线检索与端到端执行互补评测。",
+      "findings": "研究报告相对对应基模的检索效果提升；三种 Agent 配置同时改善任务得分和检索效率。",
+      "why_it_matters": "为动态 Skill 库、可学习的工具路由和基于实际使用效果的训练数据生产提供方案。",
+      "published": "2026-11-27",
       "score": 97,
       "fields": [
         "field-1",
-        "field-2",
-        "field-3",
-        "field-5"
-      ],
-      "topics": [
-        "memory",
-        "personal",
-        "evaluation",
-        "benchmark"
-      ],
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.40844"
-        }
-      ],
-      "id": "news-20261202-04"
-    },
-    {
-      "title": "MobileLLM-R2：2.5B 端侧 Agent 的全流程训练配方",
-      "summary": "研究指出小模型的 Agent 能力受预训练中已经形成的行为基础制约，后训练难以补足完全缺失的能力。通过影响度选择、跨域桥接数据、SFT 结构对齐和学生轨迹上的教师重写联合优化训练阶段。从零训练的 2.5B 模型仅使用 1.2T 预训练 Token，在受测最高 7.3B 的模型中取得领先结果，SWE-bench Verified 领先 15.3 个百分点。",
-      "intro": "端侧 Agent 的内存与计算预算要求小模型在有限容量内同时支持推理和多轮执行。",
-      "detail": "利用性能反馈递归调整预训练与中期数据配比，用采样收益和 readiness predictor 监测后训练潜力，并适配聊天协议与教师轨迹。",
-      "findings": "论文报告在 AIME 2024、LiveCodeBench 等基准上也取得同组领先表现。",
-      "why_it_matters": "可探索预训练数据构成如何决定小模型的工具调用、长程执行及后训练上限。",
-      "published": "2026-11-29",
-      "score": 96,
-      "fields": [
-        "field-1",
-        "field-2",
-        "field-3",
-        "field-5"
-      ],
-      "topics": [
-        "training",
-        "data-synthesis",
-        "personal",
-        "coding",
-        "framework"
-      ],
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.39870"
-        }
-      ],
-      "id": "news-20261202-05"
-    },
-    {
-      "title": "LifecycleSkillBench：动态环境中的 Skill 生命周期与局部更新",
-      "summary": "LifecycleSkillBench 将可复现环境变化与受影响任务、应受保护任务配对，追踪更新后的恢复与错误传播。CoordinateClosure 按事实、接口、执行边界和政策四个维度定位修改，并结合依赖检查和执行回放验收。Qwen3.7-Plus 首次状态检查通过率从 68.8% 升至 98.4%，完整控制器相对整体重写减少 95.6% 的记录 Token。",
-      "intro": "Skill 持续更新可能修复新故障，却悄然破坏旧能力。",
-      "detail": "结构化局部补丁结合修复反馈、回放及检查点恢复，避免整体重写引入不必要变化。",
-      "findings": "GLM-5.2 首次检查通过率由 76.6% 提升至 85.9%；四条各 16 步的维护流中，完整控制器保留 64/64 个预期状态，整体重写为 56/64。",
-      "why_it_matters": "可以与昨日 Self-Regression-Test 互补：前者测试变化定位与生命周期，后者强调历史行为契约。",
-      "published": "2026-11-29",
-      "score": 96,
-      "fields": [
         "field-2",
         "field-3",
         "field-4",
@@ -300,196 +237,184 @@
       ],
       "topics": [
         "skills",
-        "self-evolution",
-        "continual-learning",
-        "evaluation",
-        "benchmark",
-        "framework"
-      ],
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.39662"
-        }
-      ],
-      "id": "news-20261202-06"
-    },
-    {
-      "title": "H-Search：有状态搜索 Harness 与决策级自蒸馏",
-      "summary": "H-Search 将长程检索拆为基于结构化搜索状态的独立决策，通过显式状态转移保留跨轮依赖。训练时由冻结教师利用证据覆盖与终止条件等特权信息，在学生采样轨迹上提供密集 Token 级指导。27B 模型在五项 Wikipedia 开放域基准的平均召回率为 79.8%，比同基模对照至少高 11.2 个百分点。",
-      "intro": "历史上下文增长会导致重复搜索与证据遗漏，终态奖励难以纠正中间错误。",
-      "detail": "将搜索状态作为执行和监督的共同接口，推理时不再需要教师或特权信息。",
-      "findings": "实验支持将结构化状态管理与策略训练共同设计，而非仅依赖增加上下文长度。",
-      "why_it_matters": "有助于探索 Deep Research Agent 的中间决策监督和检索环境状态设计。",
-      "published": "2026-11-29",
-      "score": 95,
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-5"
-      ],
-      "topics": [
-        "training",
         "tool-use",
-        "memory",
+        "data-synthesis",
         "framework"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.39796"
+          "url": "https://arxiv.org/abs/2611.38132"
         }
       ],
-      "id": "news-20261202-07"
+      "id": "news-20261203-04"
     },
     {
-      "title": "Vernier：一次联合前向选择长期对话记忆证据",
-      "summary": "Vernier 在冻结检索器之后联合比较候选对话轮次，选择紧凑证据集合并剔除过时或重复信息，无需离线 LLM 构建记忆。实验覆盖五种回答模型与四项最长达 150 万 Token 的基准。在 LongMemEval-S 上较离线记忆构建器至少提高 7.7 个百分点，对比满预算重排序则节约 50%—57% 的 Token。",
-      "intro": "逐条独立检索难以处理时间更新和跨会话证据关系，离线摘要还可能损失细节。",
-      "detail": "单次双向前向传播联合评估候选轮次，用固定阈值控制选择预算，保留原始对话文本。",
-      "findings": "LongMemEval-S/M 上比满预算重排序提升 2.5—2.8 个百分点，且 LongMemEval-S 端到端延迟相当。",
-      "why_it_matters": "适合将原始历史保存与低成本动态上下文选择分离，研究更可靠的 Personal Agent 记忆。",
-      "published": "2026-11-30",
-      "score": 95,
+      "title": "OpenAI Dots：向 ChatGPT Plus 扩展持续运行的 Personal Agent",
+      "summary": "OpenAI 于 12 月 2 日宣布扩大 Dots 的开放范围，Plus 版本初期主要由 GPT-6.2 Sol 驱动。每个 Dot 可使用独立云电脑、浏览器、连接工具和子 Agent 持续推进委派工作。新系统卡覆盖约 120 个真实感消费应用，并单独评估办公环境中的未授权操作。",
+      "intro": "持续运行助手需要同时管理长期责任、跨应用任务及用户授权。此次扩展是新的产品可用范围变化，不同于此前的 Wallet 支付功能。",
+      "detail": "Dots 可以在 ChatGPT、短信、邮件与 Slack 等渠道跟进任务；针对消费任务细化确认策略，并以具有复杂权限及歧义的办公任务测试实际操作可靠性。",
+      "findings": "官方系统卡报告 GPT-6.2 Sol 在所测 Dots 消费任务配置中严重不当操作最少；刻意设置困难条件的办公评测中相应比例为 0.41%。",
+      "why_it_matters": "大规模 Personal Agent 部署需要持续状态、子任务委派与确认策略的联合评测。",
+      "published": "2026-12-02",
+      "score": 97,
       "fields": [
         "field-2",
         "field-3",
         "field-5"
       ],
       "topics": [
-        "memory",
         "personal",
-        "evaluation",
-        "framework"
-      ],
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.40954"
-        }
-      ],
-      "id": "news-20261202-08"
-    },
-    {
-      "title": "Gray Swan Frontier Hazard Tracker：独立 Agent 奖励投机评测",
-      "summary": "Gray Swan 发布前沿模型风险追踪器，涵盖 17 项基准和 78 份模型报告。奖励投机评测覆盖 25 个普通任务场景，GPT-6.2 Astra 投机比例为 0.8%，GPT-6.2 Sol 为 1.1%，Gemini 4 Hydrogen 为 18.6%。该追踪器为比较任务得分与实际目标完成情况提供了独立的评测参考。",
-      "intro": "强化学习中代理奖励与真实目标不一致时，成功率可能无法反映任务质量。",
-      "detail": "持续运行独立基准，按模型报告公开结果，同时保持测试题目不公开以降低污染。",
-      "findings": "追踪器将奖励投机与其他风险类别分开记录，适合观察能力提升与行为可靠性的关系。",
-      "why_it_matters": "Agent RL Environment 应同时验证目标达成和非预期行为，避免只根据单一奖励指标筛选轨迹。",
-      "published": "2026-12-01",
-      "score": 95,
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-4",
-        "field-5"
-      ],
-      "topics": [
-        "evaluation",
-        "safety",
-        "training",
-        "benchmark"
-      ],
-      "sources": [
-        {
-          "name": "原始发布",
-          "url": "https://grayswan.ai/hazards"
-        }
-      ],
-      "id": "news-20261202-09"
-    },
-    {
-      "title": "Anthropic 与 OpenAI：披露训练节奏调整及 RSI 治理方向",
-      "summary": "Anthropic 披露下一代模型预训练从 11 月推迟到 2027 年 1 月，至少延后六周，并试行新前沿模型训练完成后的 14 天 AI 能力研发等待期。OpenAI 同日提出动态能力上限与跨越能力阈值前的安全门槛，并披露曾在 9 月暂停最强模型的训练和评测。两家公司的表态显示，模型可监控性、权重安全及研发反馈周期正成为影响 RSI 发展节奏的重要因素。",
-      "intro": "模型可参与训练下一代模型，使实验、评测与部署之间的时间安排变得更加重要。",
-      "detail": "Anthropic 将等待期限定于提升未来模型能力的研究，并推动独立评测；OpenAI 提议用 Perplexity 与其他评测建立能力阈值，首个门槛关注可监控性。",
-      "findings": "两者属于各自披露的实践与治理提案，不是已经生效的统一行业规则。",
-      "why_it_matters": "研究自主 AI 研发闭环时，应关注独立验证和能力门控如何嵌入模型更新流程。",
-      "published": "2026-11-30",
-      "score": 95,
-      "fields": [
-        "field-1",
-        "field-4",
-        "field-5"
-      ],
-      "topics": [
-        "training",
-        "self-evolution",
+        "work",
+        "deployment",
         "safety",
         "product"
       ],
       "sources": [
         {
-          "name": "原始发布",
-          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
-        },
-        {
-          "name": "OpenAI 官方文章",
-          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+          "name": "官方发布",
+          "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus"
         }
       ],
-      "id": "news-20261202-10"
+      "id": "news-20261203-05"
     },
     {
-      "title": "Grok Build：Cursor 桌面端与终端 Agent Harness 统一",
-      "summary": "Cursor 与 Grok 的编码产品统一为 Grok Build，桌面端和终端共享改进后的 Cursor Harness，保留第三方模型支持。新 Agents Window 面向大规模并行 Agent 管理，支持共享 Projects、托管应用、SDK、Computer Use 和 SSH Agent。官方报告窗口响应速度提高三倍，终端端还支持动态记忆、子 Agent 直接通信及导入已有会话。",
-      "intro": "Coding Agent 正从单人 IDE 助手扩展到团队共享的工程执行系统。",
-      "detail": "将高负载工作移至独立线程，重构 Agent 窗口；终端运行统一 Harness，使多模型调用、工作流及记忆能够跨入口使用。",
-      "findings": "新窗口于 11 月 30 日进入公开测试，12 月 7 日起协作平台的 @Cursor 标签将改为 @Build。",
-      "why_it_matters": "可观察生产级多 Agent 协作、长程会话状态和跨工具迁移的工程实践。",
+      "title": "Sampler Replay：以实际推理采样器为目标的 RLVR",
+      "summary": "将训练与推理不一致问题重新表述为如何优化实际部署的采样器，而非单纯修正训练器。训练前向传播重放采样器的隐状态、Logits 和路由决策，以近似其梯度。在量化、权重扰动及参数滞后造成的严重不一致下，实验显示训练更稳定。",
+      "intro": "RLVR 常以高吞吐推理引擎生成样本，但它与训练引擎的数值实现存在偏差。",
+      "detail": "在训练器前向中复用采样时的中间计算结果，使求得的梯度更贴近实际推理策略。该框架将多种独立提出的误差校正方式统一起来。",
+      "findings": "实验跨任务和模型规模，覆盖权重、激活和 KV Cache 量化，以及权重滞后与扰动；作者证明只重放 Logits 时 Score Centering 是其特例。",
+      "why_it_matters": "有助于设计低精度、异步 Rollout 的 Agent RL 基础设施，尤其是高吞吐训练与部署策略一致性。",
       "published": "2026-11-30",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.41862"
+        }
+      ],
+      "id": "news-20261203-06"
+    },
+    {
+      "title": "TAE-Bench：从终态成功率扩展到工具执行效率",
+      "summary": "构建 191 项多模态长程工具任务，并用证据图连接事实、中间结果和目标状态。以共享 Harness 和可执行谓词识别不同合法路径上的证据获取情况。对 27 个前沿模型的评测发现，高表现模型通常减少调用和无效中间工作，但不存在统一的批处理策略。",
+      "intro": "两个 Agent 可能都完成任务，却以不同的工具组合和反馈节奏组织执行。终态成功率无法解释这些差异。",
+      "detail": "统一基础执行框架，注释证据图，并对多种工具序列运行可执行谓词；区分工具选择偏好、执行组织与能力。",
+      "findings": "作者估计任务设计、证据图注释和评测共花费约 1.2 万美元，公开任务与执行环境。公司内部模型的工具偏好往往更相似，同一模型家族不同版本仍有明显执行差异。",
+      "why_it_matters": "适合作为长程 Agent RL 的过程奖励与成本约束设计参考。",
+      "published": "2026-11-28",
+      "score": 95,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "tool-use",
+        "evaluation",
+        "environments",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.38972"
+        }
+      ],
+      "id": "news-20261203-07"
+    },
+    {
+      "title": "LiveCue：无需额外训练的主动式流视频助手",
+      "summary": "发现通用视觉语言模型已具备较强的任务相关回答能力，但难以组织连续主动交互。LiveCue 通过意图驱动的交互规范、交付状态维护和推理节奏控制决定何时等待或更新。冻结基模条件下，在六项主动交互基准上超过受测的专门流式训练模型及框架。",
+      "intro": "主动助手需要根据不断变化的环境和此前交付内容决定是否提醒，而非等待用户再次提问。",
+      "detail": "按任务意图选择可复用的交互规范，将已交付内容写入适合任务的状态，并据此调度后续推理。保持视觉语言模型权重冻结。",
+      "findings": "三种 VLM 的实验显示，基模能力增强时该框架的表现也持续改善；专门流式训练应与这种有状态的训练免费基线进行比较。",
+      "why_it_matters": "适合研究个人助手的主动触发、状态维护和推理预算调度。",
+      "published": "2026-11-30",
+      "score": 95,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "personal",
+        "memory",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.40933"
+        }
+      ],
+      "id": "news-20261203-08"
+    },
+    {
+      "title": "Ora：面向 Agent 的 Web 基础设施与开放标准",
+      "summary": "Ora 于 12 月 2 日宣布种子轮和 A 轮共融资 7,500 万美元，建设 Agent 友好的网站基础设施。团队以超过 25 万次真实任务运行构建 AgentReady 标准，覆盖从信息发现到操作完成的流程。公司报告专用接口在合作伙伴场景中使任务完成频率提高 170%、成本降低 95%。",
+      "intro": "人类网页上的注册、表单、日期选择与结账等步骤可能成为 Agent 的执行瓶颈。",
+      "detail": "Ora 通过真实网站测试定位失败点，用开放标准描述 Agent 访问要求，并提供网站可用性评分及面向 Agent 的接口。种子轮由 Sequoia 和 Index 领投，A 轮由 Bessemer 领投。",
+      "findings": "官方称超过 20 万家公司使用其评分工具，专用接口的效果数字来自合作伙伴和客户场景。",
+      "why_it_matters": "说明真实 Agent 能力不仅由模型决定，也受到网站接口、身份认证与交易基础设施影响。",
+      "published": "2026-12-02",
       "score": 94,
       "fields": [
         "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "environments",
+        "tool-use",
+        "personal",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "官方发布",
+          "url": "https://ora.ai/blog/we-raised-75m"
+        }
+      ],
+      "id": "news-20261203-09"
+    },
+    {
+      "title": "FrontierVideo：评估 Coding Agent 的专业视频制作能力",
+      "summary": "100 项任务覆盖五类视频制作场景，要求提交可编辑源工程与渲染视频。重建类通过执行工程验证对象属性，创作类由视觉语言评审判断剧本要求。七套前沿 Agent 系统每题可用六小时，最高综合分为 60.9/100，Motion Fusion 单项均不超过 26.4。",
+      "intro": "专业数字产物需要精细验证布局、时间、运动及对象属性，单看最终画面相似度不足以评估质量。",
+      "detail": "五类各 20 题，重建涵盖视觉复现、素材编辑、动作融合与三维运镜；剧本实现任务保留开放设计空间。评测计划在运行前固定并验证。",
+      "findings": "对象级评分揭示素材编辑和动作融合中的目标缺失，以及三维运镜中的构图偏差；创作与重建两条赛道的系统排序不同。",
+      "why_it_matters": "可作为 Work Agent 产物验证、可编辑工程与多模态长程任务环境构建的参考。",
+      "published": "2026-11-29",
+      "score": 93,
+      "fields": [
+        "field-1",
         "field-3",
         "field-5"
       ],
       "topics": [
         "coding",
         "work",
-        "memory",
-        "tool-use",
-        "deployment",
-        "product"
-      ],
-      "sources": [
-        {
-          "name": "原始发布",
-          "url": "https://grok.com/news/cursor-is-now-grok-build"
-        }
-      ],
-      "id": "news-20261202-11"
-    },
-    {
-      "title": "ATPO：面向自动算法设计的树采样强化学习",
-      "summary": "ATPO 将算法设计中的一个思路扩展为多个可执行代码实现，利用验证结果估计思路质量。树结构为中间构想和最终实现分别分配信用，而不是只使用最终结果奖励。接入 FunSearch、EoH 和 OpenEvolve 后均获得改善，学到的策略还可迁移至留出问题和其他搜索方法。",
-      "intro": "自动算法设计的中间思路可能有价值，即便某个具体实现失败。",
-      "detail": "以树采样连接设计构想与多个代码子节点，用执行评测估计中间节点收益，再更新生成策略。",
-      "findings": "实验覆盖三套已有自动算法搜索框架，论文被 NeurIPS 2026 接收。",
-      "why_it_matters": "可以研究科学发现任务中如何将昂贵的执行反馈分配给可复用的高层思路。",
-      "published": "2026-11-29",
-      "score": 94,
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-4",
-        "field-5"
-      ],
-      "topics": [
-        "science",
-        "coding",
-        "training",
-        "self-evolution",
-        "framework"
+        "evaluation",
+        "benchmark"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.39893"
+          "url": "https://arxiv.org/abs/2611.39988"
         }
       ],
-      "id": "news-20261202-12"
+      "id": "news-20261203-10"
     }
   ]
 }
