@@ -1,0 +1,52 @@
+{
+  "field": "field-2",
+  "date": "2026-12-04",
+  "items": [
+    {
+      "title": "ShellOrScreen：从电脑现场状态理解 Personal Agent 的隐含意图",
+      "summary": "构建 207 项个人电脑助手任务，用户请求刻意省略可从当前电脑状态推断的信息，测试 Agent 何时操作及如何选择 Shell 或 GUI。15 个受测模型中最高成功率为 Claude Opus 5.5 的 59.9%，13 个模型不足一半。七模型补充实验中，提示并提供现场事实使均值从 37.5% 升至 67.9%，再明确用户意图后达到 82.2%。",
+      "intro": "共享电脑的个人助手不能只执行请求字面含义，还需要理解未写明的共同背景。",
+      "detail": "基准将关键线索置于电脑状态，考察行动选择、时机及界面选择；额外对照分别提供工具选择规则、现场事实及显式意图。",
+      "findings": "两种已发表的 Shell/Screen 选择规则没有明显改善均值，而现场事实和明确意图带来大幅收益。",
+      "why_it_matters": "可将现场感知、隐式意图推断与工具路由拆开评测，为 Personal Agent 构造更加真实的交互任务。",
+      "published": "2026-12-02",
+      "score": 97,
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04217"
+        }
+      ]
+    },
+    {
+      "title": "Google Gemini 4 Live：实时语音与主动视觉 Agent",
+      "summary": "Google 于 12 月 2 日发布 Gemini 4 Live 与 Live Translate，支持可调推理强度、主动视频和超过 70 种语言的实时翻译。Live 首段音频延迟降至 0.39 秒，高推理档 Tau Voice v2 得分由上一代的 65.1% 提升至 79.6%。新能力正在 Gemini Live API、AI Studio 与 Antigravity 等场景推出，支持实时交流期间并行执行多步工具操作。",
+      "intro": "实时助手需要平衡响应速度、复杂任务推理及主动介入时机。",
+      "detail": "通过可调思考强度适配简单对话与复杂工具任务；主动视频根据画面变化决定何时提供帮助，Antigravity 语音模式支持工作进行期间的用户指导。",
+      "findings": "官方报告首段音频延迟比上一代快逾三倍，Live Translate 启动等待由超过三秒降至不足两秒，并增加 2,000 多种预设声音。",
+      "why_it_matters": "为持续感知的 Personal Agent、实时 Coding Agent 和异步工具执行提供新的产品实现参考。",
+      "published": "2026-12-02",
+      "score": 96,
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "deployment",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Google 官方发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "demo": false,
-  "date": "2026-12-03",
-  "generated_at": "2026-12-03T08:29:13+08:00",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T08:30:00+08:00",
   "fields": [
     {
       "id": "field-1",
@@ -131,82 +131,53 @@
       "group": "format"
     }
   ],
-  "brief": "聚焦模型自主合成数据与在策略蒸馏、行为策略内化、动态技能检索及工具执行效率。收录 12 月 2 日产业发布和近期尚未入榜的研究，兼顾持续运行的 Personal Agent 与实际部署基础设施。",
+  "brief": "聚焦反事实状态监督、可执行程序空间的 Harness 进化、持续运行的 RL 基础设施，以及 Personal Agent 的隐含意图理解与实时交互。收录 12 月 3 日 arXiv 公告批次和 12 月 2 日 Google 产品发布，按研究价值降序排列。",
   "items": [
     {
-      "title": "OPSE：零外部数据的在策略自进化",
-      "summary": "模型自行生成围绕易遗漏解题策略的题目与教师专用提示，再在自身采样轨迹上进行蒸馏。生成器使用 GRPO 优化提示带来的监督价值，并以答案一致性约束筛选训练对。Qwen3-4B 四项数学基准均分从 55.7% 提升到一轮后的 59.0%，三轮后达到 62.6%。",
-      "intro": "在策略自蒸馏需要与当前模型能力相匹配的问题及特权信息，人工固定数据难以持续适配。",
-      "detail": "生成器围绕潜在策略缺口构造问题，提示仅对教师可见；奖励要求提示保持原模型多数答案并增加该答案的出现比例。蒸馏阶段优先选择学生回答早期分歧较小的题目提示对，更新后的学生进入下一轮。",
-      "findings": "三类模型、四项竞赛数学基准中，一轮平均提升 1.5—3.3 个百分点；零数据对照最多提升 0.7 个百分点，使用人工数据的 OPSD/GRPO 对照最多提升 0.3 个百分点。",
-      "why_it_matters": "可用于探索模型能力驱动的合成数据课程，以及无需固定人工题库的迭代后训练；当前实验聚焦数学推理。",
-      "published": "2026-11-30",
+      "title": "GPL：反事实屏幕状态驱动 Computer-Use Agent 强化学习",
+      "summary": "研究发现，人类示范几乎总能产生预期状态变化，导致 CUA 可以不看当前屏幕就预测下一步。GPL 构造保持指令与历史动作不变、仅改变屏幕或描述的反事实样本对，并奖励与当前状态一致的动作。仅使用 1,000 条 AgentNet 示范，Qwen3.5-9B 的 OSWorld-Verified 成功率从 37.6% 升至 48.0%。",
+      "intro": "传统模仿学习缺少动作失败或界面变化的反例，使策略可能利用历史动作的统计捷径。",
+      "detail": "以真实截图和行动前的描述为基础，替换描述中的一句话为前后屏幕状态，或替换截图中的一个相似界面元素；在成对状态中训练与观察一致的策略。新评测 CUASense 通过仅编辑截图来测量动作敏感度。",
+      "findings": "UI-Venus-2-9B 的 OSWorld-Verified 成功率由 63.6% 提至 68.3%；Qwen3.5-9B 的屏幕敏感度指数从 54.7 提至 63.0。",
+      "why_it_matters": "可以把反事实状态对纳入 CUA 数据合成与 RL 奖励设计，研究如何区分真正状态理解和历史模式匹配。",
+      "published": "2026-12-02",
       "score": 100,
       "fields": [
         "field-1",
-        "field-4",
+        "field-3",
         "field-5"
       ],
       "topics": [
         "training",
         "data-synthesis",
-        "self-evolution",
+        "evaluation",
+        "tool-use",
         "framework"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2612.00577"
+          "url": "https://arxiv.org/abs/2612.04357"
         }
       ],
-      "id": "news-20261203-01"
+      "id": "news-20261204-01"
     },
     {
-      "title": "Bowerbird：行为策略进化与模型权重内化",
-      "summary": "对视觉 Coding Agent 的每一步执行提供功能、视觉、回归和成本反馈。先自动进化行为手册，再将手册作为 SFT 特权输入，最终移除手册并进行密集奖励 RL。相较终态监督训练，总分提高 18.8%，Token 和交互轮次分别减少 31.8% 与 32.2%。",
-      "intro": "成功的网站构建轨迹也可能含有冗余修改和功能回归，仅以最终结果筛选无法定位哪些步骤值得学习。",
-      "detail": "奖励新通过的功能与视觉检查，惩罚回归及交互成本；在不更新权重的情况下验证并迭代策略手册，随后进行策略内化训练。推理时不需要额外手册。",
-      "findings": "Vision2Web 上作者报告同基模得分从 65.8 升至 78.2。训练方法同时改善质量与执行成本。",
-      "why_it_matters": "为 Model–Harness Co-Evolution 提供从外部经验到模型内部策略的具体路径，并展示过程验证器的价值。",
-      "published": "2026-11-27",
+      "title": "SpatialDarwin：冻结模型的空间推理 Harness 自动进化",
+      "summary": "让视觉 Coding Agent 从最小种子出发，自动进化冻结视觉模型周围的提示、工具及程序。MMSI-Bench 三次运行平均准确率为 69.3%，接近专家设计 Harness 的 70.6%，推理 Token 用量不足后者的十二分之一。进化结果无需额外训练即可迁移至五个未见基准和五种未见策略模型。",
+      "intro": "空间推理的错误可能来自证据组合过程，而非单纯视觉感知不足。",
+      "detail": "分别允许搜索提示、提示与工具、提示与工具及代码三个空间，在留出任务检验改进；不同运行逐渐形成多视角处理流程，工具中出现类似 SIFT 匹配和光流的操作。",
+      "findings": "三种进化设置均改善留出集表现；最小种子进化出的流程在准确率接近强人工基线的同时，显著降低推理开销。",
+      "why_it_matters": "说明 Agent 可在程序空间重新发现经典领域算法，并把有效操作流程转化为跨基准复用的 Harness。",
+      "published": "2026-12-02",
       "score": 99,
       "fields": [
-        "field-1",
         "field-3",
         "field-4",
         "field-5"
       ],
       "topics": [
-        "skills",
-        "training",
         "self-evolution",
-        "coding",
-        "framework"
-      ],
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.37943"
-        }
-      ],
-      "id": "news-20261203-02"
-    },
-    {
-      "title": "Δ-OPD：按真实任务进展分配多模态 Agent 蒸馏监督",
-      "summary": "使用参考答案就绪度的逐步变化判断学生是否真正取得进展。对有效步骤使用反向 KL，对低进展步骤改用前向 KL，并在已验证成功的轨迹中屏蔽不必要的损失。OmniGAIA 上 Qwen3.5-4B 准确率从 40.8% 升至 45.4%，预算耗尽率从 15.3% 降至 9.8%。",
-      "intro": "统一的在策略蒸馏目标可能让小模型反复调用工具，却没有获得更接近答案的证据。",
-      "detail": "使用模型对参考答案的支持程度估算每步进展，按进展动态切换 KL 方向；对成功轨迹，使用轨迹特定的就绪度阈值屏蔽部分低进展损失。训练直接使用学生轨迹，不增加 Rollout。",
-      "findings": "OmniGAIA、VideoDR 和 VisualSimpleQA 上两个学生规模均获得平均准确率改善。消融表明切换监督的具体位置比单纯提高前向 KL 比例更重要。",
-      "why_it_matters": "适合研究长程工具使用中局部动作正确与全局目标进展之间的差异，以及低成本密集监督。",
-      "published": "2026-11-30",
-      "score": 98,
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-5"
-      ],
-      "topics": [
-        "training",
         "tool-use",
         "evaluation",
         "framework"
@@ -214,48 +185,47 @@
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.40952"
+          "url": "https://arxiv.org/abs/2612.04338"
         }
       ],
-      "id": "news-20261203-03"
+      "id": "news-20261204-02"
     },
     {
-      "title": "Skill-Venus：执行中按需搜索技能与轨迹监督",
-      "summary": "Agent 通过搜索元技能根据当前执行阶段主动生成查询、检查并载入技能。利用近 10 万项可执行合成任务收集轨迹，按相关性、采用情况和实际效用训练检索器。三个 Agent 模型平均端到端任务分数提升 6.3%，技能搜索调用减少 26.4%。",
-      "intro": "只根据初始请求检索技能，难以覆盖执行中不断出现的新需求。",
-      "detail": "先以技能为基础合成可执行任务，再从执行轨迹提取查询与监督信号，使用带掩码的对比目标训练技能检索模型。建立离线检索与端到端执行互补评测。",
-      "findings": "研究报告相对对应基模的检索效果提升；三种 Agent 配置同时改善任务得分和检索效率。",
-      "why_it_matters": "为动态 Skill 库、可学习的工具路由和基于实际使用效果的训练数据生产提供方案。",
-      "published": "2026-11-27",
-      "score": 97,
+      "title": "DexScale：训练不中断的 Agent 驱动持续 RL 基础设施",
+      "summary": "将机器人强化学习系统解耦为仿真器、共享 GPU 数据缓冲区和策略学习器，使各部分能够在训练过程中独立修改或扩缩容。LLM Agent 持续观察训练行为，并动态修订任务、奖励、数据来源及算力配置。该开源框架支持在不中断训练作业的情况下演化课程与实验条件。",
+      "intro": "大规模连续控制 RL 通常将仿真、数据储存与优化器绑定为单一训练作业，环境修改或组件故障可能要求重启。",
+      "detail": "将每次编辑声明为保留或重置哪些训练状态的操作；共享缓冲区接收可变的任务及数据来源，学习器持续更新同一策略。开源说明还覆盖失败诊断、奖励调整及基于旧策略的热启动。",
+      "findings": "框架支持训练过程中修改环境、目标与资源，不必预先固定课程或为每个环境修订重启全部进程。",
+      "why_it_matters": "为 AutoResearch Agent 直接操作长期运行的训练系统提供工程范式，可探索在线课程生成与异构环境资源调度。",
+      "published": "2026-12-02",
+      "score": 98,
       "fields": [
         "field-1",
-        "field-2",
-        "field-3",
         "field-4",
         "field-5"
       ],
       "topics": [
-        "skills",
-        "tool-use",
-        "data-synthesis",
+        "training",
+        "continual-learning",
+        "environments",
+        "deployment",
         "framework"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.38132"
+          "url": "https://arxiv.org/abs/2612.04162"
         }
       ],
-      "id": "news-20261203-04"
+      "id": "news-20261204-03"
     },
     {
-      "title": "OpenAI Dots：向 ChatGPT Plus 扩展持续运行的 Personal Agent",
-      "summary": "OpenAI 于 12 月 2 日宣布扩大 Dots 的开放范围，Plus 版本初期主要由 GPT-6.2 Sol 驱动。每个 Dot 可使用独立云电脑、浏览器、连接工具和子 Agent 持续推进委派工作。新系统卡覆盖约 120 个真实感消费应用，并单独评估办公环境中的未授权操作。",
-      "intro": "持续运行助手需要同时管理长期责任、跨应用任务及用户授权。此次扩展是新的产品可用范围变化，不同于此前的 Wallet 支付功能。",
-      "detail": "Dots 可以在 ChatGPT、短信、邮件与 Slack 等渠道跟进任务；针对消费任务细化确认策略，并以具有复杂权限及歧义的办公任务测试实际操作可靠性。",
-      "findings": "官方系统卡报告 GPT-6.2 Sol 在所测 Dots 消费任务配置中严重不当操作最少；刻意设置困难条件的办公评测中相应比例为 0.41%。",
-      "why_it_matters": "大规模 Personal Agent 部署需要持续状态、子任务委派与确认策略的联合评测。",
+      "title": "ShellOrScreen：从电脑现场状态理解 Personal Agent 的隐含意图",
+      "summary": "构建 207 项个人电脑助手任务，用户请求刻意省略可从当前电脑状态推断的信息，测试 Agent 何时操作及如何选择 Shell 或 GUI。15 个受测模型中最高成功率为 Claude Opus 5.5 的 59.9%，13 个模型不足一半。七模型补充实验中，提示并提供现场事实使均值从 37.5% 升至 67.9%，再明确用户意图后达到 82.2%。",
+      "intro": "共享电脑的个人助手不能只执行请求字面含义，还需要理解未写明的共同背景。",
+      "detail": "基准将关键线索置于电脑状态，考察行动选择、时机及界面选择；额外对照分别提供工具选择规则、现场事实及显式意图。",
+      "findings": "两种已发表的 Shell/Screen 选择规则没有明显改善均值，而现场事实和明确意图带来大幅收益。",
+      "why_it_matters": "可将现场感知、隐式意图推断与工具路由拆开评测，为 Personal Agent 构造更加真实的交互任务。",
       "published": "2026-12-02",
       "score": 97,
       "fields": [
@@ -266,136 +236,165 @@
       "topics": [
         "personal",
         "work",
-        "deployment",
-        "safety",
-        "product"
-      ],
-      "sources": [
-        {
-          "name": "官方发布",
-          "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus"
-        }
-      ],
-      "id": "news-20261203-05"
-    },
-    {
-      "title": "Sampler Replay：以实际推理采样器为目标的 RLVR",
-      "summary": "将训练与推理不一致问题重新表述为如何优化实际部署的采样器，而非单纯修正训练器。训练前向传播重放采样器的隐状态、Logits 和路由决策，以近似其梯度。在量化、权重扰动及参数滞后造成的严重不一致下，实验显示训练更稳定。",
-      "intro": "RLVR 常以高吞吐推理引擎生成样本，但它与训练引擎的数值实现存在偏差。",
-      "detail": "在训练器前向中复用采样时的中间计算结果，使求得的梯度更贴近实际推理策略。该框架将多种独立提出的误差校正方式统一起来。",
-      "findings": "实验跨任务和模型规模，覆盖权重、激活和 KV Cache 量化，以及权重滞后与扰动；作者证明只重放 Logits 时 Score Centering 是其特例。",
-      "why_it_matters": "有助于设计低精度、异步 Rollout 的 Agent RL 基础设施，尤其是高吞吐训练与部署策略一致性。",
-      "published": "2026-11-30",
-      "score": 96,
-      "fields": [
-        "field-1",
-        "field-5"
-      ],
-      "topics": [
-        "training",
-        "deployment",
-        "framework"
-      ],
-      "sources": [
-        {
-          "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.41862"
-        }
-      ],
-      "id": "news-20261203-06"
-    },
-    {
-      "title": "TAE-Bench：从终态成功率扩展到工具执行效率",
-      "summary": "构建 191 项多模态长程工具任务，并用证据图连接事实、中间结果和目标状态。以共享 Harness 和可执行谓词识别不同合法路径上的证据获取情况。对 27 个前沿模型的评测发现，高表现模型通常减少调用和无效中间工作，但不存在统一的批处理策略。",
-      "intro": "两个 Agent 可能都完成任务，却以不同的工具组合和反馈节奏组织执行。终态成功率无法解释这些差异。",
-      "detail": "统一基础执行框架，注释证据图，并对多种工具序列运行可执行谓词；区分工具选择偏好、执行组织与能力。",
-      "findings": "作者估计任务设计、证据图注释和评测共花费约 1.2 万美元，公开任务与执行环境。公司内部模型的工具偏好往往更相似，同一模型家族不同版本仍有明显执行差异。",
-      "why_it_matters": "适合作为长程 Agent RL 的过程奖励与成本约束设计参考。",
-      "published": "2026-11-28",
-      "score": 95,
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-5"
-      ],
-      "topics": [
         "tool-use",
         "evaluation",
-        "environments",
         "benchmark"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.38972"
+          "url": "https://arxiv.org/abs/2612.04217"
         }
       ],
-      "id": "news-20261203-07"
+      "id": "news-20261204-04"
     },
     {
-      "title": "LiveCue：无需额外训练的主动式流视频助手",
-      "summary": "发现通用视觉语言模型已具备较强的任务相关回答能力，但难以组织连续主动交互。LiveCue 通过意图驱动的交互规范、交付状态维护和推理节奏控制决定何时等待或更新。冻结基模条件下，在六项主动交互基准上超过受测的专门流式训练模型及框架。",
-      "intro": "主动助手需要根据不断变化的环境和此前交付内容决定是否提醒，而非等待用户再次提问。",
-      "detail": "按任务意图选择可复用的交互规范，将已交付内容写入适合任务的状态，并据此调度后续推理。保持视觉语言模型权重冻结。",
-      "findings": "三种 VLM 的实验显示，基模能力增强时该框架的表现也持续改善；专门流式训练应与这种有状态的训练免费基线进行比较。",
-      "why_it_matters": "适合研究个人助手的主动触发、状态维护和推理预算调度。",
-      "published": "2026-11-30",
-      "score": 95,
+      "title": "Code-as-Agent：以可执行程序为搜索空间的图像 Agent 自进化",
+      "summary": "将文生图 Agent 表示为可执行程序，而非固定工具链，并从一次图像生成调用构成的最小种子开始。Meta-Agent 反复诊断、修改程序并执行评测，同时搜索功能模块及控制流。作者报告，进化后的程序在多项文生图 Agent 基准上超过人工工作流，并形成不同于既有设计的结构。",
+      "intro": "固定编排限制工具组合和控制流的创新，人工调试难以覆盖较大的设计空间。",
+      "detail": "把 Agent 代码作为进化对象，围绕评测反馈进行诊断与修订；进化完成的程序可直接作为部署时的执行框架。",
+      "findings": "研究报告多项 T2I Agent 基准取得领先表现，且自动发现了人工设计中不常见的工作流结构。",
+      "why_it_matters": "为从最小种子自动构建专用 Agent 提供可执行程序范式，值得探索跨领域迁移和独立回归验证。",
+      "published": "2026-12-02",
+      "score": 97,
       "fields": [
-        "field-2",
         "field-3",
+        "field-4",
         "field-5"
       ],
       "topics": [
-        "personal",
-        "memory",
-        "deployment",
+        "self-evolution",
+        "coding",
+        "tool-use",
         "framework"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.40933"
+          "url": "https://arxiv.org/abs/2612.03558"
         }
       ],
-      "id": "news-20261203-08"
+      "id": "news-20261204-05"
     },
     {
-      "title": "Ora：面向 Agent 的 Web 基础设施与开放标准",
-      "summary": "Ora 于 12 月 2 日宣布种子轮和 A 轮共融资 7,500 万美元，建设 Agent 友好的网站基础设施。团队以超过 25 万次真实任务运行构建 AgentReady 标准，覆盖从信息发现到操作完成的流程。公司报告专用接口在合作伙伴场景中使任务完成频率提高 170%、成本降低 95%。",
-      "intro": "人类网页上的注册、表单、日期选择与结账等步骤可能成为 Agent 的执行瓶颈。",
-      "detail": "Ora 通过真实网站测试定位失败点，用开放标准描述 Agent 访问要求，并提供网站可用性评分及面向 Agent 的接口。种子轮由 Sequoia 和 Index 领投，A 轮由 Bessemer 领投。",
-      "findings": "官方称超过 20 万家公司使用其评分工具，专用接口的效果数字来自合作伙伴和客户场景。",
-      "why_it_matters": "说明真实 Agent 能力不仅由模型决定，也受到网站接口、身份认证与交易基础设施影响。",
+      "title": "Google Gemini 4 Live：实时语音与主动视觉 Agent",
+      "summary": "Google 于 12 月 2 日发布 Gemini 4 Live 与 Live Translate，支持可调推理强度、主动视频和超过 70 种语言的实时翻译。Live 首段音频延迟降至 0.39 秒，高推理档 Tau Voice v2 得分由上一代的 65.1% 提升至 79.6%。新能力正在 Gemini Live API、AI Studio 与 Antigravity 等场景推出，支持实时交流期间并行执行多步工具操作。",
+      "intro": "实时助手需要平衡响应速度、复杂任务推理及主动介入时机。",
+      "detail": "通过可调思考强度适配简单对话与复杂工具任务；主动视频根据画面变化决定何时提供帮助，Antigravity 语音模式支持工作进行期间的用户指导。",
+      "findings": "官方报告首段音频延迟比上一代快逾三倍，Live Translate 启动等待由超过三秒降至不足两秒，并增加 2,000 多种预设声音。",
+      "why_it_matters": "为持续感知的 Personal Agent、实时 Coding Agent 和异步工具执行提供新的产品实现参考。",
       "published": "2026-12-02",
-      "score": 94,
+      "score": 96,
       "fields": [
         "field-2",
         "field-3",
         "field-5"
       ],
       "topics": [
-        "environments",
-        "tool-use",
         "personal",
+        "work",
+        "tool-use",
+        "deployment",
         "product"
       ],
       "sources": [
         {
-          "name": "官方发布",
-          "url": "https://ora.ai/blog/we-raised-75m"
+          "name": "Google 官方发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
         }
       ],
-      "id": "news-20261203-09"
+      "id": "news-20261204-06"
     },
     {
-      "title": "FrontierVideo：评估 Coding Agent 的专业视频制作能力",
-      "summary": "100 项任务覆盖五类视频制作场景，要求提交可编辑源工程与渲染视频。重建类通过执行工程验证对象属性，创作类由视觉语言评审判断剧本要求。七套前沿 Agent 系统每题可用六小时，最高综合分为 60.9/100，Motion Fusion 单项均不超过 26.4。",
-      "intro": "专业数字产物需要精细验证布局、时间、运动及对象属性，单看最终画面相似度不足以评估质量。",
-      "detail": "五类各 20 题，重建涵盖视觉复现、素材编辑、动作融合与三维运镜；剧本实现任务保留开放设计空间。评测计划在运行前固定并验证。",
-      "findings": "对象级评分揭示素材编辑和动作融合中的目标缺失，以及三维运镜中的构图偏差；创作与重建两条赛道的系统排序不同。",
-      "why_it_matters": "可作为 Work Agent 产物验证、可编辑工程与多模态长程任务环境构建的参考。",
-      "published": "2026-11-29",
+      "title": "AgenticEvolve：科学 Agent 自主搜索原初黑洞宇宙学模型",
+      "summary": "使用 LLM 驱动的进化程序搜索框架自动构造单场暴胀模型。多个并行搜索岛中的 Agent 保持会话，根据已有理论提出候选模型，并自行编写数值实验分析与修订。研究发现数十个能够产生小行星质量原初黑洞暗物质、同时满足所用 Planck 与 ACT DR6 谱指数约束的候选势函数。",
+      "intro": "理论物理模型搜索需要在大范围候选函数中寻找满足观测约束的结构。",
+      "detail": "扩展既有 AgenticEvolve，将评估器的数值求解器作为 Agent 可调用的计算接口，可计算暴胀背景、曲率扰动功率谱及黑洞质量函数。",
+      "findings": "在作者设定的物理与观测约束下，程序搜索产生了数十个候选模型；这是数值理论构造结果，不是黑洞暗物质已获观测证实。",
+      "why_it_matters": "提供专业数值求解器与长程自主科学搜索结合的实例，可用于设计具有客观反馈的 AI4Science 环境。",
+      "published": "2026-12-02",
+      "score": 96,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "self-evolution",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.03968"
+        }
+      ],
+      "id": "news-20261204-07"
+    },
+    {
+      "title": "CrossIRT：从既有 Agent 轨迹提取跨基准可迁移的过程信号",
+      "summary": "利用项目反应理论连接七个异构 Agent 基准，对 13 个模型家族的 48 款模型分析终态与过程指标。不同基准的排名差异明显，原生过程指标虽然在本基准中有用，但跨基准预测能力较弱。无需新增 Rollout，从已有执行轨迹与评分产物重构细粒度过程观察后，可获得更强的共享信号。",
+      "intro": "单项成功率及榜单很难解释通用 Agent 能力，不同基准的过程定义也不一致。",
+      "detail": "以模型作为连接不同任务集合的共同受测者，同时审计局部效标效度与跨基准预测效度；使用已有轨迹重构任务相关的过程观察，并与学习型 IRT 和对照分析比较。",
+      "findings": "研究发现改进来自有依据的过程信号构建，而非无差别增加中间特征。",
+      "why_it_matters": "可为跨环境过程奖励、训练数据评估与能力归因提供统一测量思路。",
+      "published": "2026-12-02",
+      "score": 95,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "training"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04148"
+        }
+      ],
+      "id": "news-20261204-08"
+    },
+    {
+      "title": "LLM Judge：评审所见信息会改变训练标签测量目标",
+      "summary": "使用 19,269 道可执行验证的金融问答研究 LLM Judge 的信息条件对标签质量的影响。当评审可看到候选答案时，本应衡量题目是否有唯一答案的指标也会强烈区分答案正确性；隐藏答案后该混杂被消除。评审直接检查参考答案而非模型答案时，对一致性争议样本的 AUROC 提高 0.13—0.17。",
+      "intro": "训练数据常用模型一致性或 LLM Judge 替代答案键，但稳定的评分未必代表测量对象正确。",
+      "detail": "为可执行计算题构造错误答案，让五个评审分别打分答案支持程度和题目确定性；通过改变可见信息及改写提示检验测量混杂。",
+      "findings": "较大的受测评审在看到答案时，题目确定性评分的错误答案区分能力达到支持度评分的 94%—99%；隐藏答案仍保留确定性分数的差异。",
+      "why_it_matters": "设计合成数据筛选器时，应分别检验题目可解性、答案正确性和证据支持度，并控制评审的信息输入。",
+      "published": "2026-12-02",
+      "score": 94,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "topics": [
+        "evaluation",
+        "data-synthesis",
+        "training",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04322"
+        }
+      ],
+      "id": "news-20261204-09"
+    },
+    {
+      "title": "Locally Correct, Globally Wrong：Coding Agent 的系统级缺陷",
+      "summary": "研究通过代码归因连接线上软件系统中的 Agent 提交与后续人工纠正，识别出 57 次 Agent 提交中的 95 个缺陷。许多问题涉及数据事实来源不一致或变更未完整传播，超出现有函数级错误分类覆盖范围。仅少数缺陷被自动测试发现，作者提供基于人工纠正记录的初步缺陷检测数据集。",
+      "intro": "局部测试通过不一定意味着整个系统的状态、接口和行为一致。",
+      "detail": "通过代码 blame 追踪 Agent 修改与人工引导修复之间的联系，对照既有函数级错误分类归纳未覆盖的缺陷。",
+      "findings": "样本来自一个已部署系统，观察到自动测试未发现的大量系统级问题；可作为后续扩展数据集的起点。",
+      "why_it_matters": "为 Coding Agent 的跨文件一致性验证、变更传播检查及真实失败任务合成提供参考。",
+      "published": "2026-12-02",
       "score": 93,
       "fields": [
         "field-1",
@@ -404,17 +403,16 @@
       ],
       "topics": [
         "coding",
-        "work",
         "evaluation",
         "benchmark"
       ],
       "sources": [
         {
           "name": "arXiv 原始论文",
-          "url": "https://arxiv.org/abs/2611.39988"
+          "url": "https://arxiv.org/abs/2612.04234"
         }
       ],
-      "id": "news-20261203-10"
+      "id": "news-20261204-10"
     }
   ]
 }

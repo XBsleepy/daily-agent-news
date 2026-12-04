@@ -1,0 +1,183 @@
+{
+  "field": "field-3",
+  "date": "2026-12-04",
+  "items": [
+    {
+      "title": "GPL：反事实屏幕状态驱动 Computer-Use Agent 强化学习",
+      "summary": "研究发现，人类示范几乎总能产生预期状态变化，导致 CUA 可以不看当前屏幕就预测下一步。GPL 构造保持指令与历史动作不变、仅改变屏幕或描述的反事实样本对，并奖励与当前状态一致的动作。仅使用 1,000 条 AgentNet 示范，Qwen3.5-9B 的 OSWorld-Verified 成功率从 37.6% 升至 48.0%。",
+      "intro": "传统模仿学习缺少动作失败或界面变化的反例，使策略可能利用历史动作的统计捷径。",
+      "detail": "以真实截图和行动前的描述为基础，替换描述中的一句话为前后屏幕状态，或替换截图中的一个相似界面元素；在成对状态中训练与观察一致的策略。新评测 CUASense 通过仅编辑截图来测量动作敏感度。",
+      "findings": "UI-Venus-2-9B 的 OSWorld-Verified 成功率由 63.6% 提至 68.3%；Qwen3.5-9B 的屏幕敏感度指数从 54.7 提至 63.0。",
+      "why_it_matters": "可以把反事实状态对纳入 CUA 数据合成与 RL 奖励设计，研究如何区分真正状态理解和历史模式匹配。",
+      "published": "2026-12-02",
+      "score": 100,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "evaluation",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04357"
+        }
+      ]
+    },
+    {
+      "title": "SpatialDarwin：冻结模型的空间推理 Harness 自动进化",
+      "summary": "让视觉 Coding Agent 从最小种子出发，自动进化冻结视觉模型周围的提示、工具及程序。MMSI-Bench 三次运行平均准确率为 69.3%，接近专家设计 Harness 的 70.6%，推理 Token 用量不足后者的十二分之一。进化结果无需额外训练即可迁移至五个未见基准和五种未见策略模型。",
+      "intro": "空间推理的错误可能来自证据组合过程，而非单纯视觉感知不足。",
+      "detail": "分别允许搜索提示、提示与工具、提示与工具及代码三个空间，在留出任务检验改进；不同运行逐渐形成多视角处理流程，工具中出现类似 SIFT 匹配和光流的操作。",
+      "findings": "三种进化设置均改善留出集表现；最小种子进化出的流程在准确率接近强人工基线的同时，显著降低推理开销。",
+      "why_it_matters": "说明 Agent 可在程序空间重新发现经典领域算法，并把有效操作流程转化为跨基准复用的 Harness。",
+      "published": "2026-12-02",
+      "score": 99,
+      "topics": [
+        "self-evolution",
+        "tool-use",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04338"
+        }
+      ]
+    },
+    {
+      "title": "ShellOrScreen：从电脑现场状态理解 Personal Agent 的隐含意图",
+      "summary": "构建 207 项个人电脑助手任务，用户请求刻意省略可从当前电脑状态推断的信息，测试 Agent 何时操作及如何选择 Shell 或 GUI。15 个受测模型中最高成功率为 Claude Opus 5.5 的 59.9%，13 个模型不足一半。七模型补充实验中，提示并提供现场事实使均值从 37.5% 升至 67.9%，再明确用户意图后达到 82.2%。",
+      "intro": "共享电脑的个人助手不能只执行请求字面含义，还需要理解未写明的共同背景。",
+      "detail": "基准将关键线索置于电脑状态，考察行动选择、时机及界面选择；额外对照分别提供工具选择规则、现场事实及显式意图。",
+      "findings": "两种已发表的 Shell/Screen 选择规则没有明显改善均值，而现场事实和明确意图带来大幅收益。",
+      "why_it_matters": "可将现场感知、隐式意图推断与工具路由拆开评测，为 Personal Agent 构造更加真实的交互任务。",
+      "published": "2026-12-02",
+      "score": 97,
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04217"
+        }
+      ]
+    },
+    {
+      "title": "Code-as-Agent：以可执行程序为搜索空间的图像 Agent 自进化",
+      "summary": "将文生图 Agent 表示为可执行程序，而非固定工具链，并从一次图像生成调用构成的最小种子开始。Meta-Agent 反复诊断、修改程序并执行评测，同时搜索功能模块及控制流。作者报告，进化后的程序在多项文生图 Agent 基准上超过人工工作流，并形成不同于既有设计的结构。",
+      "intro": "固定编排限制工具组合和控制流的创新，人工调试难以覆盖较大的设计空间。",
+      "detail": "把 Agent 代码作为进化对象，围绕评测反馈进行诊断与修订；进化完成的程序可直接作为部署时的执行框架。",
+      "findings": "研究报告多项 T2I Agent 基准取得领先表现，且自动发现了人工设计中不常见的工作流结构。",
+      "why_it_matters": "为从最小种子自动构建专用 Agent 提供可执行程序范式，值得探索跨领域迁移和独立回归验证。",
+      "published": "2026-12-02",
+      "score": 97,
+      "topics": [
+        "self-evolution",
+        "coding",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.03558"
+        }
+      ]
+    },
+    {
+      "title": "Google Gemini 4 Live：实时语音与主动视觉 Agent",
+      "summary": "Google 于 12 月 2 日发布 Gemini 4 Live 与 Live Translate，支持可调推理强度、主动视频和超过 70 种语言的实时翻译。Live 首段音频延迟降至 0.39 秒，高推理档 Tau Voice v2 得分由上一代的 65.1% 提升至 79.6%。新能力正在 Gemini Live API、AI Studio 与 Antigravity 等场景推出，支持实时交流期间并行执行多步工具操作。",
+      "intro": "实时助手需要平衡响应速度、复杂任务推理及主动介入时机。",
+      "detail": "通过可调思考强度适配简单对话与复杂工具任务；主动视频根据画面变化决定何时提供帮助，Antigravity 语音模式支持工作进行期间的用户指导。",
+      "findings": "官方报告首段音频延迟比上一代快逾三倍，Live Translate 启动等待由超过三秒降至不足两秒，并增加 2,000 多种预设声音。",
+      "why_it_matters": "为持续感知的 Personal Agent、实时 Coding Agent 和异步工具执行提供新的产品实现参考。",
+      "published": "2026-12-02",
+      "score": 96,
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "deployment",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Google 官方发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        }
+      ]
+    },
+    {
+      "title": "AgenticEvolve：科学 Agent 自主搜索原初黑洞宇宙学模型",
+      "summary": "使用 LLM 驱动的进化程序搜索框架自动构造单场暴胀模型。多个并行搜索岛中的 Agent 保持会话，根据已有理论提出候选模型，并自行编写数值实验分析与修订。研究发现数十个能够产生小行星质量原初黑洞暗物质、同时满足所用 Planck 与 ACT DR6 谱指数约束的候选势函数。",
+      "intro": "理论物理模型搜索需要在大范围候选函数中寻找满足观测约束的结构。",
+      "detail": "扩展既有 AgenticEvolve，将评估器的数值求解器作为 Agent 可调用的计算接口，可计算暴胀背景、曲率扰动功率谱及黑洞质量函数。",
+      "findings": "在作者设定的物理与观测约束下，程序搜索产生了数十个候选模型；这是数值理论构造结果，不是黑洞暗物质已获观测证实。",
+      "why_it_matters": "提供专业数值求解器与长程自主科学搜索结合的实例，可用于设计具有客观反馈的 AI4Science 环境。",
+      "published": "2026-12-02",
+      "score": 96,
+      "topics": [
+        "science",
+        "self-evolution",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.03968"
+        }
+      ]
+    },
+    {
+      "title": "CrossIRT：从既有 Agent 轨迹提取跨基准可迁移的过程信号",
+      "summary": "利用项目反应理论连接七个异构 Agent 基准，对 13 个模型家族的 48 款模型分析终态与过程指标。不同基准的排名差异明显，原生过程指标虽然在本基准中有用，但跨基准预测能力较弱。无需新增 Rollout，从已有执行轨迹与评分产物重构细粒度过程观察后，可获得更强的共享信号。",
+      "intro": "单项成功率及榜单很难解释通用 Agent 能力，不同基准的过程定义也不一致。",
+      "detail": "以模型作为连接不同任务集合的共同受测者，同时审计局部效标效度与跨基准预测效度；使用已有轨迹重构任务相关的过程观察，并与学习型 IRT 和对照分析比较。",
+      "findings": "研究发现改进来自有依据的过程信号构建，而非无差别增加中间特征。",
+      "why_it_matters": "可为跨环境过程奖励、训练数据评估与能力归因提供统一测量思路。",
+      "published": "2026-12-02",
+      "score": 95,
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "training"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04148"
+        }
+      ]
+    },
+    {
+      "title": "Locally Correct, Globally Wrong：Coding Agent 的系统级缺陷",
+      "summary": "研究通过代码归因连接线上软件系统中的 Agent 提交与后续人工纠正，识别出 57 次 Agent 提交中的 95 个缺陷。许多问题涉及数据事实来源不一致或变更未完整传播，超出现有函数级错误分类覆盖范围。仅少数缺陷被自动测试发现，作者提供基于人工纠正记录的初步缺陷检测数据集。",
+      "intro": "局部测试通过不一定意味着整个系统的状态、接口和行为一致。",
+      "detail": "通过代码 blame 追踪 Agent 修改与人工引导修复之间的联系，对照既有函数级错误分类归纳未覆盖的缺陷。",
+      "findings": "样本来自一个已部署系统，观察到自动测试未发现的大量系统级问题；可作为后续扩展数据集的起点。",
+      "why_it_matters": "为 Coding Agent 的跨文件一致性验证、变更传播检查及真实失败任务合成提供参考。",
+      "published": "2026-12-02",
+      "score": 93,
+      "topics": [
+        "coding",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04234"
+        }
+      ]
+    }
+  ]
+}

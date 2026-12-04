@@ -1,0 +1,95 @@
+{
+  "field": "field-4",
+  "date": "2026-12-04",
+  "items": [
+    {
+      "title": "SpatialDarwin：冻结模型的空间推理 Harness 自动进化",
+      "summary": "让视觉 Coding Agent 从最小种子出发，自动进化冻结视觉模型周围的提示、工具及程序。MMSI-Bench 三次运行平均准确率为 69.3%，接近专家设计 Harness 的 70.6%，推理 Token 用量不足后者的十二分之一。进化结果无需额外训练即可迁移至五个未见基准和五种未见策略模型。",
+      "intro": "空间推理的错误可能来自证据组合过程，而非单纯视觉感知不足。",
+      "detail": "分别允许搜索提示、提示与工具、提示与工具及代码三个空间，在留出任务检验改进；不同运行逐渐形成多视角处理流程，工具中出现类似 SIFT 匹配和光流的操作。",
+      "findings": "三种进化设置均改善留出集表现；最小种子进化出的流程在准确率接近强人工基线的同时，显著降低推理开销。",
+      "why_it_matters": "说明 Agent 可在程序空间重新发现经典领域算法，并把有效操作流程转化为跨基准复用的 Harness。",
+      "published": "2026-12-02",
+      "score": 99,
+      "topics": [
+        "self-evolution",
+        "tool-use",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04338"
+        }
+      ]
+    },
+    {
+      "title": "DexScale：训练不中断的 Agent 驱动持续 RL 基础设施",
+      "summary": "将机器人强化学习系统解耦为仿真器、共享 GPU 数据缓冲区和策略学习器，使各部分能够在训练过程中独立修改或扩缩容。LLM Agent 持续观察训练行为，并动态修订任务、奖励、数据来源及算力配置。该开源框架支持在不中断训练作业的情况下演化课程与实验条件。",
+      "intro": "大规模连续控制 RL 通常将仿真、数据储存与优化器绑定为单一训练作业，环境修改或组件故障可能要求重启。",
+      "detail": "将每次编辑声明为保留或重置哪些训练状态的操作；共享缓冲区接收可变的任务及数据来源，学习器持续更新同一策略。开源说明还覆盖失败诊断、奖励调整及基于旧策略的热启动。",
+      "findings": "框架支持训练过程中修改环境、目标与资源，不必预先固定课程或为每个环境修订重启全部进程。",
+      "why_it_matters": "为 AutoResearch Agent 直接操作长期运行的训练系统提供工程范式，可探索在线课程生成与异构环境资源调度。",
+      "published": "2026-12-02",
+      "score": 98,
+      "topics": [
+        "training",
+        "continual-learning",
+        "environments",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04162"
+        }
+      ]
+    },
+    {
+      "title": "Code-as-Agent：以可执行程序为搜索空间的图像 Agent 自进化",
+      "summary": "将文生图 Agent 表示为可执行程序，而非固定工具链，并从一次图像生成调用构成的最小种子开始。Meta-Agent 反复诊断、修改程序并执行评测，同时搜索功能模块及控制流。作者报告，进化后的程序在多项文生图 Agent 基准上超过人工工作流，并形成不同于既有设计的结构。",
+      "intro": "固定编排限制工具组合和控制流的创新，人工调试难以覆盖较大的设计空间。",
+      "detail": "把 Agent 代码作为进化对象，围绕评测反馈进行诊断与修订；进化完成的程序可直接作为部署时的执行框架。",
+      "findings": "研究报告多项 T2I Agent 基准取得领先表现，且自动发现了人工设计中不常见的工作流结构。",
+      "why_it_matters": "为从最小种子自动构建专用 Agent 提供可执行程序范式，值得探索跨领域迁移和独立回归验证。",
+      "published": "2026-12-02",
+      "score": 97,
+      "topics": [
+        "self-evolution",
+        "coding",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.03558"
+        }
+      ]
+    },
+    {
+      "title": "AgenticEvolve：科学 Agent 自主搜索原初黑洞宇宙学模型",
+      "summary": "使用 LLM 驱动的进化程序搜索框架自动构造单场暴胀模型。多个并行搜索岛中的 Agent 保持会话，根据已有理论提出候选模型，并自行编写数值实验分析与修订。研究发现数十个能够产生小行星质量原初黑洞暗物质、同时满足所用 Planck 与 ACT DR6 谱指数约束的候选势函数。",
+      "intro": "理论物理模型搜索需要在大范围候选函数中寻找满足观测约束的结构。",
+      "detail": "扩展既有 AgenticEvolve，将评估器的数值求解器作为 Agent 可调用的计算接口，可计算暴胀背景、曲率扰动功率谱及黑洞质量函数。",
+      "findings": "在作者设定的物理与观测约束下，程序搜索产生了数十个候选模型；这是数值理论构造结果，不是黑洞暗物质已获观测证实。",
+      "why_it_matters": "提供专业数值求解器与长程自主科学搜索结合的实例，可用于设计具有客观反馈的 AI4Science 环境。",
+      "published": "2026-12-02",
+      "score": 96,
+      "topics": [
+        "science",
+        "self-evolution",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.03968"
+        }
+      ]
+    }
+  ]
+}

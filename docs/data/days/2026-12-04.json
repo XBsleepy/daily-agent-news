@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "demo": false,
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T08:30:00+08:00",
+  "fields": [
+    {
+      "id": "field-1",
+      "name": "模型训练与数据"
+    },
+    {
+      "id": "field-2",
+      "name": "Personal Agent"
+    },
+    {
+      "id": "field-3",
+      "name": "Code / Work / Life Agent"
+    },
+    {
+      "id": "field-4",
+      "name": "RSI / AI4AI / 自进化"
+    },
+    {
+      "id": "field-5",
+      "name": "Agent / 后训练"
+    }
+  ],
+  "topic_groups": [
+    {
+      "id": "research",
+      "name": "研究主题"
+    },
+    {
+      "id": "scenario",
+      "name": "应用场景"
+    },
+    {
+      "id": "format",
+      "name": "信息类型"
+    }
+  ],
+  "topics": [
+    {
+      "id": "memory",
+      "name": "长期记忆",
+      "group": "research"
+    },
+    {
+      "id": "skills",
+      "name": "技能学习",
+      "group": "research"
+    },
+    {
+      "id": "self-evolution",
+      "name": "自我进化",
+      "group": "research"
+    },
+    {
+      "id": "continual-learning",
+      "name": "持续学习",
+      "group": "research"
+    },
+    {
+      "id": "tool-use",
+      "name": "工具使用",
+      "group": "research"
+    },
+    {
+      "id": "training",
+      "name": "训练与蒸馏",
+      "group": "research"
+    },
+    {
+      "id": "data-synthesis",
+      "name": "数据合成",
+      "group": "research"
+    },
+    {
+      "id": "environments",
+      "name": "环境构建",
+      "group": "research"
+    },
+    {
+      "id": "evaluation",
+      "name": "评测与验证",
+      "group": "research"
+    },
+    {
+      "id": "safety",
+      "name": "安全与权限",
+      "group": "research"
+    },
+    {
+      "id": "deployment",
+      "name": "运行与部署",
+      "group": "research"
+    },
+    {
+      "id": "personal",
+      "name": "个人助手",
+      "group": "scenario"
+    },
+    {
+      "id": "work",
+      "name": "办公协作",
+      "group": "scenario"
+    },
+    {
+      "id": "coding",
+      "name": "软件工程",
+      "group": "scenario"
+    },
+    {
+      "id": "science",
+      "name": "科研发现",
+      "group": "scenario"
+    },
+    {
+      "id": "benchmark",
+      "name": "评测基准",
+      "group": "format"
+    },
+    {
+      "id": "framework",
+      "name": "方法与框架",
+      "group": "format"
+    },
+    {
+      "id": "product",
+      "name": "产品与产业",
+      "group": "format"
+    }
+  ],
+  "brief": "聚焦反事实状态监督、可执行程序空间的 Harness 进化、持续运行的 RL 基础设施，以及 Personal Agent 的隐含意图理解与实时交互。收录 12 月 3 日 arXiv 公告批次和 12 月 2 日 Google 产品发布，按研究价值降序排列。",
+  "items": [
+    {
+      "title": "GPL：反事实屏幕状态驱动 Computer-Use Agent 强化学习",
+      "summary": "研究发现，人类示范几乎总能产生预期状态变化，导致 CUA 可以不看当前屏幕就预测下一步。GPL 构造保持指令与历史动作不变、仅改变屏幕或描述的反事实样本对，并奖励与当前状态一致的动作。仅使用 1,000 条 AgentNet 示范，Qwen3.5-9B 的 OSWorld-Verified 成功率从 37.6% 升至 48.0%。",
+      "intro": "传统模仿学习缺少动作失败或界面变化的反例，使策略可能利用历史动作的统计捷径。",
+      "detail": "以真实截图和行动前的描述为基础，替换描述中的一句话为前后屏幕状态，或替换截图中的一个相似界面元素；在成对状态中训练与观察一致的策略。新评测 CUASense 通过仅编辑截图来测量动作敏感度。",
+      "findings": "UI-Venus-2-9B 的 OSWorld-Verified 成功率由 63.6% 提至 68.3%；Qwen3.5-9B 的屏幕敏感度指数从 54.7 提至 63.0。",
+      "why_it_matters": "可以把反事实状态对纳入 CUA 数据合成与 RL 奖励设计，研究如何区分真正状态理解和历史模式匹配。",
+      "published": "2026-12-02",
+      "score": 100,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "evaluation",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04357"
+        }
+      ],
+      "id": "news-20261204-01"
+    },
+    {
+      "title": "SpatialDarwin：冻结模型的空间推理 Harness 自动进化",
+      "summary": "让视觉 Coding Agent 从最小种子出发，自动进化冻结视觉模型周围的提示、工具及程序。MMSI-Bench 三次运行平均准确率为 69.3%，接近专家设计 Harness 的 70.6%，推理 Token 用量不足后者的十二分之一。进化结果无需额外训练即可迁移至五个未见基准和五种未见策略模型。",
+      "intro": "空间推理的错误可能来自证据组合过程，而非单纯视觉感知不足。",
+      "detail": "分别允许搜索提示、提示与工具、提示与工具及代码三个空间，在留出任务检验改进；不同运行逐渐形成多视角处理流程，工具中出现类似 SIFT 匹配和光流的操作。",
+      "findings": "三种进化设置均改善留出集表现；最小种子进化出的流程在准确率接近强人工基线的同时，显著降低推理开销。",
+      "why_it_matters": "说明 Agent 可在程序空间重新发现经典领域算法，并把有效操作流程转化为跨基准复用的 Harness。",
+      "published": "2026-12-02",
+      "score": 99,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "self-evolution",
+        "tool-use",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04338"
+        }
+      ],
+      "id": "news-20261204-02"
+    },
+    {
+      "title": "DexScale：训练不中断的 Agent 驱动持续 RL 基础设施",
+      "summary": "将机器人强化学习系统解耦为仿真器、共享 GPU 数据缓冲区和策略学习器，使各部分能够在训练过程中独立修改或扩缩容。LLM Agent 持续观察训练行为，并动态修订任务、奖励、数据来源及算力配置。该开源框架支持在不中断训练作业的情况下演化课程与实验条件。",
+      "intro": "大规模连续控制 RL 通常将仿真、数据储存与优化器绑定为单一训练作业，环境修改或组件故障可能要求重启。",
+      "detail": "将每次编辑声明为保留或重置哪些训练状态的操作；共享缓冲区接收可变的任务及数据来源，学习器持续更新同一策略。开源说明还覆盖失败诊断、奖励调整及基于旧策略的热启动。",
+      "findings": "框架支持训练过程中修改环境、目标与资源，不必预先固定课程或为每个环境修订重启全部进程。",
+      "why_it_matters": "为 AutoResearch Agent 直接操作长期运行的训练系统提供工程范式，可探索在线课程生成与异构环境资源调度。",
+      "published": "2026-12-02",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "continual-learning",
+        "environments",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04162"
+        }
+      ],
+      "id": "news-20261204-03"
+    },
+    {
+      "title": "ShellOrScreen：从电脑现场状态理解 Personal Agent 的隐含意图",
+      "summary": "构建 207 项个人电脑助手任务，用户请求刻意省略可从当前电脑状态推断的信息，测试 Agent 何时操作及如何选择 Shell 或 GUI。15 个受测模型中最高成功率为 Claude Opus 5.5 的 59.9%，13 个模型不足一半。七模型补充实验中，提示并提供现场事实使均值从 37.5% 升至 67.9%，再明确用户意图后达到 82.2%。",
+      "intro": "共享电脑的个人助手不能只执行请求字面含义，还需要理解未写明的共同背景。",
+      "detail": "基准将关键线索置于电脑状态，考察行动选择、时机及界面选择；额外对照分别提供工具选择规则、现场事实及显式意图。",
+      "findings": "两种已发表的 Shell/Screen 选择规则没有明显改善均值，而现场事实和明确意图带来大幅收益。",
+      "why_it_matters": "可将现场感知、隐式意图推断与工具路由拆开评测，为 Personal Agent 构造更加真实的交互任务。",
+      "published": "2026-12-02",
+      "score": 97,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04217"
+        }
+      ],
+      "id": "news-20261204-04"
+    },
+    {
+      "title": "Code-as-Agent：以可执行程序为搜索空间的图像 Agent 自进化",
+      "summary": "将文生图 Agent 表示为可执行程序，而非固定工具链，并从一次图像生成调用构成的最小种子开始。Meta-Agent 反复诊断、修改程序并执行评测，同时搜索功能模块及控制流。作者报告，进化后的程序在多项文生图 Agent 基准上超过人工工作流，并形成不同于既有设计的结构。",
+      "intro": "固定编排限制工具组合和控制流的创新，人工调试难以覆盖较大的设计空间。",
+      "detail": "把 Agent 代码作为进化对象，围绕评测反馈进行诊断与修订；进化完成的程序可直接作为部署时的执行框架。",
+      "findings": "研究报告多项 T2I Agent 基准取得领先表现，且自动发现了人工设计中不常见的工作流结构。",
+      "why_it_matters": "为从最小种子自动构建专用 Agent 提供可执行程序范式，值得探索跨领域迁移和独立回归验证。",
+      "published": "2026-12-02",
+      "score": 97,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "self-evolution",
+        "coding",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.03558"
+        }
+      ],
+      "id": "news-20261204-05"
+    },
+    {
+      "title": "Google Gemini 4 Live：实时语音与主动视觉 Agent",
+      "summary": "Google 于 12 月 2 日发布 Gemini 4 Live 与 Live Translate，支持可调推理强度、主动视频和超过 70 种语言的实时翻译。Live 首段音频延迟降至 0.39 秒，高推理档 Tau Voice v2 得分由上一代的 65.1% 提升至 79.6%。新能力正在 Gemini Live API、AI Studio 与 Antigravity 等场景推出，支持实时交流期间并行执行多步工具操作。",
+      "intro": "实时助手需要平衡响应速度、复杂任务推理及主动介入时机。",
+      "detail": "通过可调思考强度适配简单对话与复杂工具任务；主动视频根据画面变化决定何时提供帮助，Antigravity 语音模式支持工作进行期间的用户指导。",
+      "findings": "官方报告首段音频延迟比上一代快逾三倍，Live Translate 启动等待由超过三秒降至不足两秒，并增加 2,000 多种预设声音。",
+      "why_it_matters": "为持续感知的 Personal Agent、实时 Coding Agent 和异步工具执行提供新的产品实现参考。",
+      "published": "2026-12-02",
+      "score": 96,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "deployment",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "Google 官方发布",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        }
+      ],
+      "id": "news-20261204-06"
+    },
+    {
+      "title": "AgenticEvolve：科学 Agent 自主搜索原初黑洞宇宙学模型",
+      "summary": "使用 LLM 驱动的进化程序搜索框架自动构造单场暴胀模型。多个并行搜索岛中的 Agent 保持会话，根据已有理论提出候选模型，并自行编写数值实验分析与修订。研究发现数十个能够产生小行星质量原初黑洞暗物质、同时满足所用 Planck 与 ACT DR6 谱指数约束的候选势函数。",
+      "intro": "理论物理模型搜索需要在大范围候选函数中寻找满足观测约束的结构。",
+      "detail": "扩展既有 AgenticEvolve，将评估器的数值求解器作为 Agent 可调用的计算接口，可计算暴胀背景、曲率扰动功率谱及黑洞质量函数。",
+      "findings": "在作者设定的物理与观测约束下，程序搜索产生了数十个候选模型；这是数值理论构造结果，不是黑洞暗物质已获观测证实。",
+      "why_it_matters": "提供专业数值求解器与长程自主科学搜索结合的实例，可用于设计具有客观反馈的 AI4Science 环境。",
+      "published": "2026-12-02",
+      "score": 96,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "self-evolution",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.03968"
+        }
+      ],
+      "id": "news-20261204-07"
+    },
+    {
+      "title": "CrossIRT：从既有 Agent 轨迹提取跨基准可迁移的过程信号",
+      "summary": "利用项目反应理论连接七个异构 Agent 基准，对 13 个模型家族的 48 款模型分析终态与过程指标。不同基准的排名差异明显，原生过程指标虽然在本基准中有用，但跨基准预测能力较弱。无需新增 Rollout，从已有执行轨迹与评分产物重构细粒度过程观察后，可获得更强的共享信号。",
+      "intro": "单项成功率及榜单很难解释通用 Agent 能力，不同基准的过程定义也不一致。",
+      "detail": "以模型作为连接不同任务集合的共同受测者，同时审计局部效标效度与跨基准预测效度；使用已有轨迹重构任务相关的过程观察，并与学习型 IRT 和对照分析比较。",
+      "findings": "研究发现改进来自有依据的过程信号构建，而非无差别增加中间特征。",
+      "why_it_matters": "可为跨环境过程奖励、训练数据评估与能力归因提供统一测量思路。",
+      "published": "2026-12-02",
+      "score": 95,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "training"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04148"
+        }
+      ],
+      "id": "news-20261204-08"
+    },
+    {
+      "title": "LLM Judge：评审所见信息会改变训练标签测量目标",
+      "summary": "使用 19,269 道可执行验证的金融问答研究 LLM Judge 的信息条件对标签质量的影响。当评审可看到候选答案时，本应衡量题目是否有唯一答案的指标也会强烈区分答案正确性；隐藏答案后该混杂被消除。评审直接检查参考答案而非模型答案时，对一致性争议样本的 AUROC 提高 0.13—0.17。",
+      "intro": "训练数据常用模型一致性或 LLM Judge 替代答案键，但稳定的评分未必代表测量对象正确。",
+      "detail": "为可执行计算题构造错误答案，让五个评审分别打分答案支持程度和题目确定性；通过改变可见信息及改写提示检验测量混杂。",
+      "findings": "较大的受测评审在看到答案时，题目确定性评分的错误答案区分能力达到支持度评分的 94%—99%；隐藏答案仍保留确定性分数的差异。",
+      "why_it_matters": "设计合成数据筛选器时，应分别检验题目可解性、答案正确性和证据支持度，并控制评审的信息输入。",
+      "published": "2026-12-02",
+      "score": 94,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "topics": [
+        "evaluation",
+        "data-synthesis",
+        "training",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04322"
+        }
+      ],
+      "id": "news-20261204-09"
+    },
+    {
+      "title": "Locally Correct, Globally Wrong：Coding Agent 的系统级缺陷",
+      "summary": "研究通过代码归因连接线上软件系统中的 Agent 提交与后续人工纠正，识别出 57 次 Agent 提交中的 95 个缺陷。许多问题涉及数据事实来源不一致或变更未完整传播，超出现有函数级错误分类覆盖范围。仅少数缺陷被自动测试发现，作者提供基于人工纠正记录的初步缺陷检测数据集。",
+      "intro": "局部测试通过不一定意味着整个系统的状态、接口和行为一致。",
+      "detail": "通过代码 blame 追踪 Agent 修改与人工引导修复之间的联系，对照既有函数级错误分类归纳未覆盖的缺陷。",
+      "findings": "样本来自一个已部署系统，观察到自动测试未发现的大量系统级问题；可作为后续扩展数据集的起点。",
+      "why_it_matters": "为 Coding Agent 的跨文件一致性验证、变更传播检查及真实失败任务合成提供参考。",
+      "published": "2026-12-02",
+      "score": 93,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04234"
+        }
+      ],
+      "id": "news-20261204-10"
+    }
+  ]
+}
