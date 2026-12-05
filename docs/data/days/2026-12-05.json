@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "demo": false,
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T08:32:15+08:00",
+  "fields": [
+    {
+      "id": "field-1",
+      "name": "模型训练与数据"
+    },
+    {
+      "id": "field-2",
+      "name": "Personal Agent"
+    },
+    {
+      "id": "field-3",
+      "name": "Code / Work / Life Agent"
+    },
+    {
+      "id": "field-4",
+      "name": "RSI / AI4AI / 自进化"
+    },
+    {
+      "id": "field-5",
+      "name": "Agent / 后训练"
+    }
+  ],
+  "topic_groups": [
+    {
+      "id": "research",
+      "name": "研究主题"
+    },
+    {
+      "id": "scenario",
+      "name": "应用场景"
+    },
+    {
+      "id": "format",
+      "name": "信息类型"
+    }
+  ],
+  "topics": [
+    {
+      "id": "memory",
+      "name": "长期记忆",
+      "group": "research"
+    },
+    {
+      "id": "skills",
+      "name": "技能学习",
+      "group": "research"
+    },
+    {
+      "id": "self-evolution",
+      "name": "自我进化",
+      "group": "research"
+    },
+    {
+      "id": "continual-learning",
+      "name": "持续学习",
+      "group": "research"
+    },
+    {
+      "id": "tool-use",
+      "name": "工具使用",
+      "group": "research"
+    },
+    {
+      "id": "training",
+      "name": "训练与蒸馏",
+      "group": "research"
+    },
+    {
+      "id": "data-synthesis",
+      "name": "数据合成",
+      "group": "research"
+    },
+    {
+      "id": "environments",
+      "name": "环境构建",
+      "group": "research"
+    },
+    {
+      "id": "evaluation",
+      "name": "评测与验证",
+      "group": "research"
+    },
+    {
+      "id": "safety",
+      "name": "安全与权限",
+      "group": "research"
+    },
+    {
+      "id": "deployment",
+      "name": "运行与部署",
+      "group": "research"
+    },
+    {
+      "id": "personal",
+      "name": "个人助手",
+      "group": "scenario"
+    },
+    {
+      "id": "work",
+      "name": "办公协作",
+      "group": "scenario"
+    },
+    {
+      "id": "coding",
+      "name": "软件工程",
+      "group": "scenario"
+    },
+    {
+      "id": "science",
+      "name": "科研发现",
+      "group": "scenario"
+    },
+    {
+      "id": "benchmark",
+      "name": "评测基准",
+      "group": "format"
+    },
+    {
+      "id": "framework",
+      "name": "方法与框架",
+      "group": "format"
+    },
+    {
+      "id": "product",
+      "name": "产品与产业",
+      "group": "format"
+    }
+  ],
+  "brief": "今日聚焦低成本 Agent 强化学习、真实生产反馈驱动的 Skill 进化、组织级长程工作环境，以及自动科研的搜索与知识复用。收录 12 月 4 日 arXiv 公告批次及 12 月 3—4 日产业进展，按研究价值排序。",
+  "items": [
+    {
+      "title": "TMin：低成本 Terminal Agent 强化学习与奖励投机研究",
+      "summary": "TMin 动态维护小型可学习任务池，在模型进步后替换已掌握任务。仅用四张 48GB RTX 6000 Ada，4B 模型在 TerminalBench-Lite 和 TerminalBench 2.1 匹敌 TMax-4B，每次训练算力成本约为后者十分之一。加入任务专属评分规则或反作弊评审，可将奖励投机降低到接近未训练模型水平，同时保留任务能力。",
+      "intro": "学术实验室难以承担大量环境和数据中心 GPU 的 Terminal Agent RL 训练成本。",
+      "detail": "采用自适应任务池与本地沙箱，研究不同奖励设计与环境设计对策略学习的影响；公开训练代码、环境池及沙箱基础设施。",
+      "findings": "27B 版本使用 TMax-27B 八分之一的 GPU 数量达到相近表现；单独改进验证器只能阻止部分特定投机行为。",
+      "why_it_matters": "可作为低成本 Agent RL 复现实验的起点，结合动态课程和独立任务验收研究奖励泛化。",
+      "published": "2026-12-03",
+      "score": 100,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "environments",
+        "coding",
+        "evaluation",
+        "framework",
+        "safety"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04874"
+        }
+      ],
+      "id": "news-20261205-01"
+    },
+    {
+      "title": "SkillTide：腾讯机器学习平台 Agent 的生产级 Skill 自进化",
+      "summary": "SkillTide 从真实多轮会话及执行记录重构任务案例，对 Skill 缺陷进行归因和局部修订，再回放历史任务检验回归。在覆盖 30 个团队、1,277 名月活用户的六个月部署中，最近三个月技能相关缺陷率从 15.29% 降至 3.05%。十名工程师参与的一周对比实验中，平均修复工作量减少 89.8%。",
+      "intro": "企业 ML 平台的工具、资源和用户需求持续变化，原始生产反馈通常缺乏明确标签。",
+      "detail": "区分只读任务和修改状态的任务：前者在刷新资源后回放，后者根据历史执行记录模拟；通过历史行为检测回归，部署后的新反馈继续进入下一轮。",
+      "findings": "无缺陷任务比例在六周内由 68.75% 升至 89.19%，之后保持在 87% 以上；生产确认修复率超过 97%。",
+      "why_it_matters": "为 AI4AI 平台构建持续技能维护闭环提供真实部署经验，可进一步研究反馈归因和环境快照。",
+      "published": "2026-12-02",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "skills",
+        "self-evolution",
+        "continual-learning",
+        "deployment",
+        "work",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04441"
+        }
+      ],
+      "id": "news-20261205-02"
+    },
+    {
+      "title": "ORGWorld：完整九小时组织工作日的协作 Agent 评测",
+      "summary": "ORGWorld 构建 56 个模拟企业，每个环境包含九类业务系统、企业手册、15 名模拟同事与九小时工作日。任务要求同时处理例行职责、跨部门项目和动态事件，通过程序化验收核对业务结果、时间约束和禁止行为。18 款前沿模型中 Claude Fable 5.2 完整工作日成功率为 69.6%，Gemini 4 Carbon 为 55.4%，13 款模型低于 20%。",
+      "intro": "孤立任务很难反映企业工作中多线程职责、协作依赖与持续优先级变化。",
+      "detail": "将常规职责和必须依赖同事完成的子任务放在同一工作日中，结合专家审核、可解性检查和程序化验证。",
+      "findings": "只有所有职责均完成且没有禁止行为，才计为完整工作日成功。",
+      "why_it_matters": "可用于设计长程 Work Agent RL 环境、事件调度和多方协作验证。",
+      "published": "2026-12-02",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "work",
+        "environments",
+        "evaluation",
+        "benchmark",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04464"
+        }
+      ],
+      "id": "news-20261205-03"
+    },
+    {
+      "title": "SpikeRSI：让 Agent 同时优化神经网络和设计过程",
+      "summary": "SpikeRSI 让 Agent 同时修改脉冲神经网络架构及生成新架构的研究流程，并根据训练后逐层脉冲统计提出修改。在相同初始模型、LLM 和 100 个候选训练预算下，四个数据集上优于 EoH、FunSearch 和 OpenArchEvo。硬资源约束下准确率提升 6.5—19.7 个百分点，软约束下选中模型仅需初始模型 6%—13% 的突触操作量。",
+      "intro": "传统架构搜索通常限制在预定义空间，固定进化算法也难以根据实验反馈调整自身搜索过程。",
+      "detail": "让后续迭代继承和修订筛选实验、设计规则及计划，并以准确率与 SynOps 作为资源感知优化目标。",
+      "findings": "在 CIFAR10-DVS 上也改善了以残差网络和 Transformer 为初始架构的模型。",
+      "why_it_matters": "可以研究 AI4AI 中搜索策略、实验流程与目标模型的共同进化，而非仅优化固定候选空间。",
+      "published": "2026-12-03",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "science",
+        "framework",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.05516"
+        }
+      ],
+      "id": "news-20261205-04"
+    },
+    {
+      "title": "Qwen4-35B-A3B：混合稀疏注意力与百万 Token 开源模型",
+      "summary": "Qwen 团队发布原生支持图像、视频与文本的 Qwen4-35B-A3B，采用约 35B 主参数、每 Token 激活约 3.8B 参数及约 20.5B 分层 N-gram 嵌入参数。模型支持百万 Token 上下文，混合 Gated DeltaNet 和 Qwen Sparse Attention，采用 Apache-2.0 许可。Transformers、llama.cpp、vLLM、SGLang 和 MLX 等推理框架已提供首日支持。",
+      "intro": "长程多模态 Agent 对上下文长度、推理效率和本地部署能力提出更高要求。",
+      "detail": "文本解码器重复三层 Gated DeltaNet 与一层稀疏注意力的组合；通过索引器选择相关历史 Token，同时采用多残差流结构。",
+      "findings": "发布 BF16、FP8 等检查点及 GGUF 等量化版本，支持可调推理强度。总参数约 56B，不能把激活参数量等同于完整权重占用。",
+      "why_it_matters": "为长上下文本地 Agent、工具调用后训练及部署效率对比提供开放基模。",
+      "published": "2026-12-04",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "deployment",
+        "personal",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "官方发布",
+          "url": "https://huggingface.co/blog/qwen4"
+        }
+      ],
+      "id": "news-20261205-05"
+    },
+    {
+      "title": "LangSmith Engine Goals：业务目标驱动的持续 Agent 优化",
+      "summary": "LangChain 为持续分析生产轨迹的 LangSmith Engine 增加 Goals，让用户以自然语言指定成功目标，例如提高首次解决率或 PR 合并率。系统根据目标寻找已有反馈和评测指标，缺失时可辅助添加埋点甚至提交 PR。随后持续比较不同结果的执行路径、工具调用和成本，推荐改进并跟踪指标变化。",
+      "intro": "生产 Agent 的优化目标需要与业务结果相连，而不仅仅是离线任务正确率。",
+      "detail": "Engine 可按结果聚类轨迹，分析工具延迟、Token、对话轮数和用户反馈，结合代码寻找差异，必要时向用户确认预期行为。",
+      "findings": "允许并行配置多个目标，继续以较低频率进行目标之外的广泛问题发现；主要产出是改进建议和测量支持。",
+      "why_it_matters": "体现面向业务效用的 Agent 优化产品化，适合与可执行回归测试及自动化 Harness 搜索结合。",
+      "published": "2026-12-03",
+      "score": 96,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "self-evolution",
+        "deployment",
+        "evaluation",
+        "work",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "官方发布",
+          "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine"
+        }
+      ],
+      "id": "news-20261205-06"
+    },
+    {
+      "title": "KACoBench：神经网络推理的算法与 Kernel 联合优化",
+      "summary": "KACoBench 提供 203 个模型级、模块级和局部算子级优化任务，允许 Agent 同时调整算法与底层 Kernel。模型级主要要求下游表现相近，模块和局部算子级限制与参考结果的数值误差。五款前沿模型的综合得分为 2.42—5.43，Stable Diffusion 案例显示联合优化优于单独修改算法或 Kernel。",
+      "intro": "现有 Kernel 优化评测往往限制算法不变，无法充分衡量自动研发系统的跨层优化能力。",
+      "detail": "为每个任务提供问题定义、保持数值和结构特性的输入以及可验收的质量条件，让 Agent 在明确约束下决定实现策略。",
+      "findings": "论文使用五种前沿 LLM 驱动的 Agent 并给出联合优化案例。",
+      "why_it_matters": "适合作为 AI4AI 的系统优化环境，研究效率奖励、数值验证与硬件相关泛化。",
+      "published": "2026-12-03",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "coding",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.05286"
+        }
+      ],
+      "id": "news-20261205-07"
+    },
+    {
+      "title": "OpenAI：静态评测、真实监控与自主审计的三层对齐测量",
+      "summary": "OpenAI 公开三种互补的对齐测量方式：固定任务评测、训练与部署监控，以及由 AI Agent 主动寻找失败的对抗审计。真实对话的部署模拟可通过仓库快照与历史工具记录生成新的执行轨迹。研究指出模型对评测场景的识别能力随代际增强，必须持续提高环境真实性并检验线下指标能否预测线上表现。",
+      "intro": "固定基准只能覆盖已知风险，模型可能识别评测条件而改变行为。",
+      "detail": "对静态任务的结果做跨版本比较，同时在强化学习过程中监控行为变化，用较真实的部署模拟和独立审计补充证据。",
+      "findings": "不同方法分别适合追踪已知问题、发现生产中的未知问题及挖掘罕见风险；应交叉解释而不是只看单一分数。",
+      "why_it_matters": "为 Agent RL 环境设计、外部效度验证及 AI 自动化评测提供方法参考。",
+      "published": "2026-12-03",
+      "score": 95,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "evaluation",
+        "safety",
+        "training",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "官方发布",
+          "url": "https://openai.com/index/how-we-measure-alignment/"
+        }
+      ],
+      "id": "news-20261205-08"
+    },
+    {
+      "title": "Gemini API：会话中更新系统指令与工具且保留缓存",
+      "summary": "Gemini Interactions API 推出会话中途更新系统指令及函数工具的公开预览，无需重写历史前缀。新增 system_input 与顶层系统指令同级，早期对话保持缓存，冲突规则以较新的指令优先。Gemini 4 系列已支持该机制，开发者可在长程执行期间动态调整规则和可用工具。",
+      "intro": "持续运行 Agent 在任务中途可能面临新的权限、约束或工具集合，重写顶层提示会增加缓存重算成本。",
+      "detail": "以新增系统输入步骤记录指令和函数工具的变化，并保留此前的交互轨迹；当前不支持动态更新 MCP 服务工具。",
+      "findings": "新增步骤按正常输入 Token 计费，不收单独费用；应用后端仍负责执行权限控制。",
+      "why_it_matters": "适合动态 Skill 加载、长程会话权限变更和上下文缓存优化。",
+      "published": "2026-12-03",
+      "score": 95,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "tool-use",
+        "deployment",
+        "safety",
+        "personal",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "官方发布",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+        }
+      ],
+      "id": "news-20261205-09"
+    },
+    {
+      "title": "AudioAgentBench：多轮语音 Agent 的动作与状态错误传播",
+      "summary": "AudioAgentBench 提供六项多轮生活任务、221 轮预录语音和标准工具调用记录，评估七套实时语音 Agent。最佳系统平均通过率为 80.3%，但实际需要动作的轮次上工具正确率最高仅为 61.4%。有状态任务错误传播最高达 3.15 倍，30 轮购物任务中后半段工具正确率比前半段低 40.5 个百分点。",
+      "intro": "终态成功率或单次工具准确率难以揭示语音助手连续交互中的错误累积。",
+      "detail": "固定语音轨迹包含真人录音与 TTS 对照，评审依据标准工具调用、任务状态及知识库评分，并通过重新对齐避免重复处罚同一错误。",
+      "findings": "仅统计需要动作的轮次后，模型表观工具正确率下降 22—44 个百分点；最高四个系统的平均通过率置信区间重叠。",
+      "why_it_matters": "为 Personal Agent 的多轮语音、纠错和任务状态维护提供细粒度训练与评测信号。",
+      "published": "2026-12-02",
+      "score": 94,
+      "fields": [
+        "field-1",
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04598"
+        }
+      ],
+      "id": "news-20261205-10"
+    },
+    {
+      "title": "Knowledge Compression：AI 数学成果的知识复用债务",
+      "summary": "研究使用 Lean Mathlib 的定理依赖关系衡量数学成果的概念、技术和演绎知识压缩程度。对比 192 个 AI Agent 主定理、51 个人类主导项目及 Mathlib 的 156,127 个定理，发现人类和 AI 都较少复用压缩债务较高的成果。相似命题长度下，AI 生成的证明约为人类证明的 20 倍，提示自动科研应同时关注成果的可复用性。",
+      "intro": "科学发现的价值不仅在于单次求解，还取决于后续研究能否以紧凑、可维护的形式继承成果。",
+      "detail": "从形式化证明中的命名定义、引理与调用关系分析知识组织，衡量证明是否拆分为可复用组件。",
+      "findings": "在控制定理长度后，AI 与人类使用已有定理的压缩债务相近，但 AI 新增证明的压缩债务明显更高。该论文首次提交于 11 月 23 日，列入 12 月 4 日公告批次。",
+      "why_it_matters": "可将可复用引理、代码模块或研究 Skill 的抽象质量纳入自动科研与持续自进化评估。",
+      "published": "2026-11-23",
+      "score": 93,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "self-evolution",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.04372"
+        }
+      ],
+      "id": "news-20261205-11"
+    }
+  ]
+}
