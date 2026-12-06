@@ -1,0 +1,202 @@
+{
+  "field": "field-1",
+  "date": "2026-12-06",
+  "items": [
+    {
+      "title": "FantasticML：以专家复现实验验证 AI 自主机器学习研究",
+      "summary": "BAIR 发布覆盖七个研究领域的 48 项真实 ML 研究任务，每项由领域专家重建竞争方法并设置独立验证环境。七款前沿 Coding Agent 中，几乎每项任务均至少有一款超越该任务复现的人类最优方法，但多数改进仍来自既有技术的重组。由真实实验构建的 FanML-Alchemy 方法排序问答与 46 项任务的模型平均表现相关系数达到 0.92。",
+      "intro": "单论文复现不能等价于超越整个领域的研究前沿。",
+      "detail": "每项任务至少两名专家参与，参考方法中位数为 10 种，评分设置中位数为 4 个；提交代码在独立容器中重新运行，隐藏测试数据和评分细节。",
+      "findings": "单模型全量评测约需 3000 H100 小时；专家发现少数新的设计机制，但不同 Agent 经常收敛到相似方案。",
+      "why_it_matters": "可将跨方法、跨规模的可执行复现与轻量代理指标结合，构建更有研究含量的 AI4AI 训练环境。",
+      "published": "2026-12-05",
+      "score": 100,
+      "topics": [
+        "science",
+        "evaluation",
+        "benchmark",
+        "training",
+        "environments"
+      ],
+      "sources": [
+        {
+          "name": "BAIR 官方报告",
+          "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/"
+        }
+      ]
+    },
+    {
+      "title": "MiniMax M4 / Forge V2.0：万卡级 Agent RL 与多教师在策略蒸馏",
+      "summary": "MiniMax 发布 2.74T 总参数、66B 激活参数、百万 Token 上下文的 M4，并披露支撑它的 Forge V2.0 训练体系。强化学习投入约为预训练算力的 20%，28 个领域专家策略通过统一模型整合，AFlow 接入多种 Harness 与沙箱并支持预测式 Rollout 调度。官方报告专家负载均衡使训练效率提升约 15%、Decode 吞吐提升 18%，目前已提供 API，模型权重计划后续发布。",
+      "intro": "长程 Agent RL 的瓶颈不仅在算法，也在异构加速器、工具等待、训练与推理数值一致性。",
+      "detail": "预测式调度根据会话进度、工具耗时和输出长度预测切换 Prefill/Decode 资源；半异步 Rollout 与长尾加速引擎协同，AFlow 解耦任务编排，专家权重按需热切换支持 MOPD。",
+      "findings": "模型采用 MSA2 与 MFlashKV 降低长上下文显存压力；官方称早期模型参与数据建设与研发流程，但这不等于已建立可独立验证的递归改进闭环。",
+      "why_it_matters": "可深入研究长轨迹调度、训推一致性、多领域专家 RL 和在策略蒸馏在实际大规模系统中的相互作用。",
+      "published": "2026-12-04",
+      "score": 99,
+      "topics": [
+        "training",
+        "deployment",
+        "coding",
+        "tool-use",
+        "framework",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "M4 官方发布",
+          "url": "https://www.minimax.io/blog/m4"
+        },
+        {
+          "name": "Forge V2.0 技术报告",
+          "url": "https://www.minimax.io/blog/forge-v2"
+        }
+      ]
+    },
+    {
+      "title": "NoteTaker：通过未来任务回报训练跨任务经验记忆",
+      "summary": "NoteTaker 将任务执行与经验归纳解耦，训练独立的笔记模型在每次任务后更新持续记忆。先用教师生成的笔记做 SFT，再以受当前记忆更新影响的后续任务回报进行 RL，而非仅优化下一任务。使用 Qwen3.5-9B 执行 40 项任务流时，训练后的 9B 笔记模型将三个环境的留出集平均成功率从 33.6% 提升至 53.8%。",
+      "intro": "记忆系统能否保存可迁移规则，与检索历史内容和执行任务的能力是不同问题。",
+      "detail": "最小化记忆 Harness 的人工限制，让笔记策略自由保留和重写文本，采用因果累积奖励给较早的笔记更新分配后续收益。",
+      "findings": "收益可迁移到未见工具、环境、其他执行模型的轨迹以及比训练更长的任务流；经验价值不一定在紧接的下一项任务中体现。",
+      "why_it_matters": "适合研究 Personal Agent 的长期记忆写入策略、跨任务信用分配与部署期持续学习。",
+      "published": "2026-12-03",
+      "score": 98,
+      "topics": [
+        "memory",
+        "continual-learning",
+        "training",
+        "personal",
+        "framework",
+        "self-evolution"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06319"
+        }
+      ]
+    },
+    {
+      "title": "Waiting for Gödel：区分 Agent 自我改进与改进能力本身的增长",
+      "summary": "研究将 Agent 的修改者和被修改对象分离，在相同目标上比较初始与自改进后的编辑器。五个模型、三个基准的实验表明，自我修改能提升任务表现，但进化后的编辑器没有稳定地生成更有效的修改，尽管单次编辑 Token 减少。另一项匹配调用预算的独立算法设计研究同样发现，自改写程序相对固定驱动器没有稳定优势。",
+      "intro": "仅观察系统任务分数加速增长，无法区分搜索累积与改进能力增强。",
+      "detail": "固定目标以交换不同阶段的编辑器，另一个独立研究在六个伪布尔问题上控制嵌套调用预算、比较自应用与有状态固定驱动器。",
+      "findings": "第二项研究第 5 代差值为 0.003，90% 置信区间为 −0.027 至 0.032，落在预设等效边界内；这些结果针对各自评测设置，并不否定其他 RSI 路径。",
+      "why_it_matters": "RSI 评测可增加固定目标、预算匹配、编辑器交换和随机种子对照，避免把普通迭代优化误认为递归能力增长。",
+      "published": "2026-12-03",
+      "score": 97,
+      "topics": [
+        "self-evolution",
+        "evaluation",
+        "science",
+        "framework",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "Waiting for Gödel 原始论文",
+          "url": "https://arxiv.org/abs/2612.06167"
+        },
+        {
+          "name": "独立等预算研究",
+          "url": "https://arxiv.org/abs/2612.04773"
+        }
+      ]
+    },
+    {
+      "title": "Scale RSI Bench：覆盖十个 AI 研发领域的隐藏测试",
+      "summary": "Scale Labs 联合约 60 名研究者构建 45 项 AI 研发任务，涵盖数据、架构、训练、推理和评测等十个方向。每项任务提供基线、可用算力及验证脚本，最终在隔离环境的隐藏测试中按相对改进幅度计分。13 款受测模型中，GPT-6.2 Astra 平均缩小基线至理论最优差距的 29.7%，而预训练类别最佳均值仅为 6.2%。",
+      "intro": "AI 研发任务通常没有已知最优解，需要测量相对于现有方案的增益而非简单二元通过。",
+      "detail": "单任务预算最高为 12 H100 小时，提交包含方法和复现配方，评分将基线映射为零、理论最优映射为 100；每模型每任务三次独立尝试。",
+      "findings": "Claude Fable 5.2 的平均差距缩小比例为 27.4%，任务入库经过基线复测、评分器审计和人工复核。",
+      "why_it_matters": "适合与 FantasticML 对照研究：前者覆盖 AI 研发流程广度，后者强调领域方法复现与实验深度。",
+      "published": "2026-12-02",
+      "score": 96,
+      "topics": [
+        "science",
+        "training",
+        "evaluation",
+        "benchmark",
+        "environments"
+      ],
+      "sources": [
+        {
+          "name": "Scale Labs 官方报告",
+          "url": "https://labs.scale.com/blog/rsi-bench"
+        }
+      ]
+    },
+    {
+      "title": "DR Tulu 2 / DR-Anything：离线模拟搜索环境训练 Deep Research Agent",
+      "summary": "Ai2 以文档集合和少量种子问题自动生成研究问题、评分规则及带干扰文档的本地检索环境。基于 Qwen3.5-4B 直接进行 RL 的 DR Tulu 2 在十项基准上平均达到 49.3 分，比最强受测开放 Deep Research 基线高 9.7 分。在匹配训练实验中，模拟搜索成本由 4548 美元降至 17.52 美元，三个真实网页测试平均得分由 35.4 提升至 38.2。",
+      "intro": "商业搜索 API 的价格、限流和延迟使长程研究 Agent 训练难以扩展。",
+      "detail": "先由研究 Agent 从种子收集证据并生成题目与验收规则，再采集可能查询的网页结果，建立 BM25 检索器，允许搜索和终端式文档阅读；先通用 Web 后科学和金融训练。",
+      "findings": "训练支持 128K 上下文与每轨迹最多 150 次工具调用；公开权重、训练基础设施及模拟环境。",
+      "why_it_matters": "为低成本自动构造 Deep Research RL 环境提供可复用方案，可继续研究检索干扰难度与跨域能力迁移。",
+      "published": "2026-12-01",
+      "score": 96,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "environments",
+        "tool-use",
+        "science",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "Ai2 官方技术报告",
+          "url": "https://allenai.org/blog/dr-tulu2"
+        }
+      ]
+    },
+    {
+      "title": "Cooperation Bench：具有动态人际协作的真实感办公环境",
+      "summary": "Scale Labs 基于 AgentEnv 构建 75 项物业管理工作任务，涉及 21 名员工、41 名外部联系人和 11 个办公工具。Agent 必须通过邮件或 Slack 获取授权和信息，并应对每个任务开始后改变正确终态的事件。22 款模型中最佳 GPT-6.2 Astra 仅在约 39% 的任务上三次均成功，Claude Fable 5.2 约为 36%。",
+      "intro": "真实办公任务常存在角色权限、多人协作和不断变化的事实，静态工具调用评测难以覆盖。",
+      "detail": "将人员响应与时间、状态、动作触发器绑定，评分器只读检查业务系统最终状态；公开 25 项任务及其环境、评分规则与轨迹。",
+      "findings": "最佳模型单次运行通过率约 57%，仍明显高于三次均成功的比例，揭示执行稳定性缺口。",
+      "why_it_matters": "可研究 Work Agent 的动态重规划、信息确认、等待与协作行为，并设计针对性的多方交互任务。",
+      "published": "2026-12-01",
+      "score": 95,
+      "topics": [
+        "work",
+        "environments",
+        "tool-use",
+        "evaluation",
+        "benchmark",
+        "safety"
+      ],
+      "sources": [
+        {
+          "name": "Scale Labs 官方报告",
+          "url": "https://labs.scale.com/blog/cooperation-bench"
+        }
+      ]
+    },
+    {
+      "title": "Finance Last Exam：专家验收驱动的多产物金融 Work Agent 评测",
+      "summary": "MiniMax 联合约 40 名金融从业者构建 28 项多小时至多日任务，覆盖五类业务、1335 项二元检查及 89 项硬性验收门槛。八款模型在简要任务指令下的普通加权均分为 49.8，应用硬性门槛后降为 27.6，最高仅 38.3。任务要求处理版本冲突、跨表格与报告的一致性以及多轮需求变化，强调专业工作交付而非孤立问答。",
+      "intro": "真实机构任务往往需要可联动的表格、文档及演示材料，局部正确不足以通过最终审查。",
+      "detail": "从行业任务分解开始，结合专家访谈、原始材料清理、离线可解性验证和多模型验收；公开任务简介与评分方法，原始可执行包为受控私有评测。",
+      "findings": "机械操作准确率为 59.3%，判断类检查为 48.8%；关键失败包括权威资料选择、财务恒等式和多轮更新传播。",
+      "why_it_matters": "为领域 Work Agent 数据构造提供 Task–World–Rubric 方法参考，尤其适合研究跨产物一致性和硬约束验证。",
+      "published": "2026-12-05",
+      "score": 94,
+      "topics": [
+        "work",
+        "evaluation",
+        "benchmark",
+        "environments",
+        "data-synthesis"
+      ],
+      "sources": [
+        {
+          "name": "MiniMax 官方报告",
+          "url": "https://www.minimax.io/blog/finance-last-exam"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "field": "field-2",
+  "date": "2026-12-06",
+  "items": [
+    {
+      "title": "MiniMax M4 / Forge V2.0：万卡级 Agent RL 与多教师在策略蒸馏",
+      "summary": "MiniMax 发布 2.74T 总参数、66B 激活参数、百万 Token 上下文的 M4，并披露支撑它的 Forge V2.0 训练体系。强化学习投入约为预训练算力的 20%，28 个领域专家策略通过统一模型整合，AFlow 接入多种 Harness 与沙箱并支持预测式 Rollout 调度。官方报告专家负载均衡使训练效率提升约 15%、Decode 吞吐提升 18%，目前已提供 API，模型权重计划后续发布。",
+      "intro": "长程 Agent RL 的瓶颈不仅在算法，也在异构加速器、工具等待、训练与推理数值一致性。",
+      "detail": "预测式调度根据会话进度、工具耗时和输出长度预测切换 Prefill/Decode 资源；半异步 Rollout 与长尾加速引擎协同，AFlow 解耦任务编排，专家权重按需热切换支持 MOPD。",
+      "findings": "模型采用 MSA2 与 MFlashKV 降低长上下文显存压力；官方称早期模型参与数据建设与研发流程，但这不等于已建立可独立验证的递归改进闭环。",
+      "why_it_matters": "可深入研究长轨迹调度、训推一致性、多领域专家 RL 和在策略蒸馏在实际大规模系统中的相互作用。",
+      "published": "2026-12-04",
+      "score": 99,
+      "topics": [
+        "training",
+        "deployment",
+        "coding",
+        "tool-use",
+        "framework",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "M4 官方发布",
+          "url": "https://www.minimax.io/blog/m4"
+        },
+        {
+          "name": "Forge V2.0 技术报告",
+          "url": "https://www.minimax.io/blog/forge-v2"
+        }
+      ]
+    },
+    {
+      "title": "NoteTaker：通过未来任务回报训练跨任务经验记忆",
+      "summary": "NoteTaker 将任务执行与经验归纳解耦，训练独立的笔记模型在每次任务后更新持续记忆。先用教师生成的笔记做 SFT，再以受当前记忆更新影响的后续任务回报进行 RL，而非仅优化下一任务。使用 Qwen3.5-9B 执行 40 项任务流时，训练后的 9B 笔记模型将三个环境的留出集平均成功率从 33.6% 提升至 53.8%。",
+      "intro": "记忆系统能否保存可迁移规则，与检索历史内容和执行任务的能力是不同问题。",
+      "detail": "最小化记忆 Harness 的人工限制，让笔记策略自由保留和重写文本，采用因果累积奖励给较早的笔记更新分配后续收益。",
+      "findings": "收益可迁移到未见工具、环境、其他执行模型的轨迹以及比训练更长的任务流；经验价值不一定在紧接的下一项任务中体现。",
+      "why_it_matters": "适合研究 Personal Agent 的长期记忆写入策略、跨任务信用分配与部署期持续学习。",
+      "published": "2026-12-03",
+      "score": 98,
+      "topics": [
+        "memory",
+        "continual-learning",
+        "training",
+        "personal",
+        "framework",
+        "self-evolution"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06319"
+        }
+      ]
+    },
+    {
+      "title": "Cooperation Bench：具有动态人际协作的真实感办公环境",
+      "summary": "Scale Labs 基于 AgentEnv 构建 75 项物业管理工作任务，涉及 21 名员工、41 名外部联系人和 11 个办公工具。Agent 必须通过邮件或 Slack 获取授权和信息，并应对每个任务开始后改变正确终态的事件。22 款模型中最佳 GPT-6.2 Astra 仅在约 39% 的任务上三次均成功，Claude Fable 5.2 约为 36%。",
+      "intro": "真实办公任务常存在角色权限、多人协作和不断变化的事实，静态工具调用评测难以覆盖。",
+      "detail": "将人员响应与时间、状态、动作触发器绑定，评分器只读检查业务系统最终状态；公开 25 项任务及其环境、评分规则与轨迹。",
+      "findings": "最佳模型单次运行通过率约 57%，仍明显高于三次均成功的比例，揭示执行稳定性缺口。",
+      "why_it_matters": "可研究 Work Agent 的动态重规划、信息确认、等待与协作行为，并设计针对性的多方交互任务。",
+      "published": "2026-12-01",
+      "score": 95,
+      "topics": [
+        "work",
+        "environments",
+        "tool-use",
+        "evaluation",
+        "benchmark",
+        "safety"
+      ],
+      "sources": [
+        {
+          "name": "Scale Labs 官方报告",
+          "url": "https://labs.scale.com/blog/cooperation-bench"
+        }
+      ]
+    }
+  ]
+}
