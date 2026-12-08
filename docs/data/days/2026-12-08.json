@@ -1,0 +1,1057 @@
+{
+  "schema_version": 1,
+  "demo": false,
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T11:02:00+08:00",
+  "fields": [
+    {
+      "id": "field-1",
+      "name": "模型训练与数据"
+    },
+    {
+      "id": "field-2",
+      "name": "Personal Agent"
+    },
+    {
+      "id": "field-3",
+      "name": "Code / Work / Life Agent"
+    },
+    {
+      "id": "field-4",
+      "name": "RSI / AI4AI / 自进化"
+    },
+    {
+      "id": "field-5",
+      "name": "Agent / 后训练"
+    }
+  ],
+  "topic_groups": [
+    {
+      "id": "research",
+      "name": "研究主题"
+    },
+    {
+      "id": "scenario",
+      "name": "应用场景"
+    },
+    {
+      "id": "format",
+      "name": "信息类型"
+    }
+  ],
+  "topics": [
+    {
+      "id": "memory",
+      "name": "长期记忆",
+      "group": "research"
+    },
+    {
+      "id": "skills",
+      "name": "技能学习",
+      "group": "research"
+    },
+    {
+      "id": "self-evolution",
+      "name": "自我进化",
+      "group": "research"
+    },
+    {
+      "id": "continual-learning",
+      "name": "持续学习",
+      "group": "research"
+    },
+    {
+      "id": "tool-use",
+      "name": "工具使用",
+      "group": "research"
+    },
+    {
+      "id": "training",
+      "name": "训练与蒸馏",
+      "group": "research"
+    },
+    {
+      "id": "data-synthesis",
+      "name": "数据合成",
+      "group": "research"
+    },
+    {
+      "id": "environments",
+      "name": "环境构建",
+      "group": "research"
+    },
+    {
+      "id": "evaluation",
+      "name": "评测与验证",
+      "group": "research"
+    },
+    {
+      "id": "safety",
+      "name": "安全与权限",
+      "group": "research"
+    },
+    {
+      "id": "deployment",
+      "name": "运行与部署",
+      "group": "research"
+    },
+    {
+      "id": "personal",
+      "name": "个人助手",
+      "group": "scenario"
+    },
+    {
+      "id": "work",
+      "name": "办公协作",
+      "group": "scenario"
+    },
+    {
+      "id": "coding",
+      "name": "软件工程",
+      "group": "scenario"
+    },
+    {
+      "id": "science",
+      "name": "科研发现",
+      "group": "scenario"
+    },
+    {
+      "id": "benchmark",
+      "name": "评测基准",
+      "group": "format"
+    },
+    {
+      "id": "framework",
+      "name": "方法与框架",
+      "group": "format"
+    },
+    {
+      "id": "product",
+      "name": "产品与产业",
+      "group": "format"
+    }
+  ],
+  "brief": "今日重点：真实科研与 AI 研发环境、反事实 Agent 修复、模型与 Harness 联合进化，以及可验证训练环境和个人上下文互操作。收录 12 月 7—8 日产业动态、12 月 7 日公开论文批次及近期未入榜研究。",
+  "items": [
+    {
+      "id": "news-20261208-01",
+      "title": "Scale AI4Sci-Bench：真实实验室数据与八小时科研 Agent 评测",
+      "summary": "Scale Labs 与十余所科研机构构建 100 个真实科研任务，Agent 使用原始数据和专业工具，最长独立执行 8 小时。评分器在隔离容器中复跑提交代码；31 题尚无受测模型通过。任务从已知答案延伸至专家工作流与开放科研问题。",
+      "intro": "科学问答无法充分反映实际实验分析能力。",
+      "detail": "168 项原始任务设计筛选为 100 项，分为已知答案 20 项、专家工作流 41 项、开放问题 39 项；设置隐藏参考结果和独立验证器，针对抄袭与错误输出进行控制测试。",
+      "findings": "评测要求真实可运行的交付物，开放问题可按可验证里程碑评分。",
+      "why_it_matters": "适合构建 Terminal-Bench-Science 式专业领域 RL 环境，将真实科研流程、专家标准和可复跑 artifact 结合。",
+      "published": "2026-12-07",
+      "score": 100,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "benchmark",
+        "environments"
+      ],
+      "sources": [
+        {
+          "name": "官方原文 / 项目",
+          "url": "https://labs.scale.com/blog/ai4sci"
+        },
+        {
+          "name": "相关原始资料",
+          "url": "https://labs.scale.com/papers/ai4sci"
+        },
+        {
+          "name": "相关原始资料",
+          "url": "https://labs.scale.com/ai4science/tasks"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-02",
+      "title": "Surge AI：2,209 条专家工程任务训练 GLM-5.3 的工程判断力",
+      "summary": "Surge 使用 2,209 条专家构造的真实工程任务进行 RL，sudo L7 从 14.4% 提升至 30.3%，Terminal-Bench 4 从 34.8% 提升至 59.1%。奖励不仅检查代码正确性，还评价风险判断、需求完整性与验证质量。DeepSWE 同样提升 8.3 个百分点。",
+      "intro": "测试通过不等于工程决策正确。",
+      "detail": "409 条任务含错误前提，98% 包含必须避免的关键错误，82% 包含真实报告的关键标准；专家 rubric 约束不可接受的决策。",
+      "findings": "案例显示训练后更能质疑不合理需求、识别授权边界，并验证完整用户目标。官网同时显示 12 月 7 日和 8 日。",
+      "why_it_matters": "值得研究高价值专家任务的奖励设计与跨环境迁移，而不只是扩大轨迹数量。",
+      "published": "2026-12-07",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "coding",
+        "evaluation",
+        "data-synthesis"
+      ],
+      "sources": [
+        {
+          "name": "官方原文 / 项目",
+          "url": "https://surgehq.ai/blog/teaching-engineering-judgment-glm-5-3"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-03",
+      "title": "Meta Mini-Frontier-Lab：从预训练到 RLHF 的 AI 研发全流程评测",
+      "summary": "Meta 联合多所高校构建 29 项真实 AI 研发任务，覆盖预训练、RL、架构、数据、推理与对齐。每项任务使用 8 GPU 节点，最长执行 14 小时。最佳配置达到专家目标的任务比例仍仅 3.4%。",
+      "intro": "AI4AI 评测需要真正改变模型或训练系统，而非只修复代码。",
+      "detail": "任务包含训练实验、算法和系统优化；Chain-of-Environments 将不同研发环节组织为可执行环境。",
+      "findings": "Frontier Score 衡量基线与专家目标之间差距的缩小程度，不等同于任务通过率。",
+      "why_it_matters": "可研究长程研发规划、实验资源分配及跨阶段改进的累积效果。",
+      "published": "2026-12-06",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "training",
+        "evaluation",
+        "benchmark",
+        "environments",
+        "self-evolution"
+      ],
+      "sources": [
+        {
+          "name": "官方原文 / 项目",
+          "url": "https://mini-frontier-lab.ai/"
+        },
+        {
+          "name": "相关原始资料",
+          "url": "https://github.com/facebookresearch/mini-frontier-lab"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-04",
+      "title": "CORA：用反事实续跑训练独立 Agent 修复模型",
+      "summary": "CORA 从 AppWorld、BFCL、WebArena、OSWorld 的真实执行状态采样，恢复相同环境并比较原动作与替代动作的长期收益。678 个任务产生 10,080 条基础配对续跑记录。固定 Executor 时，OSWorld 成功率从 49.1% 提升至 56.4%，WebArena 从 40% 提升至 46.7%。",
+      "intro": "失败轨迹中的关键错误状态需要因果监督，而不是简单让教师改写动作。",
+      "detail": "先恢复状态与历史，固定后续 Executor 分别续跑原动作和候选动作；筛选正收益候选后再独立续跑八次确认。Locate 选择干预点，Generate 产生替代动作，Anticipate 估计长期收益和风险。",
+      "findings": "AppWorld 有害替换率为 4.0%，移除 Anticipate 后为 8.1%；验证过的动作还可蒸馏回 Executor。",
+      "why_it_matters": "可从有效修复的机制出发生成可迁移任务族，并研究失败边界与长程信用分配。",
+      "published": "2026-12-04",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "tool-use",
+        "data-synthesis",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07560"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-05",
+      "title": "CoEvo-RSI：基于干预效果分配模型与 Harness 的联合进化数据",
+      "summary": "CoEvo-RSI 同时更新模型权重和执行 Harness，避免单独进化造成能力与接口错配。它根据另一组件最近更新的实测效果及历史干预加权的失败归因分配任务。四个基准、40 轮实验中，方法持续改进，而多种分配基线趋于饱和或下降。",
+      "intro": "固定归因规则在长期进化中可能逐渐失效。",
+      "detail": "以对方组件的变化和历史干预结果动态计算训练样本的归属，减少将所有轨迹同时交给两侧更新所产生的噪声。",
+      "findings": "论文重点是长期联合优化稳定性，而不是单次搜索得到更优 Harness。",
+      "why_it_matters": "适合研究自进化系统的动态数据路由、组件归因和稳定性。",
+      "published": "2026-12-04",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "continual-learning",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06756"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-06",
+      "title": "WebRelay：先规划后措辞的可验证浏览器长程任务合成",
+      "summary": "WebRelay 从 517 个网站构建类型化信息流图，先锁定跨站路径、交付物和可检查要求，再由模型选择实体与生成任务描述。共合成 3,549 个任务，并人工审核 100 个真实网站任务。评测同时检查交付物、执行过程和答案，减少仅凭模型先验答对的情况。",
+      "intro": "浏览器任务需要可追踪的真实网页证据。",
+      "detail": "使用轨迹与截图进行多层验证，答案键允许网页内容随时间变化；12 月 7 日进入 HF 热点。",
+      "findings": "任务构建先确定依赖和可验证约束，再进行语言生成。",
+      "why_it_matters": "适合研究跨站信息依赖、环境生成及过程级 verifier。",
+      "published": "2026-12-01",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "evaluation",
+        "benchmark",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.02298"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-07",
+      "title": "ProgramGen：从真实仓库自动构造正向与逆向 Coding RL 环境",
+      "summary": "ProgramGen 将真实仓库转为两类可执行任务：按规格实现仓库，以及不看源码重建参考程序。通过构建、任务生成、验证三个阶段控制环境质量，仅重生成失败部分。2,585 条轨迹使 Qwen3.8-27B 在 ProgramBench 从 48.0% 提升至 61.0%。",
+      "intro": "长程开发任务需要真实依赖、可运行工作区和可靠测试。",
+      "detail": "正向任务用仓库原有测试评分，逆向任务由生成流程构造测试；规则程序负责安装依赖、提取接口与执行检查。",
+      "findings": "DeepSWE 从 41.6% 提升至 60.2%，Terminal-Bench 2.1 从 60.7% 提升至 70.8%；12 月 7 日进入 HF 热点。",
+      "why_it_matters": "为大规模可执行 Coding RL 环境提供可复用的数据生产流程。",
+      "published": "2026-12-02",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "coding",
+        "training",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.03336"
+        },
+        {
+          "name": "相关原始资料",
+          "url": "https://github.com/LegoX/ProgramGen"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-08",
+      "title": "Agentic Data Curation：让 Coding Agent 自动改进训练数据生成器",
+      "summary": "研究让 Coding Agent 循环编写示范生成代码、训练机器人策略、评估失败并修改生成器。25 个任务覆盖 9 个基准，11 个单任务的平均成功率由 34.5% 提升至 98.0%。部分仿真训练策略可零样本迁移到真实机器人。",
+      "intro": "教师程序本身成功并不保证学生策略能从示范中学会。",
+      "detail": "以学生失败反馈定位生成数据中的停顿、歧义策略及不可靠动作，再修改生成代码并重新训练。",
+      "findings": "主要结果来自机器人模仿学习，12 月 7 日进入 HF 热点。",
+      "why_it_matters": "可将同样的闭环迁移至 Agent task generator，按学生能力缺口优化数据生产程序。",
+      "published": "2026-12-03",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "data-synthesis",
+        "training",
+        "self-evolution",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06252"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-09",
+      "title": "Hugging Face Harness Adapters：面向特定执行框架的 LoRA 后训练",
+      "summary": "Hugging Face 提出为不同 Agent Harness 训练小型 LoRA adapter，避免让基模重新学习全部工具协议。Inkling 2 Mini 在 Pi Harness 的 Terminal-Bench 2.1 pass@3 从 56.2% 提升至 70.8%。后训练的优化对象进一步延伸至模型与运行时的接口。",
+      "intro": "相同模型在不同工具协议和执行框架中可能表现不同。",
+      "detail": "针对具体 Harness 适配动作格式、工具调用及执行习惯，使用参数高效微调而非全量模型重训。",
+      "findings": "结果对应特定模型与 Harness 组合，适合比较跨框架迁移与适配成本。",
+      "why_it_matters": "可研究按 Harness、任务类型或工具族路由 adapter 的方法。",
+      "published": "2026-12-07",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "tool-use",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "官方原文 / 项目",
+          "url": "https://huggingface.co/blog/harness-adapters-for-all"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-10",
+      "title": "Interoperable Context：OpenAI 等四家公司推动 Agent 上下文互操作",
+      "summary": "OpenAI、Microsoft、NVIDIA 与 Notion 推动跨 Agent 的上下文互操作，希望技能、指令、插件、知识库及工作产物可跨工具复用。倡议以 MCP、AGENTS.md 等现有标准为基础。它是标准化合作承诺，而非已经上线的完整个人记忆迁移协议。",
+      "intro": "长期积累的上下文可能成为用户切换 Agent 的成本。",
+      "detail": "围绕可共享的上下文资源扩展既有标准，并邀请更多生态参与者。",
+      "findings": "个人对话历史和内部记忆状态不属于已明确实现的迁移范围。",
+      "why_it_matters": "值得研究具备时间、来源、权限、更新和删除语义的可移植 Personal Memory。",
+      "published": "2026-12-07",
+      "score": 96,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "memory",
+        "skills",
+        "tool-use",
+        "personal",
+        "work",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "官方原文 / 项目",
+          "url": "https://interoperable-context.org/"
+        },
+        {
+          "name": "相关原始资料",
+          "url": "https://www.investing.com/news/stock-market-news/nvidia-openai-microsoft-to-form-consortium-to-make-ai-agents-interoperable-bloomberg-news-reports-5071503"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-11",
+      "title": "ReviewBench-M：从真实 Code Review 构造可执行维护任务",
+      "summary": "ReviewBench-M 将真实代码审查转化为可执行的软件维护任务，考察 Agent 能否解决审查提出的问题。它关注代码可维护性而不只是功能测试通过。评测思路将真实工程反馈引入 Coding Agent 的任务构造。",
+      "intro": "现有代码评测通常侧重功能正确性。",
+      "detail": "以真实 Code Review 及对应仓库状态为种子，构建针对维护需求的任务。",
+      "findings": "功能测试与工程质量应分别评价。",
+      "why_it_matters": "适合研究基于 PR review 的训练数据、可维护性 verifier 和专家反馈。",
+      "published": "2026-12-04",
+      "score": 95,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "benchmark",
+        "environments"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07307"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-12",
+      "title": "ReActOPSD：纠正 Agent 在策略蒸馏中的 Teacher 误导",
+      "summary": "ReActOPSD 关注在策略蒸馏中 Teacher 被 Student 错误推理历史误导的问题。研究将这种偏差作为 Agent 蒸馏的关键瓶颈，而非仅增加教师轨迹。核心价值是让教师监督更有效地纠正执行过程中的错误。",
+      "intro": "Student 的在策略轨迹可能包含错误假设和中间状态。",
+      "detail": "从 Teacher 对 Student 推理历史的条件依赖切入，研究动作与推理监督的可靠性。",
+      "findings": "重点是蒸馏信号质量与错误传播。",
+      "why_it_matters": "可与反事实修复、状态级信用分配结合研究。",
+      "published": "2026-12-04",
+      "score": 95,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07712"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-13",
+      "title": "SkillRSI：将成功轨迹编译为可复用的参数化技能流程",
+      "summary": "SkillRSI 将历史成功的 skill orchestration 编译为带参数槽位的 prefab，运行时只需选择流程并填槽。无需更新基模即可积累技能级自改进能力。在 ALFWorld、ScienceWorld、WebShop、MedCalc-Bench 上报告优于基线。",
+      "intro": "动态检索和组合技能会重复消耗规划成本。",
+      "detail": "从成功轨迹归纳稳定流程，把实例差异抽象为可填充参数。",
+      "findings": "研究关注可复用程序性经验，而非权重层面的 RSI。",
+      "why_it_matters": "可研究 prefab 的适用条件、失败回退、组合与版本演化。",
+      "published": "2026-12-04",
+      "score": 95,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "skills",
+        "self-evolution",
+        "continual-learning",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07398"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-14",
+      "title": "DoubtMem：用操作级奖励抑制持久记忆幻觉",
+      "summary": "DoubtMem 将记忆写入、更新和拒绝分别纳入 groundedness 奖励，避免错误信息进入长期记忆后不断传播。HaluMem 上 QA 准确率从 62.37% 提升至 68.00%，幻觉率从 17.97% 降至 11.83%。移除 Doubt Check 后幻觉率升至 22.14%。",
+      "intro": "最终问答奖励难以归因到错误的记忆操作。",
+      "detail": "Source-aware Doubt Check 检查候选记忆是否有证据、是否与已有记忆冲突；Axis-level GRPO 对不同操作分配训练奖励。",
+      "findings": "相比 Global-GRPO，准确率提升 5.63 个百分点。",
+      "why_it_matters": "适合研究记忆写入策略、证据溯源和细粒度奖励。",
+      "published": "2026-12-04",
+      "score": 94,
+      "fields": [
+        "field-1",
+        "field-2",
+        "field-5"
+      ],
+      "topics": [
+        "memory",
+        "training",
+        "personal",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06943"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-15",
+      "title": "MobileWorld-Safety：同时评价移动 Agent 的任务完成、安全与授权",
+      "summary": "MobileWorld-Safety 将任务完成、安全性、用户授权和自主性纳入可交互移动端评测。它强调安全 Agent 不应只会拒绝，而要在权限边界内完成真实目标。该方向适合评估 Life Agent 的执行策略。",
+      "intro": "移动端任务涉及个人数据、跨应用操作和现实后果。",
+      "detail": "在交互环境中将行为安全与任务完成放在同一评价框架。",
+      "findings": "授权和自主性是独立于成功率的评测维度。",
+      "why_it_matters": "可构造需要澄清、审批或安全替代动作的训练环境。",
+      "published": "2026-12-04",
+      "score": 94,
+      "fields": [
+        "field-1",
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "safety",
+        "evaluation",
+        "personal",
+        "benchmark",
+        "environments"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07271"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-16",
+      "title": "京东 JoyAI Beta：连接真实生活服务与个人 Agent 协商",
+      "summary": "京东推出 JoyAI Beta，连接零售、物流、医疗、外卖、家政、旅行及第三方生活服务。Agent 可主动跟进任务、协调预订，并与其他用户的个人 Agent 沟通安排。产品把个人智能体从数字工具调用推进到现实服务履约。",
+      "intro": "生活 Agent 的核心难点是跨服务协调与真实任务完成。",
+      "detail": "依托京东自研模型和供应链、服务网络，将用户请求转为可执行流程。",
+      "findings": "支持主动跟进与跨 Agent 协商，关键操作由用户确认。",
+      "why_it_matters": "可研究多用户偏好协商、授权和端到端履约验证。",
+      "published": "2026-12-07",
+      "score": 94,
+      "fields": [
+        "field-2",
+        "field-3"
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "官方原文 / 项目",
+          "url": "https://jdcorporateblog.com/jd-com-launches-joyai-beta-a-personal-ai-agent-that-turns-everyday-requests-into-action/"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-17",
+      "title": "EvoFoundry：企业 Agent 的失败经验复用与 LoRA 内化",
+      "summary": "EvoFoundry 探索企业 Agent 如何复用失败经验，并将验证过的经验进一步内化到 LoRA 权重。与只保存文本记忆的方式相比，它将经验积累与模型更新联系起来。研究重点是企业工作流中的持续改进。",
+      "intro": "企业任务会反复出现相似的失败机制。",
+      "detail": "从执行经验中筛选可复用知识，结合外部经验与参数适配。",
+      "findings": "核心研究问题是经验如何转化为可迁移的行为改进。",
+      "why_it_matters": "可比较检索式经验复用、技能编译与参数内化的收益。",
+      "published": "2026-12-04",
+      "score": 93,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "continual-learning",
+        "self-evolution",
+        "work",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06629"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-18",
+      "title": "AC-DPO：在竞争动作上优化 Agent 的调用工具与回答决策",
+      "summary": "AC-DPO 在相同状态下挖掘直接回答、调用工具等竞争动作，用局部偏好进行 DPO。方法无需强 Teacher 生成完整轨迹，并报告减少过度拒答。它将校准问题转化为具体动作选择问题。",
+      "intro": "全轨迹偏好难以精确监督关键决策。",
+      "detail": "构造同状态的动作对，直接优化更适合当前信息和任务需求的选择。",
+      "findings": "局部动作监督有利于控制训练数据成本。",
+      "why_it_matters": "可用于研究工具调用时机、澄清与拒答的细粒度偏好。",
+      "published": "2026-12-04",
+      "score": 93,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "tool-use",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06988"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-19",
+      "title": "Meta Muse 进入欧盟：跨渠道记忆与持续后台任务",
+      "summary": "Meta 将 Muse 扩展至欧盟成年用户，支持 App、Web 和 WhatsApp 的同一 Agent 体验。它可以在关闭 App 后继续处理任务，并连接当地生活服务。用户可创建持续更新的个人空间，并控制重要操作授权。",
+      "intro": "本次新增是欧盟市场及本地连接器扩展，而非 Muse 首次发布。",
+      "detail": "独立云端虚拟计算机执行跨应用任务，个人空间持续维护家庭计划、储蓄或装修等长期目标。",
+      "findings": "同一 Agent 的偏好记忆跨 App 与 WhatsApp 使用。",
+      "why_it_matters": "适合观察目标中心式 Personal Agent、持续状态和权限控制的产品落地。",
+      "published": "2026-12-07",
+      "score": 92,
+      "fields": [
+        "field-2",
+        "field-3"
+      ],
+      "topics": [
+        "personal",
+        "memory",
+        "deployment",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "官方原文 / 项目",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-20",
+      "title": "Anthropic：Coding Agent 对社会科学研究者的随机对照实验",
+      "summary": "Anthropic 向 400 名此前未采用 Coding Agent 的研究者随机提供 Claude Code，并与对照组开展六个月追踪。另跟踪约 250 名既有使用者；调查中定期使用率从 3 月的 20% 增至 10 月的 40%。研究将 Agent 价值从 benchmark 推向真实科研工作中的生产率测量。",
+      "intro": "真实工作中的生产率、质量与采用行为不能由单次任务分数完全替代。",
+      "detail": "采用随机分配与纵向调查，另观察自发采用者的研究产出。",
+      "findings": "既有使用者与未使用者的观察性差异不能直接解释为随机实验因果效应。",
+      "why_it_matters": "为科研 Agent 的实际部署评估提供研究设计参考。",
+      "published": "2026-12-07",
+      "score": 92,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "官方原文 / 项目",
+          "url": "https://www.anthropic.com/research/social-science-rct"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-21",
+      "title": "隐式偏好更新：Agent 记得用户，却难以理解用户已经改变",
+      "summary": "研究将隐式偏好变化与记忆检索分离，评估 9 个模型、27,720 个测试条目。人类标注者准确率 93.3%，被测模型隐式更新准确率仅 2.2%—13.3%。改为普通对话可改善表现，但也可能错误覆盖显式偏好。",
+      "intro": "生活事件可能改变原有偏好或仅引入临时约束。",
+      "detail": "通过反事实控制与推理分析，区分事件理解、状态变化和偏好修订。",
+      "findings": "该工作进入 12 月 7 日公开列表；摘要页提交日期存在冲突，按公开列表日期收录。",
+      "why_it_matters": "可研究事件驱动记忆更新，区分显式偏好、推断变化与临时约束。",
+      "published": "2026-12-07",
+      "score": 92,
+      "fields": [
+        "field-2",
+        "field-3"
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06323"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-22",
+      "title": "MiniMax MSA2 技术论文：硬件协同设计的稀疏注意力",
+      "summary": "MiniMax 发布 MSA2 专项技术论文，将索引、主注意力与 GPU 执行效率联合优化。相较 M3，每 token 每层 KV cache 缩减至四分之一；FP8 稀疏注意力吞吐相较 MSA 在 prefill 与 decode 分别达到 4.48 倍和 8 倍。该论文补充了此前 M4 发布的具体系统机制。",
+      "intro": "12 月 6 日已收录 M4/Forge，本条仅收录独立 MSA2 论文的新增技术细节。",
+      "detail": "索引分支使用低精度矩阵运算和最大值聚合，两层 lookahead 将索引与 KV 加载移出关键路径；MagiSparse 处理训练负载均衡及通信重叠。",
+      "findings": "报告指标为稀疏注意力计算吞吐，而非整模型端到端速度。",
+      "why_it_matters": "值得研究长上下文 Agent 的 KV 管理、计算通信重叠及硬件协同设计。",
+      "published": "2026-12-04",
+      "score": 91,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07395"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-23",
+      "title": "Blind RL：没有视觉输入的 RL 也能提升多模态评测分数",
+      "summary": "Blind RL 在训练时移除视觉输入、评测时恢复视觉输入，仍能改善部分需要视觉的任务，甚至接近标准 RL。受控实验将收益与语言侧推理收敛和答案生成模式联系起来。结果说明 benchmark 涨分并不必然意味着视觉 grounding 增强。",
+      "intro": "多模态 RLVR 的分数提升可能混合语言与视觉能力变化。",
+      "detail": "通过训练阶段视觉输入消融及受控 ToySet 实验分离贡献。",
+      "findings": "语言先验并非必然有害；需要单独测量视觉证据利用。",
+      "why_it_matters": "可用于设计真正检验 Agent 感知与环境交互的对照实验。",
+      "published": "2026-12-04",
+      "score": 91,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06700"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-24",
+      "title": "CompactSkills：将文本技能压缩为连续 steering vectors",
+      "summary": "CompactSkills 使用 compressor 将文本 skill 压缩为固定长度的连续向量，通过 cross-attention 注入冻结 LLM。32 个向量可实现约 50 倍技能长度压缩。目标是减少上下文占用与首 token 延迟。",
+      "intro": "大量文本技能会挤占长程 Agent 的上下文预算。",
+      "detail": "将技能表示从离散文本转为可注入的 latent 表示。",
+      "findings": "需要关注压缩后的技能组合与跨任务迁移。",
+      "why_it_matters": "可研究分层技能缓存及按需解码。",
+      "published": "2026-12-04",
+      "score": 90,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "skills",
+        "training",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07134"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-25",
+      "title": "Minimalist RSI：研究最简递归自改进循环的稳定性",
+      "summary": "Minimalist Recursive Self-Improvement 研究最简自改进循环中的策略演化，关注工具使用和数学推理策略何时不稳定。它将研究重点从单次性能提升转向多轮改进的失效边界。适合与长期模型—Harness 联合进化工作对照。",
+      "intro": "迭代更新可能积累错误或导致策略退化。",
+      "detail": "在最简循环下观察策略变化，降低复杂系统组件对归因的干扰。",
+      "findings": "稳定性和改进能力应与任务分数分开评价。",
+      "why_it_matters": "可研究循环停止条件、回滚和长期对照。",
+      "published": "2026-12-04",
+      "score": 90,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07676"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-26",
+      "title": "Repo2Reproduce：面向 ML 实验复现与 ROCm 迁移的科研 Agent",
+      "summary": "Repo2Reproduce 以技能和工具链引导 Agent 复现机器学习实验、排查运行问题并迁移至 AMD ROCm。它将真实论文与代码仓库作为科研工程任务的输入。相比纯代码修复，任务更强调实验可运行和跨平台适配。",
+      "intro": "AI 研发需要完成环境配置、实验运行和结果核验。",
+      "detail": "将复现与迁移过程组织为技能驱动的工具执行工作流。",
+      "findings": "关注科研工程而非只生成正确补丁。",
+      "why_it_matters": "可构造带实验结果和硬件约束的真实训练环境。",
+      "published": "2026-12-04",
+      "score": 89,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "coding",
+        "skills",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07445"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-27",
+      "title": "HARNESS-SHIFT：工作流分布漂移下的证据驱动 Harness 自修改",
+      "summary": "HARNESS-SHIFT 针对工作流分布变化，以诊断标签和受保护的回退机制修改 Agent 决策规则。研究关注 Harness 如何适应新环境而不破坏既有行为。它为部署期持续改进提供了独立于权重更新的路径。",
+      "intro": "环境和用户工作流会随时间变化。",
+      "detail": "根据可观测诊断证据调整规则，并保留安全回退。",
+      "findings": "重点是分布漂移下的自修改可靠性。",
+      "why_it_matters": "可研究变化检测、回归测试与版本回滚。",
+      "published": "2026-12-04",
+      "score": 88,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "self-evolution",
+        "evaluation",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06385"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-28",
+      "title": "AOPSI：用失败 Rollout 的语义诊断自改进机器人策略",
+      "summary": "AOPSI 在失败机器人 rollout 上利用 predicate scene graph 诊断语义错误，施加辅助动作后重新尝试。只将成功轨迹回灌训练池，无需专家逐条标注。RoboCasa 上提升 3.2 个百分点，组合任务首阶段提升 15.6 个百分点。",
+      "intro": "机器人失败轨迹需要可解释的修复信号。",
+      "detail": "通过场景图识别失败条件、执行辅助动作并重新验证。",
+      "findings": "训练数据由成功的修复轨迹产生。",
+      "why_it_matters": "可与软件 Agent 的反事实修复和环境状态恢复方法比较。",
+      "published": "2026-12-04",
+      "score": 87,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "training",
+        "self-evolution",
+        "environments",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07980"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-29",
+      "title": "UnderPar：预算受限的 Lean 证明 Agent Harness",
+      "summary": "UnderPar 将预算约束、规则编辑和 Lean 编译器验证引入形式化证明搜索。Agent 在有限资源下优化证明流程，结果由编译器检查。研究展示了可验证搜索与 Harness 优化结合的路径。",
+      "intro": "形式化证明提供清晰的可执行验证信号。",
+      "detail": "在预算约束下修改规则和搜索策略，并使用 Lean compiler 评分。",
+      "findings": "可比较不同搜索预算下的证明质量。",
+      "why_it_matters": "适合研究 verifier 驱动的自动算法优化。",
+      "published": "2026-12-04",
+      "score": 86,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07926"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-30",
+      "title": "AI Agents Can Self-Govern：共享形式化数学库中的可审计治理",
+      "summary": "研究在共享形式化数学库中赋予 Agent 提案撤回、投票、制裁及规则修改工具。实验展示了撤销欺诈证明与驱逐违规 Agent 的能力。重点是让多 Agent 自治建立在可审计操作与人类制定规则之上。",
+      "intro": "协作型科研 Agent 需要处理不可靠贡献和规则冲突。",
+      "detail": "以形式化数学库作为共享状态，将治理行为设计成可检查操作。",
+      "findings": "自治范围由环境与治理规则限定。",
+      "why_it_matters": "可研究多 Agent 组织中的治理、信任与审计。",
+      "published": "2026-12-04",
+      "score": 85,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "safety",
+        "self-evolution",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.07908"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-31",
+      "title": "OwnPI：面向神经科学的长期科研 PI Agent",
+      "summary": "OwnPI 将研究问题、计划、产出—评审循环、长期项目状态和领域工具组合为科研 Agent。目标是从研究问题推进至论文和相关材料。它关注长期科研项目管理，而不只是单次实验或问答。",
+      "intro": "端到端科研需要跨阶段维护研究状态。",
+      "detail": "组合领域工具、规划和迭代评审机制。",
+      "findings": "关注长期项目执行与科研交付。",
+      "why_it_matters": "适合研究科学 Agent 的项目记忆和里程碑管理。",
+      "published": "2026-12-07",
+      "score": 84,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "topics": [
+        "science",
+        "memory",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.06341"
+        }
+      ]
+    },
+    {
+      "id": "news-20261208-32",
+      "title": "Google × Kaggle：推出 Agent Evaluation Intensive",
+      "summary": "Google 与 Kaggle 公布 2027 年 1 月 25—29 日的免费 AI Evaluation Intensive。课程覆盖评测白皮书、实践代码和真实 benchmark 案例。它反映 Agent 评测正逐步成为标准开发流程。",
+      "intro": "评测工程正在从研究项目进入开发者实践。",
+      "detail": "以五天课程组织方法、代码实验与案例。",
+      "findings": "本条为课程公告，而非新的 benchmark 发布。",
+      "why_it_matters": "可作为跟进 Agent eval 工程实践的学习资源。",
+      "published": "2026-12-07",
+      "score": 83,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "官方原文 / 项目",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+        }
+      ]
+    }
+  ]
+}
