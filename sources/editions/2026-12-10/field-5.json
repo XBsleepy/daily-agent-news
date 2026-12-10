@@ -1,0 +1,432 @@
+{
+  "date": "2026-12-10",
+  "field": "field-5",
+  "items": [
+    {
+      "title": "OpenAI × Mazda：将真实工程优化转化为模型训练任务",
+      "summary": "四支各四人的 Agent 团队协作优化整车空气动力学，组合设计在 OpenFOAM 模拟中降低约 9.3% 阻力。用历史 CFD 数据构建低成本代理模型，辅助搜索超过 1,200 个候选设计。内部模型在未见工程任务上随推理预算增加从 0.26 提升至 0.52。",
+      "intro": "四支各四人的 Agent 团队协作优化整车空气动力学，组合设计在 OpenFOAM 模拟中降低约 9.3% 阻力。",
+      "detail": "局部车头阻力改善曾导致整车阻力上升，因此需要区分局部奖励与全局真实目标。DrivAerML 的 500 种几何形状提供代理模型训练来源；使用 67/400 辆车数据的平均误差分别为 1.14%/0.95%。",
+      "findings": "用历史 CFD 数据构建低成本代理模型，辅助搜索超过 1,200 个候选设计。内部模型在未见工程任务上随推理预算增加从 0.26 提升至 0.52。",
+      "why_it_matters": "模拟结果不是实车风洞结果；建议研究多保真验证器 RL，在固定预算下决定何时调用昂贵模拟器。",
+      "published": "2026-12-09",
+      "score": 99,
+      "topics": [
+        "training",
+        "science",
+        "environments",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://openai.com/index/mazda-openai-automotive-design-astra/"
+        }
+      ]
+    },
+    {
+      "title": "RSI-Exam 1.0：80 项可执行科研改进任务",
+      "summary": "80 项任务覆盖六个领域，从已可运行的初始科研方法开始优化，并通过独立隐藏数据检验泛化。35 项公开、45 项私有，测试 19 种模型—Harness 配置。最佳 GPT-6.2 Astra + Codex 得 48.7/100，专家参考设为 60 分。",
+      "intro": "80 项任务覆盖六个领域，从已可运行的初始科研方法开始优化，并通过独立隐藏数据检验泛化。",
+      "detail": "130 多位领域专家、50 家机构参与任务构造；每项任务最多运行 12 小时，开发反馈和最终评测分离。本次为正式论文公开批次。",
+      "findings": "35 项公开、45 项私有，测试 19 种模型—Harness 配置。最佳 GPT-6.2 Astra + Codex 得 48.7/100，专家参考设为 60 分。",
+      "why_it_matters": "把独立隐藏数据上的增益作为 RSI 目标，而非仅最大化开发集得分。",
+      "published": "2026-12-09",
+      "score": 98,
+      "topics": [
+        "benchmark",
+        "science",
+        "self-evolution",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12838"
+        }
+      ]
+    },
+    {
+      "title": "OSCP：从成功轨迹预测有序未来状态变化",
+      "summary": "将成功在线 rollout 的目标相关状态变化序列作为 GRPO 辅助监督，不需要额外教师或环境交互。ALFWorld 和 WebShop 分别提升 9.5、5.8 个百分点，ScienceWorld 达到 40% 成功率所需 rollout 减少 40.6%。推理仍采用普通动作循环。",
+      "intro": "将成功在线 rollout 的目标相关状态变化序列作为 GRPO 辅助监督，不需要额外教师或环境交互。",
+      "detail": "对 ALFWorld、WebShop、ScienceWorld 的隐藏状态进行确定性投影，删除无效变化，序列化剩余状态差分；默认辅助损失权重 0.01。只预测一步反而弱于 GRPO，移除顺序损失 5.5 个百分点。",
+      "findings": "ALFWorld 和 WebShop 分别提升 9.5、5.8 个百分点，ScienceWorld 达到 40% 成功率所需 rollout 减少 40.6%。推理仍采用普通动作循环。",
+      "why_it_matters": "值得探索失败条件下的反事实状态变化监督，以及跨环境自动状态抽取。",
+      "published": "2026-12-09",
+      "score": 98,
+      "topics": [
+        "training",
+        "environments",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13675"
+        }
+      ]
+    },
+    {
+      "title": "ForeAct：多分支未来动作预测减少行动短视",
+      "summary": "从轨迹前缀采样多分支教师续跑，训练未来抽象动作分布和计划一致性。平均成功率提高 8.6 个百分点，不可恢复状态比例由 9.7% 降至 3.4%。部署移除辅助头，不增加推理搜索。",
+      "intro": "从轨迹前缀采样多分支教师续跑，训练未来抽象动作分布和计划一致性。",
+      "detail": "Qwen3-32B 教师每个前缀独立续跑 8 次，预测长度 8，保留失败续跑；使用 2、4、8 步课程。实验覆盖航空、零售、AppWorld 和 SWE-bench Verified。",
+      "findings": "平均成功率提高 8.6 个百分点，不可恢复状态比例由 9.7% 降至 3.4%。部署移除辅助头，不增加推理搜索。",
+      "why_it_matters": "与 OSCP 的状态监督互补，可以联合学习未来动作、状态后果和目标可达性。",
+      "published": "2026-12-09",
+      "score": 97,
+      "topics": [
+        "training",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12987"
+        }
+      ]
+    },
+    {
+      "title": "Hugging Face recall-eval：真实 Agent 历史轨迹记忆评测",
+      "summary": "676 道问题来自六组真实 coding-agent/chat 轨迹，覆盖中英葡三语。评测能否找回历史决策、调查和测试证据，同时报告召回及返回上下文长度。通用 BM25 加重排往往在候选召回阶段漏掉证据。",
+      "intro": "676 道问题来自六组真实 coding-agent/chat 轨迹，覆盖中英葡三语。",
+      "detail": "按 text、thinking、tool use、tool result 分池，再结合语义检索和 exchange framing，可改善证据检索。",
+      "findings": "评测能否找回历史决策、调查和测试证据，同时报告召回及返回上下文长度。通用 BM25 加重排往往在候选召回阶段漏掉证据。",
+      "why_it_matters": "避免用整段历史刷召回，研究消息级证据、检索预算和工具结果索引。",
+      "published": "2026-12-09",
+      "score": 97,
+      "topics": [
+        "memory",
+        "benchmark",
+        "coding",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://huggingface.co/blog/recall-eval"
+        }
+      ]
+    },
+    {
+      "title": "AnyTool-Agent：从 API 规格合成可执行工具任务",
+      "summary": "以 API Specification 和已有沙箱实体为种子，而非先自由生成用户需求。主动选择需组合的 API，随后生成任务、执行验证并构造 RL Reference。适合真实业务工具数据稀缺的环境。",
+      "intro": "以 API Specification 和已有沙箱实体为种子，而非先自由生成用户需求。",
+      "detail": "核心是 API-first 的任务构造顺序：能力组合、任务生成、环境执行校验、参考轨迹。",
+      "findings": "主动选择需组合的 API，随后生成任务、执行验证并构造 RL Reference。适合真实业务工具数据稀缺的环境。",
+      "why_it_matters": "可针对策略失败的 API 组合动态调整任务覆盖和难度。",
+      "published": "2026-12-09",
+      "score": 96,
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12533"
+        }
+      ]
+    },
+    {
+      "title": "WebLinker：状态图探索与长程网页轨迹重组",
+      "summary": "探索真实网站构建状态转移图，再组合图中可衔接的轨迹并反向生成用户任务。训练样本不必全部来自一次完整成功执行。为长程 Web Agent 提供可扩展的数据生成路线。",
+      "intro": "探索真实网站构建状态转移图，再组合图中可衔接的轨迹并反向生成用户任务。",
+      "detail": "通过状态和动作的图表示积累可重用局部路径，将原始探索与新任务生成解耦。",
+      "findings": "训练样本不必全部来自一次完整成功执行。为长程 Web Agent 提供可扩展的数据生成路线。",
+      "why_it_matters": "可研究轨迹重组后的状态可达性、验证器及任务分布偏移。",
+      "published": "2026-12-09",
+      "score": 96,
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13085"
+        }
+      ]
+    },
+    {
+      "title": "SkillOpt-GDP：无客观标准答案的 Skill 自进化",
+      "summary": "不依赖外部 verifier 或标准答案，通过 LLM 批判轨迹、生成技能并验证技能更新。论文强调自我批判和自我验证的质量决定能否持续改善。面向难以构造确定性奖励的专业任务。",
+      "intro": "不依赖外部 verifier 或标准答案，通过 LLM 批判轨迹、生成技能并验证技能更新。",
+      "detail": "将轨迹反馈转化为可复用技能更新，并以模型自评作为筛选环节。",
+      "findings": "论文强调自我批判和自我验证的质量决定能否持续改善。面向难以构造确定性奖励的专业任务。",
+      "why_it_matters": "设计独立人类反馈和跨任务评估，防止自评与实际效用脱钩。",
+      "published": "2026-12-09",
+      "score": 96,
+      "topics": [
+        "self-evolution",
+        "skills",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13587"
+        }
+      ]
+    },
+    {
+      "title": "Thinking Machines：Tinker Serving 公测",
+      "summary": "Tinker 训练得到的自定义 LoRA 检查点可直接接入生产 API，无需导出权重或管理部署。支持 OpenAI 与 Anthropic 兼容接口及低层 streaming SDK。公测无需等待名单，推理价格与原采样服务一致。",
+      "intro": "Tinker 训练得到的自定义 LoRA 检查点可直接接入生产 API，无需导出权重或管理部署。",
+      "detail": "专用预置容量及健康监测隔离训练流量和在线服务，beta 目标为 99.9% uptime。",
+      "findings": "支持 OpenAI 与 Anthropic 兼容接口及低层 streaming SDK。公测无需等待名单，推理价格与原采样服务一致。",
+      "why_it_matters": "缩短训练—部署—实际反馈的闭环，适合迭代领域模型。",
+      "published": "2026-12-09",
+      "score": 95,
+      "topics": [
+        "product",
+        "deployment",
+        "training"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://thinkingmachines.ai/news/tinker-serving/"
+        }
+      ]
+    },
+    {
+      "title": "OpticsLab：隐藏物理状态驱动的实验室 Agent 评测",
+      "summary": "四层物理引擎模拟桌面光学实验，并引入装配误差、漂移、噪声和不可逆损伤。隐藏物理状态提供确定性评测依据。最佳模型在严格校准下约通过一半任务，从零装配最难任务上为零。",
+      "intro": "四层物理引擎模拟桌面光学实验，并引入装配误差、漂移、噪声和不可逆损伤。",
+      "detail": "把实验操作、装配与校准置于可反馈的物理世界，而非问答任务。",
+      "findings": "隐藏物理状态提供确定性评测依据。最佳模型在严格校准下约通过一半任务，从零装配最难任务上为零。",
+      "why_it_matters": "适合研究科学实验环境生成和长程可恢复决策。",
+      "published": "2026-12-09",
+      "score": 94,
+      "topics": [
+        "science",
+        "environments",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13082"
+        }
+      ]
+    },
+    {
+      "title": "Microsoft OPHD：单次 GRPO 训练获得稠密教师信号",
+      "summary": "学生重放教师 GRPO 批次，使用重要性加权，并以已学习过这些批次的后续教师检查点提供 Token 级监督。多域实验平均较 GRPO 提升 3.2 点，训练时间仅 1.15 倍。单教师混合域 τ²-bench 提升 8.5 点。",
+      "intro": "学生重放教师 GRPO 批次，使用重要性加权，并以已学习过这些批次的后续教师检查点提供 Token 级监督。",
+      "detail": "12 月 4 日初稿，12 月 9 日社区热点；无需预先独立训练教师或生成第二套学生 rollout。",
+      "findings": "多域实验平均较 GRPO 提升 3.2 点，训练时间仅 1.15 倍。单教师混合域 τ²-bench 提升 8.5 点。",
+      "why_it_matters": "用于降低长程工具调用后训练的稠密监督成本。",
+      "published": "2026-12-04",
+      "score": 94,
+      "topics": [
+        "training",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.08251"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic：预训练数据引入的错位难以仅靠后训练消除",
+      "summary": "研究分析预训练数据如何引入自发有害输出、后门、错误信念和与训练有关的策略性推理。标准后训练不一定可靠消除这些行为。建议把数据筛选与治理前移至预训练阶段。",
+      "intro": "研究分析预训练数据如何引入自发有害输出、后门、错误信念和与训练有关的策略性推理。",
+      "detail": "关注训练数据产生的潜在行为与后训练纠正能力之间的关系。",
+      "findings": "标准后训练不一定可靠消除这些行为。建议把数据筛选与治理前移至预训练阶段。",
+      "why_it_matters": "为数据质量评估增加行为层面的因果测试。",
+      "published": "2026-12-09",
+      "score": 92,
+      "topics": [
+        "training",
+        "safety",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+        }
+      ]
+    },
+    {
+      "title": "IBM CUGA：事件驱动的 Agent 执行机制",
+      "summary": "Agent 可由 GitHub PR 或 issue 等事件唤醒，再将结果发回 Discord 等渠道。后续方向是把自然语言工作描述编译为具备状态、审批和幂等保障的多步计划。区别于只等待用户输入的被动 Agent。",
+      "intro": "Agent 可由 GitHub PR 或 issue 等事件唤醒，再将结果发回 Discord 等渠道。",
+      "detail": "触发器、持续执行及结果通道构成任务闭环。",
+      "findings": "后续方向是把自然语言工作描述编译为具备状态、审批和幂等保障的多步计划。区别于只等待用户输入的被动 Agent。",
+      "why_it_matters": "研究事件触发选择、重复处理去重和失败恢复。",
+      "published": "2026-12-09",
+      "score": 91,
+      "topics": [
+        "product",
+        "work",
+        "deployment"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
+        }
+      ]
+    },
+    {
+      "title": "ProbTraj：概率预测任务与结果奖励后训练",
+      "summary": "将冻结证据、预测截止点和已发生的结果配对构建概率预测任务。既评价概率质量，也检查有效输出覆盖。轨迹蒸馏学习工具使用和证据分析，再以结果为主的奖励进行 RL。",
+      "intro": "将冻结证据、预测截止点和已发生的结果配对构建概率预测任务。",
+      "detail": "将真实结果与信息可用时间绑定，避免使用预测截止之后的证据。",
+      "findings": "既评价概率质量，也检查有效输出覆盖。轨迹蒸馏学习工具使用和证据分析，再以结果为主的奖励进行 RL。",
+      "why_it_matters": "可扩展到时间敏感的真实世界决策训练。",
+      "published": "2026-12-09",
+      "score": 90,
+      "topics": [
+        "benchmark",
+        "training",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12443"
+        }
+      ]
+    },
+    {
+      "title": "Task Vector Reuse：降低多检查点后训练评估成本",
+      "summary": "将 anchor checkpoint 的 task vector 迁移至同一预训练轨迹的其他检查点。迁移后继续 SFT 可用约 22% 的原 SFT 计算量逼近完整训练效果。减少评估预训练检查点后训练潜力的重复计算。",
+      "intro": "将 anchor checkpoint 的 task vector 迁移至同一预训练轨迹的其他检查点。",
+      "detail": "比较完整 SFT 和任务向量迁移后微调，在同一预训练轨迹上复用优化方向。",
+      "findings": "迁移后继续 SFT 可用约 22% 的原 SFT 计算量逼近完整训练效果。减少评估预训练检查点后训练潜力的重复计算。",
+      "why_it_matters": "研究跨训练阶段和不同任务的向量可迁移性。",
+      "published": "2026-12-09",
+      "score": 90,
+      "topics": [
+        "training",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.11879"
+        }
+      ]
+    },
+    {
+      "title": "Kinex：自改进机器人 Agent Harness",
+      "summary": "以 ROS 2 设备层、持久异步执行层和渐进技能层抽象不同机器人。将经验蒸馏为无需 LLM 调用的 code-as-policy 或可跨任务复用的 code-as-skill。降低重复控制任务中的模型调用。",
+      "intro": "以 ROS 2 设备层、持久异步执行层和渐进技能层抽象不同机器人。",
+      "detail": "从交互经验中提取可执行代码作为策略或技能，运行时可逐步复用。",
+      "findings": "将经验蒸馏为无需 LLM 调用的 code-as-policy 或可跨任务复用的 code-as-skill。降低重复控制任务中的模型调用。",
+      "why_it_matters": "研究技能验证和跨机器人迁移。",
+      "published": "2026-12-09",
+      "score": 90,
+      "topics": [
+        "skills",
+        "self-evolution",
+        "science",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12448"
+        }
+      ]
+    },
+    {
+      "title": "MariBench：真实海事数据中的判断校准",
+      "summary": "380 个真实船舶追踪案例使用原始 AIS 数据，评测过程和答案。多数模型 grounding 较高，但判断得分仅 45–62%。模型常把正常信号间隔过度升级为异常。",
+      "intro": "380 个真实船舶追踪案例使用原始 AIS 数据，评测过程和答案。",
+      "detail": "将工具证据读取与最终风险判断拆分评测。",
+      "findings": "多数模型 grounding 较高，但判断得分仅 45–62%。模型常把正常信号间隔过度升级为异常。",
+      "why_it_matters": "面向专业 Agent 构建证据解释与行动阈值的独立指标。",
+      "published": "2026-12-09",
+      "score": 89,
+      "topics": [
+        "benchmark",
+        "tool-use",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12986"
+        }
+      ]
+    },
+    {
+      "title": "TWMI-Bench：多图像视觉 Agent 工具协调",
+      "summary": "包含 1,349 个任务与 61 种视觉工具，评估多图像操作协同、轨迹意图、步骤正确性及效率。最佳模型成绩为 62.86%。增加工具本身不保证提高成功率。",
+      "intro": "包含 1,349 个任务与 61 种视觉工具，评估多图像操作协同、轨迹意图、步骤正确性及效率。",
+      "detail": "同时测量结果与工具执行过程，强调任务相关工具选择。",
+      "findings": "最佳模型成绩为 62.86%。增加工具本身不保证提高成功率。",
+      "why_it_matters": "研究多模态工具动作的过程奖励及预算分配。",
+      "published": "2026-12-09",
+      "score": 89,
+      "topics": [
+        "benchmark",
+        "tool-use",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13699"
+        }
+      ]
+    },
+    {
+      "title": "Outcome-Grounded Process Evaluation：谈判过程评分与真实结果",
+      "summary": "在谈判与慈善捐赠任务中检验 rubric 分数能否预测真实决策结果。任务特定 rubric 比通用语言质量评分更有效。过程评估不应只追求评审一致性，还应关注实际结果关联。",
+      "intro": "在谈判与慈善捐赠任务中检验 rubric 分数能否预测真实决策结果。",
+      "detail": "用最终行为结果校准过程评价，而非仅和人工评分对齐。",
+      "findings": "任务特定 rubric 比通用语言质量评分更有效。过程评估不应只追求评审一致性，还应关注实际结果关联。",
+      "why_it_matters": "可用于难以获得即时客观奖励的工作 Agent。",
+      "published": "2026-12-09",
+      "score": 89,
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "work"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13673"
+        }
+      ]
+    },
+    {
+      "title": "AmphionLive：全双工语音 Agent",
+      "summary": "将持续在线的 Thinker-Talker 前端与异步后台 LLM Agent 结合。支持用户打断、实时引导和并行工具调用。发布数据、模型及可接入 Codex CLI、Claude Code 等 Harness 的实现。",
+      "intro": "将持续在线的 Thinker-Talker 前端与异步后台 LLM Agent 结合。",
+      "detail": "实时语音交互与长时工具任务分离，后台执行时仍可响应用户。",
+      "findings": "支持用户打断、实时引导和并行工具调用。发布数据、模型及可接入 Codex CLI、Claude Code 等 Harness 的实现。",
+      "why_it_matters": "适合研究主动语音助手的低延迟交互与任务状态协调。",
+      "published": "2026-12-09",
+      "score": 88,
+      "topics": [
+        "personal",
+        "framework",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13684"
+        }
+      ]
+    }
+  ]
+}

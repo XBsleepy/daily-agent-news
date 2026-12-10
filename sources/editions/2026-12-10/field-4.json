@@ -1,0 +1,350 @@
+{
+  "date": "2026-12-10",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "RSI-Exam 1.0：80 项可执行科研改进任务",
+      "summary": "80 项任务覆盖六个领域，从已可运行的初始科研方法开始优化，并通过独立隐藏数据检验泛化。35 项公开、45 项私有，测试 19 种模型—Harness 配置。最佳 GPT-6.2 Astra + Codex 得 48.7/100，专家参考设为 60 分。",
+      "intro": "80 项任务覆盖六个领域，从已可运行的初始科研方法开始优化，并通过独立隐藏数据检验泛化。",
+      "detail": "130 多位领域专家、50 家机构参与任务构造；每项任务最多运行 12 小时，开发反馈和最终评测分离。本次为正式论文公开批次。",
+      "findings": "35 项公开、45 项私有，测试 19 种模型—Harness 配置。最佳 GPT-6.2 Astra + Codex 得 48.7/100，专家参考设为 60 分。",
+      "why_it_matters": "把独立隐藏数据上的增益作为 RSI 目标，而非仅最大化开发集得分。",
+      "published": "2026-12-09",
+      "score": 98,
+      "topics": [
+        "benchmark",
+        "science",
+        "self-evolution",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12838"
+        }
+      ]
+    },
+    {
+      "title": "LangChain：LangSmith Managed Agents 正式发布",
+      "summary": "将 Persistent Agents 架构转化为托管产品，提供持久执行、Memory、Dreaming 和 Engine 改进机制。支持生产轨迹分析、经验整理、任务恢复与权限治理。可在托管、私有云及自部署环境使用。",
+      "intro": "将 Persistent Agents 架构转化为托管产品，提供持久执行、Memory、Dreaming 和 Engine 改进机制。",
+      "detail": "Deep Agents Harness 与 Agent Server 提供运行基础，Memory 管理长期状态，Dreaming 异步处理经验，Engine 推荐行为改进。与昨日架构白皮书不同，本次新增商业产品。",
+      "findings": "支持生产轨迹分析、经验整理、任务恢复与权限治理。可在托管、私有云及自部署环境使用。",
+      "why_it_matters": "研究重点是生产失败转训练数据、独立验证器、回归测试以及跨 Agent 经验迁移。",
+      "published": "2026-12-09",
+      "score": 98,
+      "topics": [
+        "product",
+        "self-evolution",
+        "memory",
+        "deployment"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://www.langchain.com/blog/langsmith-managed-agents"
+        }
+      ]
+    },
+    {
+      "title": "ASGM：将整个多 Agent 组织作为自进化单元",
+      "summary": "让多 Agent 系统根据执行反馈改变角色组成、协作机制和个体能力。三个基准、三种模型骨干的实验中，相对初始系统最高提升 65.4%。消融显示组织结构进化贡献最大。",
+      "intro": "让多 Agent 系统根据执行反馈改变角色组成、协作机制和个体能力。",
+      "detail": "不同进化分支共享历史经验，系统能自主发现专门角色、重组协作方式并减少验证失败。",
+      "findings": "三个基准、三种模型骨干的实验中，相对初始系统最高提升 65.4%。消融显示组织结构进化贡献最大。",
+      "why_it_matters": "应联合衡量组织结构、成本、协调可靠性及跨模型迁移。",
+      "published": "2026-12-09",
+      "score": 97,
+      "topics": [
+        "self-evolution",
+        "framework",
+        "work"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12732"
+        }
+      ]
+    },
+    {
+      "title": "Google Gemini minis：个人与团队 Agent 的独立身份",
+      "summary": "Gemini Agent 扩展到企业并推出个人和团队 minis。团队 minis 拥有独立 Workspace 账户、邮箱及共享工作上下文，个人 minis 则使用用户授权的私有上下文。Team minis 率先预览，个人版本后续开放。",
+      "intro": "Gemini Agent 扩展到企业并推出个人和团队 minis。",
+      "detail": "可通过 Workspace 工具和 MCP 连接外部企业系统，已验证工作流可转化为 Skills；Knowledge Catalog 特定查询设置的准确性近 4 倍。",
+      "findings": "团队 minis 拥有独立 Workspace 账户、邮箱及共享工作上下文，个人 minis 则使用用户授权的私有上下文。Team minis 率先预览，个人版本后续开放。",
+      "why_it_matters": "研究角色范围记忆、跨 Agent 共享稳定偏好与敏感信息隔离。",
+      "published": "2026-12-09",
+      "score": 96,
+      "topics": [
+        "product",
+        "personal",
+        "work",
+        "memory",
+        "safety"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
+        }
+      ]
+    },
+    {
+      "title": "SkillOpt-GDP：无客观标准答案的 Skill 自进化",
+      "summary": "不依赖外部 verifier 或标准答案，通过 LLM 批判轨迹、生成技能并验证技能更新。论文强调自我批判和自我验证的质量决定能否持续改善。面向难以构造确定性奖励的专业任务。",
+      "intro": "不依赖外部 verifier 或标准答案，通过 LLM 批判轨迹、生成技能并验证技能更新。",
+      "detail": "将轨迹反馈转化为可复用技能更新，并以模型自评作为筛选环节。",
+      "findings": "论文强调自我批判和自我验证的质量决定能否持续改善。面向难以构造确定性奖励的专业任务。",
+      "why_it_matters": "设计独立人类反馈和跨任务评估，防止自评与实际效用脱钩。",
+      "published": "2026-12-09",
+      "score": 96,
+      "topics": [
+        "self-evolution",
+        "skills",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13587"
+        }
+      ]
+    },
+    {
+      "title": "SOMem：记忆 Schema 与版本化内容联合进化",
+      "summary": "长期 Agent 不仅要更新记忆内容，还需学习何时调整记忆组织结构。SOMem 联合维护 Schema 和版本化内容，避免错误更新直接覆盖全部历史。其核心政策同时处理结构、内容及关系判断。",
+      "intro": "长期 Agent 不仅要更新记忆内容，还需学习何时调整记忆组织结构。",
+      "detail": "固定 Schema 难以适应不断变化的生活任务，版本管理则为错误恢复提供基础。",
+      "findings": "SOMem 联合维护 Schema 和版本化内容，避免错误更新直接覆盖全部历史。其核心政策同时处理结构、内容及关系判断。",
+      "why_it_matters": "研究结构演化、记忆失效、版本回滚与个人事实冲突的联合评测。",
+      "published": "2026-12-09",
+      "score": 95,
+      "topics": [
+        "memory",
+        "self-evolution",
+        "personal",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12580"
+        }
+      ]
+    },
+    {
+      "title": "QScientist：自动联合设计量化方案与 GPU Kernel",
+      "summary": "针对具体模型和硬件自动探索量化策略，并联合设计使用原生硬件算子的 GPU Kernel。四小时搜索中，在匹配精度下分别取得相对 MACaQ 1.26 倍和 NVFP4 1.23 倍速度。展示部署特定的 AI4AI 优化。",
+      "intro": "针对具体模型和硬件自动探索量化策略，并联合设计使用原生硬件算子的 GPU Kernel。",
+      "detail": "搜索同时考虑模型、硬件、精度和运行速度，而非依赖统一量化方案。",
+      "findings": "四小时搜索中，在匹配精度下分别取得相对 MACaQ 1.26 倍和 NVFP4 1.23 倍速度。展示部署特定的 AI4AI 优化。",
+      "why_it_matters": "研究性能验证、搜索预算及不同硬件间的迁移。",
+      "published": "2026-12-09",
+      "score": 95,
+      "topics": [
+        "science",
+        "self-evolution",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12957"
+        }
+      ]
+    },
+    {
+      "title": "ZGCM-1.5-27B：失败驱动的 Environment–Task RSI",
+      "summary": "基于 Qwen3.8-27B，以公开基准失败为能力诊断，构造新的可执行环境并采集验证成功轨迹。技能辅助采样与上下文蒸馏结合，公开模型权重、数据、环境和基础设施。训练与 MXFP4 推理分别报告 3.23 倍和 3.16 倍加速。",
+      "intro": "基于 Qwen3.8-27B，以公开基准失败为能力诊断，构造新的可执行环境并采集验证成功轨迹。",
+      "detail": "12 月 6 日初稿，12 月 9 日 HF 热点；通过污染筛查构造新任务，覆盖软件、终端、科学及专业工作。更高分数有时伴随冗余工具调用及交付失败。",
+      "findings": "技能辅助采样与上下文蒸馏结合，公开模型权重、数据、环境和基础设施。训练与 MXFP4 推理分别报告 3.23 倍和 3.16 倍加速。",
+      "why_it_matters": "衡量失败驱动任务训练的跨基准迁移和实际用户体验。",
+      "published": "2026-12-06",
+      "score": 95,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "self-evolution",
+        "environments"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.09708"
+        }
+      ]
+    },
+    {
+      "title": "RVD：自进化 Solver 变强后，Verifier 也需要进化",
+      "summary": "AppWorld 十轮进化中，候选池 oracle 覆盖与真实选中准确率的差距从 8.7 扩至 23.8 个百分点。RVD 将执行证据转成候选排序监督，在相同候选池上较成对提示选择器提升 4.7 点（AppWorld）、4.1 点（LiveCodeBench）。",
+      "intro": "AppWorld 十轮进化中，候选池 oracle 覆盖与真实选中准确率的差距从 8.7 扩至 23.8 个百分点。",
+      "detail": "冻结 Solver，使用提交后测试、状态和工具证据标注，模糊证据不使用，每次验证器更新经过独立 gate slice。",
+      "findings": "RVD 将执行证据转成候选排序监督，在相同候选池上较成对提示选择器提升 4.7 点（AppWorld）、4.1 点（LiveCodeBench）。",
+      "why_it_matters": "在 Solver 优化之外，独立测量候选生成质量和选优能力。",
+      "published": "2026-12-09",
+      "score": 94,
+      "topics": [
+        "self-evolution",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12902"
+        }
+      ]
+    },
+    {
+      "title": "Forth-and-Back：从最终失败反向定位错误源",
+      "summary": "从最终失败结果反向追踪执行轨迹中的错误来源。与只按结果总结经验相比，目标是定位需要修改的具体决策。为失败驱动的技能与 Harness 改进提供思路。",
+      "intro": "从最终失败结果反向追踪执行轨迹中的错误来源。",
+      "detail": "将任务执行与失败回溯结合，利用最终结果反推中间错误。",
+      "findings": "与只按结果总结经验相比，目标是定位需要修改的具体决策。为失败驱动的技能与 Harness 改进提供思路。",
+      "why_it_matters": "可研究错误归因是否在反事实重跑中成立。",
+      "published": "2026-12-09",
+      "score": 93,
+      "topics": [
+        "self-evolution",
+        "evaluation",
+        "skills"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12383"
+        }
+      ]
+    },
+    {
+      "title": "FrontierEcon：从顶级经济学论文构建科研 Agent 评测",
+      "summary": "从五大经济学期刊的 30 项研究构建任务，评测 Agent 能否完成实证研究并提供证据。通过研究证据树和 1,603 个检查点评价。领先系统实质严谨性达 80.7%，但在高难诊断检查点上仍明显不足。",
+      "intro": "从五大经济学期刊的 30 项研究构建任务，评测 Agent 能否完成实证研究并提供证据。",
+      "detail": "任务以研究简报及有文档的数据为输入，重点考察因果证据、诊断及缺失数据条件下的推断。",
+      "findings": "通过研究证据树和 1,603 个检查点评价。领先系统实质严谨性达 80.7%，但在高难诊断检查点上仍明显不足。",
+      "why_it_matters": "适合构建专业研究中证据链完整性与反证处理的验证器。",
+      "published": "2026-12-09",
+      "score": 93,
+      "topics": [
+        "science",
+        "benchmark",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12909"
+        }
+      ]
+    },
+    {
+      "title": "HarnessNet：冻结 LLM、训练神经 Harness",
+      "summary": "将基础语言模型冻结，把可学习能力放入外围神经 Harness。探索不直接修改 LLM 权重的 Agent 改进路线。为比较权重后训练与执行框架优化提供新对照。",
+      "intro": "将基础语言模型冻结，把可学习能力放入外围神经 Harness。",
+      "detail": "把 Harness 作为独立训练单元，而不是仅通过人工提示词或流程规则配置。",
+      "findings": "探索不直接修改 LLM 权重的 Agent 改进路线。为比较权重后训练与执行框架优化提供新对照。",
+      "why_it_matters": "比较不同任务、基础模型和预算下的迁移及收益。",
+      "published": "2026-12-09",
+      "score": 92,
+      "topics": [
+        "training",
+        "framework",
+        "coding"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12582"
+        }
+      ]
+    },
+    {
+      "title": "World Mechanics：物理世界模型可解释性创业",
+      "summary": "公司成立并获 a16z 领投 3,000 万美元 Pre-seed。技术路线是分析物理模型内部表示，识别错误抽象，再追溯数据及训练配置。目标是更可靠的物理世界模型泛化。",
+      "intro": "公司成立并获 a16z 领投 3,000 万美元 Pre-seed。",
+      "detail": "将解释性分析用于定位模型失败来源，而非只扩大数据与搜索规模。",
+      "findings": "技术路线是分析物理模型内部表示，识别错误抽象，再追溯数据及训练配置。目标是更可靠的物理世界模型泛化。",
+      "why_it_matters": "探索解释性引导的数据选择及未见环境上的改善。",
+      "published": "2026-12-09",
+      "score": 91,
+      "topics": [
+        "product",
+        "science",
+        "training"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://a16z.com/announcement/investing-in-world-mechanics/"
+        }
+      ]
+    },
+    {
+      "title": "Kinex：自改进机器人 Agent Harness",
+      "summary": "以 ROS 2 设备层、持久异步执行层和渐进技能层抽象不同机器人。将经验蒸馏为无需 LLM 调用的 code-as-policy 或可跨任务复用的 code-as-skill。降低重复控制任务中的模型调用。",
+      "intro": "以 ROS 2 设备层、持久异步执行层和渐进技能层抽象不同机器人。",
+      "detail": "从交互经验中提取可执行代码作为策略或技能，运行时可逐步复用。",
+      "findings": "将经验蒸馏为无需 LLM 调用的 code-as-policy 或可跨任务复用的 code-as-skill。降低重复控制任务中的模型调用。",
+      "why_it_matters": "研究技能验证和跨机器人迁移。",
+      "published": "2026-12-09",
+      "score": 90,
+      "topics": [
+        "skills",
+        "self-evolution",
+        "science",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12448"
+        }
+      ]
+    },
+    {
+      "title": "Google DeepMind：资助癌症科研 Agent 项目",
+      "summary": "与 Cancer Research UK Scotland Institute 合作资助三年期研究 Fellowship。目标是把基因组、影像与实验室数据转化为 AI 可使用的数据，支持假设检验。此次为新科研合作计划。",
+      "intro": "与 Cancer Research UK Scotland Institute 合作资助三年期研究 Fellowship。",
+      "detail": "真实领域专家与实验环境为后续工具研发提供反馈渠道。",
+      "findings": "目标是把基因组、影像与实验室数据转化为 AI 可使用的数据，支持假设检验。此次为新科研合作计划。",
+      "why_it_matters": "值得跟踪研究任务形式、数据结构与验证流程。",
+      "published": "2026-12-09",
+      "score": 88,
+      "topics": [
+        "science",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/"
+        }
+      ]
+    },
+    {
+      "title": "ECOS：熵校准缓解自蒸馏坍缩",
+      "summary": "在策略自蒸馏中的外推目标可能使生成熵突然下降并导致训练坍缩。ECOS 估计目标的熵影响，重新校准过强的熵压缩。十五个任务—规模设置中表现和跨随机种子稳定性改善。",
+      "intro": "在策略自蒸馏中的外推目标可能使生成熵突然下降并导致训练坍缩。",
+      "detail": "12 月 6 日初稿，12 月 9 日社区热点；方法保留与教师一致的熵降低并限制过度外推。",
+      "findings": "ECOS 估计目标的熵影响，重新校准过强的熵压缩。十五个任务—规模设置中表现和跨随机种子稳定性改善。",
+      "why_it_matters": "研究长程 Agent 自蒸馏的探索性与训练稳定性。",
+      "published": "2026-12-06",
+      "score": 87,
+      "topics": [
+        "training",
+        "framework",
+        "continual-learning"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.09310"
+        }
+      ]
+    }
+  ]
+}

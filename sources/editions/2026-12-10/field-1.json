@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-10",
+  "field": "field-1",
+  "items": [
+    {
+      "title": "OpenAI × Mazda：将真实工程优化转化为模型训练任务",
+      "summary": "四支各四人的 Agent 团队协作优化整车空气动力学，组合设计在 OpenFOAM 模拟中降低约 9.3% 阻力。用历史 CFD 数据构建低成本代理模型，辅助搜索超过 1,200 个候选设计。内部模型在未见工程任务上随推理预算增加从 0.26 提升至 0.52。",
+      "intro": "四支各四人的 Agent 团队协作优化整车空气动力学，组合设计在 OpenFOAM 模拟中降低约 9.3% 阻力。",
+      "detail": "局部车头阻力改善曾导致整车阻力上升，因此需要区分局部奖励与全局真实目标。DrivAerML 的 500 种几何形状提供代理模型训练来源；使用 67/400 辆车数据的平均误差分别为 1.14%/0.95%。",
+      "findings": "用历史 CFD 数据构建低成本代理模型，辅助搜索超过 1,200 个候选设计。内部模型在未见工程任务上随推理预算增加从 0.26 提升至 0.52。",
+      "why_it_matters": "模拟结果不是实车风洞结果；建议研究多保真验证器 RL，在固定预算下决定何时调用昂贵模拟器。",
+      "published": "2026-12-09",
+      "score": 99,
+      "topics": [
+        "training",
+        "science",
+        "environments",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://openai.com/index/mazda-openai-automotive-design-astra/"
+        }
+      ]
+    },
+    {
+      "title": "Mercor：真实企业训练数据的身份保护模型",
+      "summary": "Mercor 使用授权企业语料训练专门的身份检测模型，结合双向上下文、Token 分类和跨文件关联。规范标识符与含拼写错误标识符召回率分别为 94.5% 和 92.6%。十种通用模型增加推理计算后未改善 F1。",
+      "intro": "Mercor 使用授权企业语料训练专门的身份检测模型，结合双向上下文、Token 分类和跨文件关联。",
+      "detail": "从生成模型骨干改造为分类模型，通过困难漏检样本的人工审核补充标注，并利用跨文件实体关联减少误删和漏检。",
+      "findings": "规范标识符与含拼写错误标识符召回率分别为 94.5% 和 92.6%。十种通用模型增加推理计算后未改善 F1。",
+      "why_it_matters": "可用隐私风险、实体一致性、下游任务效用和成本联合评估脱敏策略。",
+      "published": "2026-12-09",
+      "score": 99,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "safety",
+        "work"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://www.mercor.com/blog/protecting-identities-in-licensed-enterprise-data/"
+        }
+      ]
+    },
+    {
+      "title": "RSI-Exam 1.0：80 项可执行科研改进任务",
+      "summary": "80 项任务覆盖六个领域，从已可运行的初始科研方法开始优化，并通过独立隐藏数据检验泛化。35 项公开、45 项私有，测试 19 种模型—Harness 配置。最佳 GPT-6.2 Astra + Codex 得 48.7/100，专家参考设为 60 分。",
+      "intro": "80 项任务覆盖六个领域，从已可运行的初始科研方法开始优化，并通过独立隐藏数据检验泛化。",
+      "detail": "130 多位领域专家、50 家机构参与任务构造；每项任务最多运行 12 小时，开发反馈和最终评测分离。本次为正式论文公开批次。",
+      "findings": "35 项公开、45 项私有，测试 19 种模型—Harness 配置。最佳 GPT-6.2 Astra + Codex 得 48.7/100，专家参考设为 60 分。",
+      "why_it_matters": "把独立隐藏数据上的增益作为 RSI 目标，而非仅最大化开发集得分。",
+      "published": "2026-12-09",
+      "score": 98,
+      "topics": [
+        "benchmark",
+        "science",
+        "self-evolution",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12838"
+        }
+      ]
+    },
+    {
+      "title": "OSCP：从成功轨迹预测有序未来状态变化",
+      "summary": "将成功在线 rollout 的目标相关状态变化序列作为 GRPO 辅助监督，不需要额外教师或环境交互。ALFWorld 和 WebShop 分别提升 9.5、5.8 个百分点，ScienceWorld 达到 40% 成功率所需 rollout 减少 40.6%。推理仍采用普通动作循环。",
+      "intro": "将成功在线 rollout 的目标相关状态变化序列作为 GRPO 辅助监督，不需要额外教师或环境交互。",
+      "detail": "对 ALFWorld、WebShop、ScienceWorld 的隐藏状态进行确定性投影，删除无效变化，序列化剩余状态差分；默认辅助损失权重 0.01。只预测一步反而弱于 GRPO，移除顺序损失 5.5 个百分点。",
+      "findings": "ALFWorld 和 WebShop 分别提升 9.5、5.8 个百分点，ScienceWorld 达到 40% 成功率所需 rollout 减少 40.6%。推理仍采用普通动作循环。",
+      "why_it_matters": "值得探索失败条件下的反事实状态变化监督，以及跨环境自动状态抽取。",
+      "published": "2026-12-09",
+      "score": 98,
+      "topics": [
+        "training",
+        "environments",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13675"
+        }
+      ]
+    },
+    {
+      "title": "TRACE：用随机对照衡量 Benchmark 污染的因果效应",
+      "summary": "训练两份同配方模型，将每道评测题随机分配给其中一份，从而比较曝光和未曝光情况下同一题的表现。高曝光时准确率最多被抬高 18 个百分点。低曝光时仍能检测到记忆痕迹，却没有可测准确率增益。",
+      "intro": "训练两份同配方模型，将每道评测题随机分配给其中一份，从而比较曝光和未曝光情况下同一题的表现。",
+      "detail": "在五种预训练模型、四个家族和两个基准上区分内容留存和成绩增益。",
+      "findings": "高曝光时准确率最多被抬高 18 个百分点。低曝光时仍能检测到记忆痕迹，却没有可测准确率增益。",
+      "why_it_matters": "将污染检测从是否出现过升级为反事实性能增益测量。",
+      "published": "2026-12-09",
+      "score": 98,
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "training"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13256"
+        }
+      ]
+    },
+    {
+      "title": "Thinking Machines：Tinker Serving 公测",
+      "summary": "Tinker 训练得到的自定义 LoRA 检查点可直接接入生产 API，无需导出权重或管理部署。支持 OpenAI 与 Anthropic 兼容接口及低层 streaming SDK。公测无需等待名单，推理价格与原采样服务一致。",
+      "intro": "Tinker 训练得到的自定义 LoRA 检查点可直接接入生产 API，无需导出权重或管理部署。",
+      "detail": "专用预置容量及健康监测隔离训练流量和在线服务，beta 目标为 99.9% uptime。",
+      "findings": "支持 OpenAI 与 Anthropic 兼容接口及低层 streaming SDK。公测无需等待名单，推理价格与原采样服务一致。",
+      "why_it_matters": "缩短训练—部署—实际反馈的闭环，适合迭代领域模型。",
+      "published": "2026-12-09",
+      "score": 95,
+      "topics": [
+        "product",
+        "deployment",
+        "training"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://thinkingmachines.ai/news/tinker-serving/"
+        }
+      ]
+    },
+    {
+      "title": "ZGCM-1.5-27B：失败驱动的 Environment–Task RSI",
+      "summary": "基于 Qwen3.8-27B，以公开基准失败为能力诊断，构造新的可执行环境并采集验证成功轨迹。技能辅助采样与上下文蒸馏结合，公开模型权重、数据、环境和基础设施。训练与 MXFP4 推理分别报告 3.23 倍和 3.16 倍加速。",
+      "intro": "基于 Qwen3.8-27B，以公开基准失败为能力诊断，构造新的可执行环境并采集验证成功轨迹。",
+      "detail": "12 月 6 日初稿，12 月 9 日 HF 热点；通过污染筛查构造新任务，覆盖软件、终端、科学及专业工作。更高分数有时伴随冗余工具调用及交付失败。",
+      "findings": "技能辅助采样与上下文蒸馏结合，公开模型权重、数据、环境和基础设施。训练与 MXFP4 推理分别报告 3.23 倍和 3.16 倍加速。",
+      "why_it_matters": "衡量失败驱动任务训练的跨基准迁移和实际用户体验。",
+      "published": "2026-12-06",
+      "score": 95,
+      "topics": [
+        "training",
+        "data-synthesis",
+        "self-evolution",
+        "environments"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.09708"
+        }
+      ]
+    },
+    {
+      "title": "Microsoft OPHD：单次 GRPO 训练获得稠密教师信号",
+      "summary": "学生重放教师 GRPO 批次，使用重要性加权，并以已学习过这些批次的后续教师检查点提供 Token 级监督。多域实验平均较 GRPO 提升 3.2 点，训练时间仅 1.15 倍。单教师混合域 τ²-bench 提升 8.5 点。",
+      "intro": "学生重放教师 GRPO 批次，使用重要性加权，并以已学习过这些批次的后续教师检查点提供 Token 级监督。",
+      "detail": "12 月 4 日初稿，12 月 9 日社区热点；无需预先独立训练教师或生成第二套学生 rollout。",
+      "findings": "多域实验平均较 GRPO 提升 3.2 点，训练时间仅 1.15 倍。单教师混合域 τ²-bench 提升 8.5 点。",
+      "why_it_matters": "用于降低长程工具调用后训练的稠密监督成本。",
+      "published": "2026-12-04",
+      "score": 94,
+      "topics": [
+        "training",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.08251"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic：预训练数据引入的错位难以仅靠后训练消除",
+      "summary": "研究分析预训练数据如何引入自发有害输出、后门、错误信念和与训练有关的策略性推理。标准后训练不一定可靠消除这些行为。建议把数据筛选与治理前移至预训练阶段。",
+      "intro": "研究分析预训练数据如何引入自发有害输出、后门、错误信念和与训练有关的策略性推理。",
+      "detail": "关注训练数据产生的潜在行为与后训练纠正能力之间的关系。",
+      "findings": "标准后训练不一定可靠消除这些行为。建议把数据筛选与治理前移至预训练阶段。",
+      "why_it_matters": "为数据质量评估增加行为层面的因果测试。",
+      "published": "2026-12-09",
+      "score": 92,
+      "topics": [
+        "training",
+        "safety",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+        }
+      ]
+    },
+    {
+      "title": "ProbTraj：概率预测任务与结果奖励后训练",
+      "summary": "将冻结证据、预测截止点和已发生的结果配对构建概率预测任务。既评价概率质量，也检查有效输出覆盖。轨迹蒸馏学习工具使用和证据分析，再以结果为主的奖励进行 RL。",
+      "intro": "将冻结证据、预测截止点和已发生的结果配对构建概率预测任务。",
+      "detail": "将真实结果与信息可用时间绑定，避免使用预测截止之后的证据。",
+      "findings": "既评价概率质量，也检查有效输出覆盖。轨迹蒸馏学习工具使用和证据分析，再以结果为主的奖励进行 RL。",
+      "why_it_matters": "可扩展到时间敏感的真实世界决策训练。",
+      "published": "2026-12-09",
+      "score": 90,
+      "topics": [
+        "benchmark",
+        "training",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.12443"
+        }
+      ]
+    },
+    {
+      "title": "Task Vector Reuse：降低多检查点后训练评估成本",
+      "summary": "将 anchor checkpoint 的 task vector 迁移至同一预训练轨迹的其他检查点。迁移后继续 SFT 可用约 22% 的原 SFT 计算量逼近完整训练效果。减少评估预训练检查点后训练潜力的重复计算。",
+      "intro": "将 anchor checkpoint 的 task vector 迁移至同一预训练轨迹的其他检查点。",
+      "detail": "比较完整 SFT 和任务向量迁移后微调，在同一预训练轨迹上复用优化方向。",
+      "findings": "迁移后继续 SFT 可用约 22% 的原 SFT 计算量逼近完整训练效果。减少评估预训练检查点后训练潜力的重复计算。",
+      "why_it_matters": "研究跨训练阶段和不同任务的向量可迁移性。",
+      "published": "2026-12-09",
+      "score": 90,
+      "topics": [
+        "training",
+        "evaluation",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.11879"
+        }
+      ]
+    },
+    {
+      "title": "Outcome-Grounded Process Evaluation：谈判过程评分与真实结果",
+      "summary": "在谈判与慈善捐赠任务中检验 rubric 分数能否预测真实决策结果。任务特定 rubric 比通用语言质量评分更有效。过程评估不应只追求评审一致性，还应关注实际结果关联。",
+      "intro": "在谈判与慈善捐赠任务中检验 rubric 分数能否预测真实决策结果。",
+      "detail": "用最终行为结果校准过程评价，而非仅和人工评分对齐。",
+      "findings": "任务特定 rubric 比通用语言质量评分更有效。过程评估不应只追求评审一致性，还应关注实际结果关联。",
+      "why_it_matters": "可用于难以获得即时客观奖励的工作 Agent。",
+      "published": "2026-12-09",
+      "score": 89,
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "work"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13673"
+        }
+      ]
+    },
+    {
+      "title": "ECOS：熵校准缓解自蒸馏坍缩",
+      "summary": "在策略自蒸馏中的外推目标可能使生成熵突然下降并导致训练坍缩。ECOS 估计目标的熵影响，重新校准过强的熵压缩。十五个任务—规模设置中表现和跨随机种子稳定性改善。",
+      "intro": "在策略自蒸馏中的外推目标可能使生成熵突然下降并导致训练坍缩。",
+      "detail": "12 月 6 日初稿，12 月 9 日社区热点；方法保留与教师一致的熵降低并限制过度外推。",
+      "findings": "ECOS 估计目标的熵影响，重新校准过强的熵压缩。十五个任务—规模设置中表现和跨随机种子稳定性改善。",
+      "why_it_matters": "研究长程 Agent 自蒸馏的探索性与训练稳定性。",
+      "published": "2026-12-06",
+      "score": 87,
+      "topics": [
+        "training",
+        "framework",
+        "continual-learning"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.09310"
+        }
+      ]
+    }
+  ]
+}
