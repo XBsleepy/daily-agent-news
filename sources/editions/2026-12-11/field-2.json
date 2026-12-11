@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-11",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "Claude Duet：主动助手结束研究预览",
+      "summary": "Claude Duet 于 12 月 10 日向超过 150 个国家开放。邮件、日历及文档任务的启动确认次数降低约三分之一，并优化通知重要性与时机。用户可统一管理任务、查看及接管浏览器执行。",
+      "intro": "Claude Duet 于 12 月 10 日向超过 150 个国家开放。",
+      "detail": "常规任务减少重复批准，重要操作保留确认；新版支持协调 Claude Code 和 Projects。",
+      "findings": "邮件、日历及文档任务的启动确认次数降低约三分之一，并优化通知重要性与时机。用户可统一管理任务、查看及接管浏览器执行。",
+      "why_it_matters": "把主动帮助的成功率与无效干预、审批开销联合优化。",
+      "published": "2026-12-10",
+      "score": 98,
+      "topics": [
+        "personal",
+        "product",
+        "tool-use",
+        "safety"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        }
+      ]
+    },
+    {
+      "title": "CATCH：可检索的记忆未必能转化为正确行动",
+      "summary": "构造反事实长程轨迹，要求 Agent 在未来问题揭晓前决定保留什么信息。评测区分信息可访问、成功读出与状态到行动三个环节。结构化记忆即便恢复正确状态，仍可能无法执行正确动作。",
+      "intro": "构造反事实长程轨迹，要求 Agent 在未来问题揭晓前决定保留什么信息。",
+      "detail": "采用 32K–128K token 轨迹及只改变一个必要事件的反事实配对，评价两种情况下能否同时恢复状态并采取相应行动。",
+      "findings": "评测区分信息可访问、成功读出与状态到行动三个环节。结构化记忆即便恢复正确状态，仍可能无法执行正确动作。",
+      "why_it_matters": "记忆系统需要保存决策规则，而不仅是事实与摘要。",
+      "published": "2026-12-10",
+      "score": 97,
+      "topics": [
+        "memory",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15367"
+        }
+      ]
+    },
+    {
+      "title": "Robot Daily Exam：连续十天的工作场所持续学习",
+      "summary": "让机器人 Agent 在同一工作环境中连续完成十天任务，逐渐面对隐藏规则。预先告知规则有助于首日表现，但部分实验中通过交互、失败与反馈发现规则的后期表现更好。评测关注跨日能力积累而不是单任务成功。",
+      "intro": "让机器人 Agent 在同一工作环境中连续完成十天任务，逐渐面对隐藏规则。",
+      "detail": "按天推进环境，并记录 Agent 对工作规则及历史反馈的利用。",
+      "findings": "预先告知规则有助于首日表现，但部分实验中通过交互、失败与反馈发现规则的后期表现更好。评测关注跨日能力积累而不是单任务成功。",
+      "why_it_matters": "有助于区分静态指令遵循和真正的长期经验学习。",
+      "published": "2026-12-10",
+      "score": 96,
+      "topics": [
+        "continual-learning",
+        "environments",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15352"
+        }
+      ]
+    },
+    {
+      "title": "OPSDM：个人记忆操作的 On-policy Self-Distillation",
+      "summary": "通过双视角监督与 On-policy Self-Distillation 学习长期个人记忆的构建和维护。训练对象包括记忆写入、更新及组织，而非仅回答检索问题。使记忆管理成为可以后训练的 Agent 行为。",
+      "intro": "通过双视角监督与 On-policy Self-Distillation 学习长期个人记忆的构建和维护。",
+      "detail": "将模型自身策略产生的记忆操作与更充分的监督视角结合。",
+      "findings": "训练对象包括记忆写入、更新及组织，而非仅回答检索问题。使记忆管理成为可以后训练的 Agent 行为。",
+      "why_it_matters": "可与记忆行动性评测联动，研究何时写入、保留或修正经验。",
+      "published": "2026-12-10",
+      "score": 96,
+      "topics": [
+        "memory",
+        "personal",
+        "training"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14993"
+        }
+      ]
+    },
+    {
+      "title": "DuplexWorld-Omni：实时全双工多模态 Life Agent 评测",
+      "summary": "将连续音视频感知、工具执行及主动响应放进同一动态评测。覆盖电脑操作、智能家居、游戏、步行导航和车内辅助等五类场景，共 360 项三阶段任务。最佳受测系统完成全部三阶段的比例为 31.7%。",
+      "intro": "将连续音视频感知、工具执行及主动响应放进同一动态评测。",
+      "detail": "评测还要求忽略无关感知事件并捕捉有用视觉和音频线索。",
+      "findings": "覆盖电脑操作、智能家居、游戏、步行导航和车内辅助等五类场景，共 360 项三阶段任务。最佳受测系统完成全部三阶段的比例为 31.7%。",
+      "why_it_matters": "适合训练现实场景下的主动介入时机与持续对话。",
+      "published": "2026-12-10",
+      "score": 96,
+      "topics": [
+        "personal",
+        "benchmark",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14354"
+        }
+      ]
+    },
+    {
+      "title": "MGTM：以时间局部性构建低成本双层记忆树",
+      "summary": "将相邻交互切成不重叠写入单元，一次生成父级摘要与原子事实。查询时摘要命中可带回同一单元的子事实，再与跨单元检索结合。三个基准中写入阶段生成 token 最高只需多种相近准确率基线的 22.3%。",
+      "intro": "将相邻交互切成不重叠写入单元，一次生成父级摘要与原子事实。",
+      "detail": "通过保留局部事件的共同上下文降低重复记忆写入及事实割裂。",
+      "findings": "查询时摘要命中可带回同一单元的子事实，再与跨单元检索结合。三个基准中写入阶段生成 token 最高只需多种相近准确率基线的 22.3%。",
+      "why_it_matters": "复杂全局记忆图并非必要，值得把写入成本与长期效果联合评价。",
+      "published": "2026-12-10",
+      "score": 95,
+      "topics": [
+        "memory",
+        "personal",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14626"
+        }
+      ]
+    },
+    {
+      "title": "Google Gemini 智能眼镜：正式进入消费场景",
+      "summary": "Google 与 Samsung 合作的智能眼镜于 12 月 10 日正式开售。结合第一人称视觉、实时语音与授权个人上下文提供生活帮助。支持导航、翻译和通知等场景。",
+      "intro": "Google 与 Samsung 合作的智能眼镜于 12 月 10 日正式开售。",
+      "detail": "正式上市是此前公布硬件的新阶段，语音通知仍为 Beta。",
+      "findings": "结合第一人称视觉、实时语音与授权个人上下文提供生活帮助。支持导航、翻译和通知等场景。",
+      "why_it_matters": "值得研究第一人称感知与长期记忆融合后的主动帮助策略。",
+      "published": "2026-12-10",
+      "score": 94,
+      "topics": [
+        "personal",
+        "product",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/"
+        }
+      ]
+    },
+    {
+      "title": "RoboMemo：基于任务变化决定何时写入机器人记忆",
+      "summary": "长程机器人操作中多数动作不产生值得记忆的新状态。RoboMemo 检测任务相关变化，选择证据窗口并更新记忆。记忆与视觉证据共同生成下一段操作的子目标。",
+      "intro": "长程机器人操作中多数动作不产生值得记忆的新状态。",
+      "detail": "通过轻量状态预测与多模态记忆写入器，将存储决策与执行策略耦合。",
+      "findings": "RoboMemo 检测任务相关变化，选择证据窗口并更新记忆。记忆与视觉证据共同生成下一段操作的子目标。",
+      "why_it_matters": "对 Life Agent 的事件选择及低成本持续记忆同样有启发。",
+      "published": "2026-12-10",
+      "score": 94,
+      "topics": [
+        "memory",
+        "continual-learning",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14388"
+        }
+      ]
+    },
+    {
+      "title": "AaOS：通过操作系统级参考监控器约束 Agent",
+      "summary": "将 Agent 视为不可信的用户态进程，由外部参考监控器约束副作用。使用事务 outbox、能力范围限制及审计日志管理执行。论文报告其测试攻击集中未出现成功攻击。",
+      "intro": "将 Agent 视为不可信的用户态进程，由外部参考监控器约束副作用。",
+      "detail": "将权限与外部操作约束置于独立于语言模型的运行层。",
+      "findings": "使用事务 outbox、能力范围限制及审计日志管理执行。论文报告其测试攻击集中未出现成功攻击。",
+      "why_it_matters": "适合研究可检查的 Agent 执行边界。",
+      "published": "2026-12-10",
+      "score": 93,
+      "topics": [
+        "safety",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14107"
+        }
+      ]
+    },
+    {
+      "title": "Escrow：通过干净模型状态授权工具调用",
+      "summary": "在读取不可信网页或邮件前保存模型的干净状态。具有副作用的调用需由独立干净状态分支认可同一目标，否则请求用户确认。该设计从 Serving 层隔离不可信上下文对授权决策的影响。",
+      "intro": "在读取不可信网页或邮件前保存模型的干净状态。",
+      "detail": "以模型状态来源区分任务授权和外部读取内容。",
+      "findings": "具有副作用的调用需由独立干净状态分支认可同一目标，否则请求用户确认。该设计从 Serving 层隔离不可信上下文对授权决策的影响。",
+      "why_it_matters": "为间接 Prompt Injection 防护提供独立授权路径。",
+      "published": "2026-12-10",
+      "score": 93,
+      "topics": [
+        "safety",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15274"
+        }
+      ]
+    },
+    {
+      "title": "CoSTA：基于会话状态的多模型路由",
+      "summary": "路由器结合当前请求、历史轮次和工具活动选择四种模型档位。以 8,047 个企业助手轮次构造训练标签并评测上下文价值。离线重放中，使用历史上下文的路由器档位标签准确率较未调优生产路由器提高 16.7 个百分点。",
+      "intro": "路由器结合当前请求、历史轮次和工具活动选择四种模型档位。",
+      "detail": "从会话级任务状态而非当前一句话估计模型能力需求。",
+      "findings": "以 8,047 个企业助手轮次构造训练标签并评测上下文价值。离线重放中，使用历史上下文的路由器档位标签准确率较未调优生产路由器提高 16.7 个百分点。",
+      "why_it_matters": "适用于长期 Personal/Work Agent 的成本与质量联合优化。",
+      "published": "2026-12-10",
+      "score": 92,
+      "topics": [
+        "personal",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15189"
+        }
+      ]
+    },
+    {
+      "title": "Meta Muse：正式进入韩国市场",
+      "summary": "Meta 宣布 Muse 在韩国开放，并披露本地购物、旅行和生活服务合作伙伴。可利用授权社交上下文组织持续性个人任务。独立安全 Agent 在隔离运行环境内检查权限与数据流。",
+      "intro": "Meta 宣布 Muse 在韩国开放，并披露本地购物、旅行和生活服务合作伙伴。",
+      "detail": "相较昨日 Facebook/Messenger 渠道扩展，本次为新的地区与本地服务生态。",
+      "findings": "可利用授权社交上下文组织持续性个人任务。独立安全 Agent 在隔离运行环境内检查权限与数据流。",
+      "why_it_matters": "研究个人助手跨地区落地所需的连接器与安全授权机制。",
+      "published": "2026-12-10",
+      "score": 91,
+      "topics": [
+        "personal",
+        "product",
+        "safety"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/amp/"
+        }
+      ]
+    },
+    {
+      "title": "Color：主动语音 Companion 的开放技术栈",
+      "summary": "Color 展示面向主动语音陪伴的模块化技术栈。系统结合整句语义及上下文处理用户发言，减少因局部停顿产生的抢答。语音、口型同步及推理部署可拆分扩展。",
+      "intro": "Color 展示面向主动语音陪伴的模块化技术栈。",
+      "detail": "将语音交互的轮次判断与实时生成组件分别处理。",
+      "findings": "系统结合整句语义及上下文处理用户发言，减少因局部停顿产生的抢答。语音、口型同步及推理部署可拆分扩展。",
+      "why_it_matters": "对于持续在线语音助手，干预时机与响应质量同等重要。",
+      "published": "2026-12-10",
+      "score": 89,
+      "topics": [
+        "personal",
+        "deployment",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://huggingface.co/blog/color-speech"
+        }
+      ]
+    }
+  ]
+}
