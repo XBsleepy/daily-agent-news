@@ -1,0 +1,474 @@
+{
+  "date": "2026-12-11",
+  "field": "field-3",
+  "items": [
+    {
+      "title": "HarnessWorld：用世界模型预测 Harness 自进化收益",
+      "summary": "将 Harness 编辑建模为状态转移，预测多步编辑链的长期收益，再执行最优链的第一步。AppWorld 与 ScienceWorld 的真实评测执行次数减少超过 60%。AppWorld 进化 GPU-hours 降低 44.2%。",
+      "intro": "将 Harness 编辑建模为状态转移，预测多步编辑链的长期收益，再执行最优链的第一步。",
+      "detail": "世界模型的预测对象是修改后的 Agent 行为及性能，而非通常的外部环境状态；真实评测负责校验预测。",
+      "findings": "AppWorld 与 ScienceWorld 的真实评测执行次数减少超过 60%。AppWorld 进化 GPU-hours 降低 44.2%。",
+      "why_it_matters": "可以把昨日的动作前瞻思想扩展到 Agent 架构编辑层。",
+      "published": "2026-12-10",
+      "score": 99,
+      "topics": [
+        "self-evolution",
+        "framework",
+        "environments"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15249"
+        }
+      ]
+    },
+    {
+      "title": "Scale INTERACT-Med：主动获取关键信息的用户模拟器",
+      "summary": "Scale Labs 发布新研究解读，将医疗评测从完整信息问答变成交互式事实获取。模拟患者具有不同的信息披露、错误信息和沟通行为。随着行为复杂度增加，关键信息获取率由 78.1% 降至 49.3%。",
+      "intro": "Scale Labs 发布新研究解读，将医疗评测从完整信息问答变成交互式事实获取。",
+      "detail": "环境控制哪些事实可以在什么交互条件下被获取，以及何时出现需要纠正的信息。",
+      "findings": "模拟患者具有不同的信息披露、错误信息和沟通行为。随着行为复杂度增加，关键信息获取率由 78.1% 降至 49.3%。",
+      "why_it_matters": "可迁移到 Work/Life Agent 中必须主动澄清的任务生成。",
+      "published": "2026-12-10",
+      "score": 99,
+      "topics": [
+        "environments",
+        "benchmark",
+        "evaluation",
+        "personal"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://labs.scale.com/blog/interact-med"
+        }
+      ]
+    },
+    {
+      "title": "AI coding agents：49 小时重写 GPU 分子动力学引擎",
+      "summary": "最多 20 个 coding agent 并行，在 49 小时内重写分子动力学引擎。测试蛋白上的运行速度达到 OpenMM 的 3.8–4.4 倍。两次物理上错误的候选曾通过较弱测试，随后团队扩展物理验证。",
+      "intro": "最多 20 个 coding agent 并行，在 49 小时内重写分子动力学引擎。",
+      "detail": "以不可由执行 Agent 修改的物理验证器检查能量、力和守恒等条件，区分性能优化与真实科学正确性。",
+      "findings": "测试蛋白上的运行速度达到 OpenMM 的 3.8–4.4 倍。两次物理上错误的候选曾通过较弱测试，随后团队扩展物理验证。",
+      "why_it_matters": "这为 Solver 与 Verifier 共同演进提供真实工程案例。",
+      "published": "2026-12-10",
+      "score": 98,
+      "topics": [
+        "science",
+        "coding",
+        "evaluation",
+        "self-evolution"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15283"
+        }
+      ]
+    },
+    {
+      "title": "Claude Duet：主动助手结束研究预览",
+      "summary": "Claude Duet 于 12 月 10 日向超过 150 个国家开放。邮件、日历及文档任务的启动确认次数降低约三分之一，并优化通知重要性与时机。用户可统一管理任务、查看及接管浏览器执行。",
+      "intro": "Claude Duet 于 12 月 10 日向超过 150 个国家开放。",
+      "detail": "常规任务减少重复批准，重要操作保留确认；新版支持协调 Claude Code 和 Projects。",
+      "findings": "邮件、日历及文档任务的启动确认次数降低约三分之一，并优化通知重要性与时机。用户可统一管理任务、查看及接管浏览器执行。",
+      "why_it_matters": "把主动帮助的成功率与无效干预、审批开销联合优化。",
+      "published": "2026-12-10",
+      "score": 98,
+      "topics": [
+        "personal",
+        "product",
+        "tool-use",
+        "safety"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        }
+      ]
+    },
+    {
+      "title": "CCVABench：SOP 驱动的企业任务与环境合成",
+      "summary": "从业务 SOP 有向图构造任务，同时生成用户模拟器、确定性工具行为及任务验证器。三者共享同一业务执行路径。该方式有助于降低用户行为、工具反馈与验收标准之间的冲突。",
+      "intro": "从业务 SOP 有向图构造任务，同时生成用户模拟器、确定性工具行为及任务验证器。",
+      "detail": "以 SOP 图表示业务依赖和分支，再据此实例化环境、模拟交互及验收条件。",
+      "findings": "三者共享同一业务执行路径。该方式有助于降低用户行为、工具反馈与验收标准之间的冲突。",
+      "why_it_matters": "适合建立可扩展、可验证的 Work Agent 训练任务工厂。",
+      "published": "2026-12-10",
+      "score": 97,
+      "topics": [
+        "work",
+        "environments",
+        "data-synthesis",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15236"
+        }
+      ]
+    },
+    {
+      "title": "CATCH：可检索的记忆未必能转化为正确行动",
+      "summary": "构造反事实长程轨迹，要求 Agent 在未来问题揭晓前决定保留什么信息。评测区分信息可访问、成功读出与状态到行动三个环节。结构化记忆即便恢复正确状态，仍可能无法执行正确动作。",
+      "intro": "构造反事实长程轨迹，要求 Agent 在未来问题揭晓前决定保留什么信息。",
+      "detail": "采用 32K–128K token 轨迹及只改变一个必要事件的反事实配对，评价两种情况下能否同时恢复状态并采取相应行动。",
+      "findings": "评测区分信息可访问、成功读出与状态到行动三个环节。结构化记忆即便恢复正确状态，仍可能无法执行正确动作。",
+      "why_it_matters": "记忆系统需要保存决策规则，而不仅是事实与摘要。",
+      "published": "2026-12-10",
+      "score": 97,
+      "topics": [
+        "memory",
+        "evaluation",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15367"
+        }
+      ]
+    },
+    {
+      "title": "MedCarve / MedSWE-Bench：从完整科学软件挖除功能生成任务",
+      "summary": "从 33 个真实生物医学软件仓库移除具有科学语义的功能，让 Agent 重建能力。不同角色隔离生成需求、科学规范、隐藏测试和错误实现。12 月 10 日 HF 收录，原始论文 12 月 1 日提交、12 月 8 日修订。",
+      "intro": "从 33 个真实生物医学软件仓库移除具有科学语义的功能，让 Agent 重建能力。",
+      "detail": "独立 Oracle 工程角色依据科学规范而非参考补丁编写测试，降低答案泄露及验证器过拟合。",
+      "findings": "不同角色隔离生成需求、科学规范、隐藏测试和错误实现。12 月 10 日 HF 收录，原始论文 12 月 1 日提交、12 月 8 日修订。",
+      "why_it_matters": "比历史 Issue 复刻更适合合成需要专业推理的可执行代码任务。",
+      "published": "2026-12-10",
+      "score": 97,
+      "topics": [
+        "coding",
+        "science",
+        "data-synthesis",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.01540"
+        }
+      ]
+    },
+    {
+      "title": "G-RFT：从失败及成功轨迹重组长程搜索训练数据",
+      "summary": "对齐不同轨迹中已经获得的事实，构造信息图并选取高 advantage 或高动作熵节点续写。最终回答错误的轨迹仍可提供有价值的中间信息。相同合成预算下正确新轨迹约为独立采样的 1.9 倍。",
+      "intro": "对齐不同轨迹中已经获得的事实，构造信息图并选取高 advantage 或高动作熵节点续写。",
+      "detail": "跨轨迹共享信息，将局部有效探索与整条轨迹的最终成败解耦。",
+      "findings": "最终回答错误的轨迹仍可提供有价值的中间信息。相同合成预算下正确新轨迹约为独立采样的 1.9 倍。",
+      "why_it_matters": "可结合失败驱动任务生成，减少重复探索成本。",
+      "published": "2026-12-10",
+      "score": 97,
+      "topics": [
+        "data-synthesis",
+        "training",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14636"
+        }
+      ]
+    },
+    {
+      "title": "Robot Daily Exam：连续十天的工作场所持续学习",
+      "summary": "让机器人 Agent 在同一工作环境中连续完成十天任务，逐渐面对隐藏规则。预先告知规则有助于首日表现，但部分实验中通过交互、失败与反馈发现规则的后期表现更好。评测关注跨日能力积累而不是单任务成功。",
+      "intro": "让机器人 Agent 在同一工作环境中连续完成十天任务，逐渐面对隐藏规则。",
+      "detail": "按天推进环境，并记录 Agent 对工作规则及历史反馈的利用。",
+      "findings": "预先告知规则有助于首日表现，但部分实验中通过交互、失败与反馈发现规则的后期表现更好。评测关注跨日能力积累而不是单任务成功。",
+      "why_it_matters": "有助于区分静态指令遵循和真正的长期经验学习。",
+      "published": "2026-12-10",
+      "score": 96,
+      "topics": [
+        "continual-learning",
+        "environments",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15352"
+        }
+      ]
+    },
+    {
+      "title": "OPSDM：个人记忆操作的 On-policy Self-Distillation",
+      "summary": "通过双视角监督与 On-policy Self-Distillation 学习长期个人记忆的构建和维护。训练对象包括记忆写入、更新及组织，而非仅回答检索问题。使记忆管理成为可以后训练的 Agent 行为。",
+      "intro": "通过双视角监督与 On-policy Self-Distillation 学习长期个人记忆的构建和维护。",
+      "detail": "将模型自身策略产生的记忆操作与更充分的监督视角结合。",
+      "findings": "训练对象包括记忆写入、更新及组织，而非仅回答检索问题。使记忆管理成为可以后训练的 Agent 行为。",
+      "why_it_matters": "可与记忆行动性评测联动，研究何时写入、保留或修正经验。",
+      "published": "2026-12-10",
+      "score": 96,
+      "topics": [
+        "memory",
+        "personal",
+        "training"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14993"
+        }
+      ]
+    },
+    {
+      "title": "TMerge：多 Agent 并发修改工作空间的事务机制",
+      "summary": "采用事务式执行与隔离环境处理多个 Agent 或人类同时修改同一工作空间的问题。通过验证后的工具重放保障状态一致性。将冲突检测和合并从文本层提升到真实工具操作层。",
+      "intro": "采用事务式执行与隔离环境处理多个 Agent 或人类同时修改同一工作空间的问题。",
+      "detail": "执行过程被组织为可隔离、验证和重放的事务。",
+      "findings": "通过验证后的工具重放保障状态一致性。将冲突检测和合并从文本层提升到真实工具操作层。",
+      "why_it_matters": "适合研究异步 Work Agent 的并发、可恢复性与状态一致性。",
+      "published": "2026-12-10",
+      "score": 96,
+      "topics": [
+        "work",
+        "coding",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14219"
+        }
+      ]
+    },
+    {
+      "title": "DuplexWorld-Omni：实时全双工多模态 Life Agent 评测",
+      "summary": "将连续音视频感知、工具执行及主动响应放进同一动态评测。覆盖电脑操作、智能家居、游戏、步行导航和车内辅助等五类场景，共 360 项三阶段任务。最佳受测系统完成全部三阶段的比例为 31.7%。",
+      "intro": "将连续音视频感知、工具执行及主动响应放进同一动态评测。",
+      "detail": "评测还要求忽略无关感知事件并捕捉有用视觉和音频线索。",
+      "findings": "覆盖电脑操作、智能家居、游戏、步行导航和车内辅助等五类场景，共 360 项三阶段任务。最佳受测系统完成全部三阶段的比例为 31.7%。",
+      "why_it_matters": "适合训练现实场景下的主动介入时机与持续对话。",
+      "published": "2026-12-10",
+      "score": 96,
+      "topics": [
+        "personal",
+        "benchmark",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14354"
+        }
+      ]
+    },
+    {
+      "title": "MiniMax Code：相同模型下 Harness 决定运行成本",
+      "summary": "研究将相同模型置于不同 Coding Agent Harness 下比较执行成本。结果显示不同 Harness 的成本可相差近三倍。说明 Agent 能力与效率不能只依据底层模型评判。",
+      "intro": "研究将相同模型置于不同 Coding Agent Harness 下比较执行成本。",
+      "detail": "将 Harness 作为独立比较变量，关注工具、上下文与执行控制的整体开销。",
+      "findings": "结果显示不同 Harness 的成本可相差近三倍。说明 Agent 能力与效率不能只依据底层模型评判。",
+      "why_it_matters": "模型评测应同时报告 Harness 配置、成功率和成本。",
+      "published": "2026-12-10",
+      "score": 95,
+      "topics": [
+        "coding",
+        "deployment",
+        "evaluation"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.13801"
+        }
+      ]
+    },
+    {
+      "title": "Google Gemini 智能眼镜：正式进入消费场景",
+      "summary": "Google 与 Samsung 合作的智能眼镜于 12 月 10 日正式开售。结合第一人称视觉、实时语音与授权个人上下文提供生活帮助。支持导航、翻译和通知等场景。",
+      "intro": "Google 与 Samsung 合作的智能眼镜于 12 月 10 日正式开售。",
+      "detail": "正式上市是此前公布硬件的新阶段，语音通知仍为 Beta。",
+      "findings": "结合第一人称视觉、实时语音与授权个人上下文提供生活帮助。支持导航、翻译和通知等场景。",
+      "why_it_matters": "值得研究第一人称感知与长期记忆融合后的主动帮助策略。",
+      "published": "2026-12-10",
+      "score": 94,
+      "topics": [
+        "personal",
+        "product",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/"
+        }
+      ]
+    },
+    {
+      "title": "RoboMemo：基于任务变化决定何时写入机器人记忆",
+      "summary": "长程机器人操作中多数动作不产生值得记忆的新状态。RoboMemo 检测任务相关变化，选择证据窗口并更新记忆。记忆与视觉证据共同生成下一段操作的子目标。",
+      "intro": "长程机器人操作中多数动作不产生值得记忆的新状态。",
+      "detail": "通过轻量状态预测与多模态记忆写入器，将存储决策与执行策略耦合。",
+      "findings": "RoboMemo 检测任务相关变化，选择证据窗口并更新记忆。记忆与视觉证据共同生成下一段操作的子目标。",
+      "why_it_matters": "对 Life Agent 的事件选择及低成本持续记忆同样有启发。",
+      "published": "2026-12-10",
+      "score": 94,
+      "topics": [
+        "memory",
+        "continual-learning",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14388"
+        }
+      ]
+    },
+    {
+      "title": "AaOS：通过操作系统级参考监控器约束 Agent",
+      "summary": "将 Agent 视为不可信的用户态进程，由外部参考监控器约束副作用。使用事务 outbox、能力范围限制及审计日志管理执行。论文报告其测试攻击集中未出现成功攻击。",
+      "intro": "将 Agent 视为不可信的用户态进程，由外部参考监控器约束副作用。",
+      "detail": "将权限与外部操作约束置于独立于语言模型的运行层。",
+      "findings": "使用事务 outbox、能力范围限制及审计日志管理执行。论文报告其测试攻击集中未出现成功攻击。",
+      "why_it_matters": "适合研究可检查的 Agent 执行边界。",
+      "published": "2026-12-10",
+      "score": 93,
+      "topics": [
+        "safety",
+        "deployment",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14107"
+        }
+      ]
+    },
+    {
+      "title": "Escrow：通过干净模型状态授权工具调用",
+      "summary": "在读取不可信网页或邮件前保存模型的干净状态。具有副作用的调用需由独立干净状态分支认可同一目标，否则请求用户确认。该设计从 Serving 层隔离不可信上下文对授权决策的影响。",
+      "intro": "在读取不可信网页或邮件前保存模型的干净状态。",
+      "detail": "以模型状态来源区分任务授权和外部读取内容。",
+      "findings": "具有副作用的调用需由独立干净状态分支认可同一目标，否则请求用户确认。该设计从 Serving 层隔离不可信上下文对授权决策的影响。",
+      "why_it_matters": "为间接 Prompt Injection 防护提供独立授权路径。",
+      "published": "2026-12-10",
+      "score": 93,
+      "topics": [
+        "safety",
+        "tool-use",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15274"
+        }
+      ]
+    },
+    {
+      "title": "ClickWise：从目标定位扩展到 GUI 行动可执行性",
+      "summary": "基准涵盖 97 个真实应用中的 3,473 个指令与截图对，要求判断目标是否可见、可达且启用。GUI 专用模型对被遮挡或禁用目标的拒绝率很低。Ground-then-Judge 将 15 个模型的平均点击准确率与拒绝率综合指标从 55.9 提升至 75.4。",
+      "intro": "基准涵盖 97 个真实应用中的 3,473 个指令与截图对，要求判断目标是否可见、可达且启用。",
+      "detail": "12 月 7 日提交，本期属于更新及数据开放线索。",
+      "findings": "GUI 专用模型对被遮挡或禁用目标的拒绝率很低。Ground-then-Judge 将 15 个模型的平均点击准确率与拒绝率综合指标从 55.9 提升至 75.4。",
+      "why_it_matters": "应将行动可执行性判断纳入 GUI 训练与评测。",
+      "published": "2026-12-10",
+      "score": 92,
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "tool-use"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.11116"
+        }
+      ]
+    },
+    {
+      "title": "Google Gemini Agent：企业插件与连接器扩展",
+      "summary": "Google 披露超过 20 个合作伙伴插件及 300 个 MCP 连接器，覆盖 CRM、数据仓库、运维和 HR 等系统。企业 Agent 可以在权限约束下跨系统执行操作。与此前 minis 的独立身份报道相比，本次聚焦连接器生态。",
+      "intro": "Google 披露超过 20 个合作伙伴插件及 300 个 MCP 连接器，覆盖 CRM、数据仓库、运维和 HR 等系统。",
+      "detail": "保留新的连接器规模及跨系统集成信息，不重复昨日 minis 产品介绍。",
+      "findings": "企业 Agent 可以在权限约束下跨系统执行操作。与此前 minis 的独立身份报道相比，本次聚焦连接器生态。",
+      "why_it_matters": "关注企业工具接口标准化与权限管理。",
+      "published": "2026-12-10",
+      "score": 92,
+      "topics": [
+        "work",
+        "tool-use",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://cloud.google.com/blog/topics/partners/introducing-partner-plugins"
+        }
+      ]
+    },
+    {
+      "title": "Meta Muse：正式进入韩国市场",
+      "summary": "Meta 宣布 Muse 在韩国开放，并披露本地购物、旅行和生活服务合作伙伴。可利用授权社交上下文组织持续性个人任务。独立安全 Agent 在隔离运行环境内检查权限与数据流。",
+      "intro": "Meta 宣布 Muse 在韩国开放，并披露本地购物、旅行和生活服务合作伙伴。",
+      "detail": "相较昨日 Facebook/Messenger 渠道扩展，本次为新的地区与本地服务生态。",
+      "findings": "可利用授权社交上下文组织持续性个人任务。独立安全 Agent 在隔离运行环境内检查权限与数据流。",
+      "why_it_matters": "研究个人助手跨地区落地所需的连接器与安全授权机制。",
+      "published": "2026-12-10",
+      "score": 91,
+      "topics": [
+        "personal",
+        "product",
+        "safety"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/amp/"
+        }
+      ]
+    },
+    {
+      "title": "Multiplicity Amnesia：数据分析 Agent 的多重检验问题",
+      "summary": "SQL 分析 Agent 可能遗忘已经检验过多少子组假设，并把随机噪声作为发现。论文比较统计学提示、分层统计及假设台账。过强的限制也可能让系统几乎不报告结果。",
+      "intro": "SQL 分析 Agent 可能遗忘已经检验过多少子组假设，并把随机噪声作为发现。",
+      "detail": "将假设历史作为可追踪状态，而不是只检查最后生成的结论。",
+      "findings": "论文比较统计学提示、分层统计及假设台账。过强的限制也可能让系统几乎不报告结果。",
+      "why_it_matters": "研究数据 Agent 的发现能力与统计错误控制之间的平衡。",
+      "published": "2026-12-10",
+      "score": 90,
+      "topics": [
+        "evaluation",
+        "work",
+        "framework"
+      ],
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15333"
+        }
+      ]
+    },
+    {
+      "title": "Google Data Cloud：Managed Airflow Agent 与 Data Agent Kit",
+      "summary": "Google 将 Agent 引入数据工程的流水线生命周期及 IDE。新增工具围绕数据流水线的构建、诊断与维护。重点从单次查询转向持续工程工作。",
+      "intro": "Google 将 Agent 引入数据工程的流水线生命周期及 IDE。",
+      "detail": "结合现有数据工具与工作流状态实现辅助操作。",
+      "findings": "新增工具围绕数据流水线的构建、诊断与维护。重点从单次查询转向持续工程工作。",
+      "why_it_matters": "可作为真实数据工程 Agent 环境的产品参照。",
+      "published": "2026-12-10",
+      "score": 90,
+      "topics": [
+        "work",
+        "tool-use",
+        "product"
+      ],
+      "sources": [
+        {
+          "name": "原始发布 / 报道",
+          "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud"
+        }
+      ]
+    }
+  ]
+}
