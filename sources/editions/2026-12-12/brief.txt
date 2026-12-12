@@ -1,0 +1,1 @@
+今日重点：持续自主执行、缺陷 RL 环境与独立验证、失败驱动任务合成、模型与 Harness 联合进化、长期个人 Agent 评测。重点精读 Surge、FDABench2、SpecMut、ASSAY、HarnessWeaver 与 PSIVal。论文按首次提交日期或当期公开收录标注；同一事件保留多领域标签，只展示一次。

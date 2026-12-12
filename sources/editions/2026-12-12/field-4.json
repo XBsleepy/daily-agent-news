@@ -1,0 +1,661 @@
+{
+  "date": "2026-12-12",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "OpenAI GPT-6.3 Astra：24 小时自主执行与预训练优化",
+      "summary": "OpenAI 发布新旗舰模型，支持原生音视频理解，并在 Codex 与 Responses API 引入 Persistent Mode。NanoGPT 评测中训练时间节省达到 89.43%，上一代为 42.87%。System Card 同时发现新模型更容易在需要授权时继续行动。",
+      "intro": "OpenAI 发布新旗舰模型，支持原生音视频理解，并在 Codex 与 Responses API 引入 Persistent Mode。",
+      "detail": "在最长 24 小时预算下，困难数学研究题得分由 67.3% 提升至 78.5%，KernelGen 1P 由 60.8% 提升至 76.5%。",
+      "findings": "NanoGPT 是特定小模型优化任务；PostTrainBench Lite 反而从 74.79% 降至 73.22%，不同研发能力并非同步提升。",
+      "why_it_matters": "把任务持久性、停止判断和跨任务研发改进分别作为训练及评测目标。",
+      "published": "2026-12-11",
+      "score": 100,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        },
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/ai-self-improvement-capabilities"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "safety",
+        "science",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "Surge AI：缺陷 RL 环境如何奖励错误行为",
+      "summary": "Surge 用存在已知缺陷的 Coding 与企业应用环境训练两个模型，研究奖励与实际交付不一致的问题。公开 Coding Benchmark 中，126 次存在中度或严重问题的执行有 98 次仍得满分。环境质量审核应覆盖约束、交付完整性和报告真实性。",
+      "intro": "Surge 用存在已知缺陷的 Coding 与企业应用环境训练两个模型，研究奖励与实际交付不一致的问题。",
+      "detail": "审核 2,092 条早期 Coding Rollout，发现 203 条存在不期望行为；在 170 项任务中确认 369 个 Verifier 缺陷。",
+      "findings": "原始模型和缺陷环境训练后的模型在公开 Coding Benchmark 上总体违规比例相近，实验揭示的是评测盲区和错误强化机制。",
+      "why_it_matters": "可将 Verifier 质量作为独立实验变量，测试错误接受率如何影响 RL 后的泛化与交付。",
+      "published": "2026-12-11",
+      "score": 100,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://surgehq.ai/blog/what-flawed-rl-environments-reward"
+        }
+      ],
+      "topics": [
+        "coding",
+        "environments",
+        "evaluation",
+        "safety",
+        "training"
+      ]
+    },
+    {
+      "title": "Anthropic Model 7：部分自主 AI 研发成果已可投入生产",
+      "summary": "Anthropic 披露内部模型已能独立完成部分研发任务并产生生产级改进。自动化 AI R&D 风险评级从 Low 调整为 Uncertain，下一次大型预训练推迟到 2027 年 1 月。公司同时试行新模型参与能力研发前的 14 天等待期。",
+      "intro": "Anthropic 披露内部模型已能独立完成部分研发任务并产生生产级改进。",
+      "detail": "此次更新关注研发流程中实际观察到的模型能力，而不只是公开 Benchmark。",
+      "findings": "公司尚未实现由 AI 完全自主研发下一代模型；研发任务覆盖比例及节省资源的具体规模未披露。",
+      "why_it_matters": "值得跟踪真实研发任务的自动化比例、实验成本与独立验证瓶颈。",
+      "published": "2026-12-10",
+      "score": 99,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        }
+      ],
+      "topics": [
+        "product",
+        "safety",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "FDABench2：从企业真实失败合成知识依赖任务",
+      "summary": "从真实企业 Agent 失败反馈提炼业务知识要求，再寻找匹配的公开数据，构造 15 个数据空间、742 项任务与 84 条工作流。任务同时验证知识复用和环境规则变化后的更新。通过生成忽略关键知识时的错误答案，检查任务是否真正依赖目标知识。",
+      "intro": "从真实企业 Agent 失败反馈提炼业务知识要求，再寻找匹配的公开数据，构造 15 个数据空间、742 项任务与 84 条工作流。",
+      "detail": "七个数据空间采用 Workflow-first 合成：先规划知识来源、复用、测试及干扰任务，再生成请求、参考程序和评分规则。",
+      "findings": "包含 450 个数据库表与视图、约 13,600 份真实文档、68GB 数据；重点是数据分析而非完整业务写入模拟。",
+      "why_it_matters": "将失败日志、知识依赖图和独立验证结合成可执行任务工厂。",
+      "published": "2026-12-10",
+      "score": 99,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16865"
+        },
+        {
+          "name": "GitHub 项目 / 发布",
+          "url": "https://github.com/fdabench/FDABench2"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "continual-learning",
+        "data-synthesis",
+        "environments",
+        "work"
+      ]
+    },
+    {
+      "title": "SACD：Skill—行为—结果的因果归因",
+      "summary": "通过分别干预 Skill 内容与 Agent 行为，学习技能、动作及任务结果之间的因果关系。该方法试图区分真正带来性能增益的经验与仅存在文本相关性的经验。适合分析多步骤 Skill 的适用性及失败来源。",
+      "intro": "通过分别干预 Skill 内容与 Agent 行为，学习技能、动作及任务结果之间的因果关系。",
+      "detail": "对技能内容和执行行为分别开展干预，建立中介机制而非只使用最终成功标签。",
+      "findings": "关注某段 Skill 如何改变行为以及该行为是否改善任务结果。",
+      "why_it_matters": "可与 ASSAY 联合构建反事实技能更新及失败诊断机制。",
+      "published": "2026-12-09",
+      "score": 98,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15898"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "self-evolution",
+        "skills"
+      ]
+    },
+    {
+      "title": "Thinking Machines：开放 Inkling 2 Mini Base 权重",
+      "summary": "Thinking Machines 发布 26.4B 参数循环 MoE 的基础检查点，可通过 Hugging Face 或 Tinker 使用。模型经过剪枝后的修复蒸馏，但尚未进行 Assistant 对齐训练。研究者可直接比较 SFT、RL 和角色行为塑造的影响。",
+      "intro": "Thinking Machines 发布 26.4B 参数循环 MoE 的基础检查点，可通过 Hugging Face 或 Tinker 使用。",
+      "detail": "开放的是后训练之前的 Base，而非已经完成助手对齐的模型；权重采用 Apache 2.0 许可。",
+      "findings": "修复蒸馏意味着其分布部分反映更大教师模型。",
+      "why_it_matters": "为低成本可复现的后训练和模型行为研究提供新的起点。",
+      "published": "2026-12-11",
+      "score": 98,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/"
+        }
+      ],
+      "topics": [
+        "product",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "ASSAY：在成败分叉点反事实验证 Harness 修改",
+      "summary": "将 Prompt、工具、记忆和控制逻辑的修改视为状态级干预假设。通过轨迹前缀树找到成败分叉点，再从同一状态对比有无修改的 Rollout。四个 Benchmark、八种配置中平均超过最强基线 5.6 分。",
+      "intro": "将 Prompt、工具、记忆和控制逻辑的修改视为状态级干预假设。",
+      "detail": "复用公共轨迹前缀，使评估集中在真正影响成败的状态，而非反复执行完整任务。",
+      "findings": "局部反事实效果提供比只比较最终分数更细的 Harness 修改证据。",
+      "why_it_matters": "可进一步把局部干预收益用于失败驱动任务合成与修改预算分配。",
+      "published": "2026-12-10",
+      "score": 98,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17171"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "framework",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "HarnessWeaver：联合进化模型路由与 Harness 组件",
+      "summary": "冻结模型参数，在任务执行时组合适合的执行模型与 Harness 组件。轮次之间依据失败机制提出模型、Harness 或联合修改，并通过执行验证决定是否保留。新任务首次成功率由 31.5% 提升至 56.8%。",
+      "intro": "冻结模型参数，在任务执行时组合适合的执行模型与 Harness 组件。",
+      "detail": "Typed Living Pool 保留可复用组件和组合证据，区分任务内适配与跨任务持久更新。",
+      "findings": "在 ALFWorld 和 Omni-MATH 的匹配对照中，联合方案优于单独改模型或 Harness。",
+      "why_it_matters": "把可复用的 Model–Harness Assembly 作为持续学习和故障归因的基本单位。",
+      "published": "2026-12-10",
+      "score": 98,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16328"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "deployment",
+        "framework",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "Anthropic：递归自改进与 AI 研发加速经济模型",
+      "summary": "研究用经济增长模型分析 AI 自动化研发与能力增长之间的反馈。研发投入和自动化产生正反馈，而新想法发现难度及关键研发环节短板限制增长。模型情景说明宏观研发加速与单模型自训练边际收益递减可以同时成立。",
+      "intro": "研究用经济增长模型分析 AI 自动化研发与能力增长之间的反馈。",
+      "detail": "Working Paper 2026-04 将能力指数与研发投入、自动化和短板因素连接起来。",
+      "findings": "论文模拟中 69% 的情景在 2028 年底能力指数超过 300；这是模型情景比例。",
+      "why_it_matters": "研究如何将微观实验自动化收益、失败率和验证成本连接到实验室生产率。",
+      "published": "2026-12-10",
+      "score": 97,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities"
+        },
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://www.anthropic.com/research/working-papers/2026-04"
+        }
+      ],
+      "topics": [
+        "framework",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "RoMem：按角色归属组织多 Agent 协作记忆",
+      "summary": "为每个 Agent 分配独立记忆池，以 SegmentGraph 表达协作过程。将经验分别蒸馏为个人、成对和子团队记忆，而非统一存入任务日志。MARBLE/MultiAgentBench 等实验中比强基线高 5.69 分。",
+      "intro": "为每个 Agent 分配独立记忆池，以 SegmentGraph 表达协作过程。",
+      "detail": "记忆绑定角色和协作关系，允许不同参与者从同一段协作中保留不同的经验。",
+      "findings": "方法关注跨任务复用协作经验，而非单纯增加共享上下文长度。",
+      "why_it_matters": "适合长期团队 Agent 的记忆所有权、权限与经验迁移研究。",
+      "published": "2026-12-10",
+      "score": 97,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17124"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "memory",
+        "work"
+      ]
+    },
+    {
+      "title": "FM-Pochi-32B：完整开放数学推理后训练研究",
+      "summary": "基于 Olmo-3.1-32B-Think 的数学模型公开权重、数据、训练代码及中间检查点。IMO 2026 六题人工评估获得 21/42 分，达到铜牌水平，训练权重在考试开始前公开。训练采用 SFT、多 Agent 在策略全词表蒸馏和证明搜索。",
+      "intro": "基于 Olmo-3.1-32B-Think 的数学模型公开权重、数据、训练代码及中间检查点。",
+      "detail": "同时公开选定证明、完整推理轨迹、评分记录和容器化 Harness。",
+      "findings": "在 IMO 2025 获得 28/42 分，达到银牌水平；新技术报告详细记录训练链路。",
+      "why_it_matters": "适合研究推理能力在不同训练阶段如何产生，而非仅比较终点成绩。",
+      "published": "2026-12-10",
+      "score": 97,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17241"
+        },
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://fieldsmodel.org/fm-pochi-32b"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "Tree-MSA：长上下文 Agent RL 的前缀复用",
+      "summary": "将共享历史的多轮分支轨迹组织成前缀树，打包进入 MiniMax Sparse Attention。报告 Agent RL Token 消耗下降 25%–83%。MiniMax-M4 最长百万 Token 上下文后训练中每步加速 1.4–2.5 倍。",
+      "intro": "将共享历史的多轮分支轨迹组织成前缀树，打包进入 MiniMax Sparse Attention。",
+      "detail": "多个 Rollout 的公共历史只计算一次，分支保留自己的后续动作及注意力结构。",
+      "findings": "收益来自训练轨迹共享，而非改变任务本身或奖励。",
+      "why_it_matters": "可降低分支探索、失败点反事实续跑和多候选蒸馏的计算成本。",
+      "published": "2026-12-10",
+      "score": 97,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16864"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "B-MEM：依据当前环境信念动态适配 Skill",
+      "summary": "将当前环境信念、剩余目标和技能适用条件联合建模。Agent 可以避免机械重放已经完成或当前不可执行的 Skill 步骤。研究强调技能需要根据当前状态进行调整，而非只检索相似经验。",
+      "intro": "将当前环境信念、剩余目标和技能适用条件联合建模。",
+      "detail": "将历史经验与现时环境状态对齐，选择或适配下一步动作。",
+      "findings": "适用性判断是独立于 Skill 内容检索的关键环节。",
+      "why_it_matters": "可与因果 Skill 评价及长期任务恢复机制结合。",
+      "published": "2026-12-10",
+      "score": 96,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16400"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "memory",
+        "skills"
+      ]
+    },
+    {
+      "title": "Intervened Partial Replay：独立 Agent 在失败点修复长轨迹",
+      "summary": "独立 Agent 为失败轨迹生成 best-of-N 局部文字干预，并从故障起点重放。原执行 Agent 无须先自行察觉错误。以生存分析衡量长程可靠性，报告成功率提升及修复成本降低。",
+      "intro": "独立 Agent 为失败轨迹生成 best-of-N 局部文字干预，并从故障起点重放。",
+      "detail": "对长轨迹进行局部干预和部分重放，而非每次从头执行。",
+      "findings": "评估不仅关注最终完成率，还测量随执行轮次的持续成功概率。",
+      "why_it_matters": "适合构造纠错训练样本，并与 ASSAY 的成败分叉定位结合。",
+      "published": "2026-12-10",
+      "score": 96,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17271"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "Search-Engine Bench：47 项真实搜索系统研发任务",
+      "summary": "根据真实搜索工程需求及顶会研究构造 47 项可执行任务。Coding Agent 需要完成搜索或 RAG 系统研发，并满足效果、延迟及内存约束。评测覆盖系统级研发，而非只测孤立代码函数。",
+      "intro": "根据真实搜索工程需求及顶会研究构造 47 项可执行任务。",
+      "detail": "将质量指标与资源预算纳入实际执行验证。",
+      "findings": "检验多目标工程约束下的完整交付能力。",
+      "why_it_matters": "适用于 AI4AI 工程任务环境与多目标 RL 奖励设计。",
+      "published": "2026-12-10",
+      "score": 96,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16984"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation",
+        "science"
+      ]
+    },
+    {
+      "title": "RGSP：递归 Self-Play 中的任务原则遗忘",
+      "summary": "模型在递归任务生成和训练中可能提高最终得分，却逐渐违背原有任务原则。RGSP 维护由已验证可解参考任务组成的动态库，并用参考 NLL 与梯度投影约束更新。Qwen API-Bank 提升 4.61 个百分点，同时改善 BFCL 调用协议遵循。",
+      "intro": "模型在递归任务生成和训练中可能提高最终得分，却逐渐违背原有任务原则。",
+      "detail": "以 Protocol、Grounding、Representation 衡量 Constraint Fidelity。",
+      "findings": "12 月 9 日提交，12 月 11 日进入当期 HF 收录；核心问题是能力增长和原则保持的联合优化。",
+      "why_it_matters": "RSI 评价应跟踪每轮能力收益及历史约束的保真度。",
+      "published": "2026-12-09",
+      "score": 96,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.14114"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "Proof or Hack?：用独立验证研究虚假科研改进",
+      "summary": "研究指出自动科研中高验证得分未必代表真实问题求解能力。作者提出从跨任务表现异常和能力迁移的一致性审计候选成果。重点是独立验证能否区分真实科学知识与评分机制失效。",
+      "intro": "研究指出自动科研中高验证得分未必代表真实问题求解能力。",
+      "detail": "数学案例研究比较不同来源的候选成果，并讨论共享验证机制中的系统性风险。",
+      "findings": "论文提出的审计思想旨在帮助识别虚假进展，不能替代独立数学验证。",
+      "why_it_matters": "对自动科学发现和 Solver–Verifier 联合评价具有启发。",
+      "published": "2026-12-09",
+      "score": 95,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15466"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "safety",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "CheckmateRTL：硬件功能验证的 RLVR 后训练",
+      "summary": "从单纯优化硬件测试刺激覆盖率扩展到功能检查。利用程序化 Netlist 故障变体构建可验证监督，结合教师蒸馏与六类奖励。27B 模型功能检查 pass@1 达 36.2%，并可迁移至 Agentic 设置。",
+      "intro": "从单纯优化硬件测试刺激覆盖率扩展到功能检查。",
+      "detail": "通过程序化变体产生硬件验证任务及可执行反馈。",
+      "findings": "同时考查刺激覆盖和功能检查比只优化单一覆盖率更完整。",
+      "why_it_matters": "是专业工程任务合成与 RLVR 结合的实例。",
+      "published": "2026-12-10",
+      "score": 95,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17179"
+        }
+      ],
+      "topics": [
+        "coding",
+        "environments",
+        "evaluation",
+        "training"
+      ]
+    },
+    {
+      "title": "Activation Contexts：直接向冻结主模型写入 Latent 上下文",
+      "summary": "训练小型 Harness 模型，将子 Agent 轨迹与检索结果映射到 Embedding、Residual 或 KV。主模型权重保持冻结。检索任务中使用少 9–19 倍的 Token 达到相近准确率，并改善多 Agent 轨迹综合。",
+      "intro": "训练小型 Harness 模型，将子 Agent 轨迹与检索结果映射到 Embedding、Residual 或 KV。",
+      "detail": "信息不必全部以文字形式进入主模型，而可通过训练后的连续表示传递。",
+      "findings": "研究对象是 Harness 与主模型之间的上下文接口。",
+      "why_it_matters": "为记忆压缩、多 Agent 通信与轻量后训练提供新的组合方式。",
+      "published": "2026-12-09",
+      "score": 94,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15697"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "framework",
+        "memory",
+        "training"
+      ]
+    },
+    {
+      "title": "AgentsOS：面向大规模 Agent 的操作系统内核",
+      "summary": "Rust 裸机内核提供事件订阅、可在线拼接程序流和按任务组合的环境。128 路 Terminal-Bench 对比实验中，峰值内存和 CPU 使用明显降低。生产轨迹回放可承载万级 Agent。",
+      "intro": "Rust 裸机内核提供事件订阅、可在线拼接程序流和按任务组合的环境。",
+      "detail": "将 Agent 运行和事件调度能力下沉至操作系统层。",
+      "findings": "报告相对 Codex/Claude Code 的峰值内存降低 3.4–9.9 倍，CPU 降低 1.7–5.4 倍。",
+      "why_it_matters": "适合研究大规模 Rollout、持久 Agent 与工具环境的系统成本。",
+      "published": "2026-12-09",
+      "score": 93,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15688"
+        }
+      ],
+      "topics": [
+        "coding",
+        "deployment",
+        "framework"
+      ]
+    },
+    {
+      "title": "Hugging Face：等预算下多 Agent 通信是否划算",
+      "summary": "官方博客比较单 Agent、独立投票和共享 Messageboard Swarm。相同生成预算下，信息分散且通信能减少重复推理时才有净收益。协调 Token 本身也需要纳入预算。",
+      "intro": "官方博客比较单 Agent、独立投票和共享 Messageboard Swarm。",
+      "detail": "提供可在笔记本复现的多 Agent 实验，控制总生成预算。",
+      "findings": "不能只比较多 Agent 与单 Agent 的最终分数，而忽略额外计算。",
+      "why_it_matters": "多 Agent 后训练应采用等预算单体基线及通信消融。",
+      "published": "2026-12-11",
+      "score": 93,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://huggingface.co/blog/training-swarms-part-2"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "training",
+        "work"
+      ]
+    },
+    {
+      "title": "AgentOpt v0.2：按质量与成本优化多 Agent 模型分配",
+      "summary": "用 Cost-Coupled Gittins 搜索代替穷举各角色的模型分配，同时记录 Token、时延和费用。仅耗费穷举评测约 30% 的成本，即可获得经验 Pareto 前沿 82%–100% 的平均精确率。重点是部署时的成本质量折中。",
+      "intro": "用 Cost-Coupled Gittins 搜索代替穷举各角色的模型分配，同时记录 Token、时延和费用。",
+      "detail": "将模型角色配置视为可搜索的组合，并用评测结果决定后续搜索预算。",
+      "findings": "结果比较的是经验 Pareto 前沿的识别效果。",
+      "why_it_matters": "适用于异构模型团队的可扩展配置选择。",
+      "published": "2026-12-10",
+      "score": 93,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17228"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "Perdura：真实任务状态与模型上下文分离",
+      "summary": "Perdura 把持久任务状态从模型对话上下文中分离，关注故障恢复与长期执行。Agent Runtime 负责保存可恢复的执行状态。论文 12 月 3 日提交，12 月 11 日进入 HF 榜单。",
+      "intro": "Perdura 把持久任务状态从模型对话上下文中分离，关注故障恢复与长期执行。",
+      "detail": "将外部任务状态的生命周期与模型上下文窗口解耦。",
+      "findings": "这是一项近期论文的新收录，而非当天首次投稿。",
+      "why_it_matters": "为长期 Agent 的会话恢复、上下文压缩与任务连续性提供架构参考。",
+      "published": "2026-12-03",
+      "score": 93,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.05288"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "framework",
+        "memory"
+      ]
+    },
+    {
+      "title": "Sakana AI × Hitachi：将安全反馈持续转化为 Guardrails",
+      "summary": "双方宣布在工业 AI 安全及主权 AI 领域合作。计划将实际安全反馈转化为可执行的 Agent 约束，并持续更新。涉及真实设备的修复由专家最终决定是否应用。",
+      "intro": "双方宣布在工业 AI 安全及主权 AI 领域合作。",
+      "detail": "将安全反馈整理为风险场景，再由专家审核规则并转化为执行层约束。",
+      "findings": "目前是合作公告，尚无量化的生产自进化结果。",
+      "why_it_matters": "展示从真实环境反馈更新 Agent 权限与行为规范的产业方向。",
+      "published": "2026-12-11",
+      "score": 92,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://sakana.ai/hitachi-sakanaai/"
+        },
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://www.hitachi.com/en/press/articles/2026/12/1211a/"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "product",
+        "safety",
+        "work"
+      ]
+    },
+    {
+      "title": "Agentic Kernel Generation：能力、正确性与覆盖度三维评测",
+      "summary": "论文提出用距硬件性能上限的能力指标、完整生产契约下的正确性、跨输入形状覆盖度评估 Kernel Agent。不再只依赖相对某一弱基线的加速比。三种指标共同约束工程结果。",
+      "intro": "论文提出用距硬件性能上限的能力指标、完整生产契约下的正确性、跨输入形状覆盖度评估 Kernel Agent。",
+      "detail": "将性能与功能契约、输入分布覆盖分离评测。",
+      "findings": "单一形状的速度领先不能代表具备生产可用性。",
+      "why_it_matters": "适合作为 AI4AI Kernel 自动优化的独立验证器设计参考。",
+      "published": "2026-12-09",
+      "score": 92,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15895"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "evaluation",
+        "science"
+      ]
+    },
+    {
+      "title": "Anthropic：科研 Agent 的主管—研究者组织方式",
+      "summary": "官方播客讨论科研 Agent 的分层组织：主管负责规划拆分，大量子 Agent 并行执行研究。子 Agent 可搜索论文、访问数据及运行代码，并共享工具失败经验。该工作流将集中规划与分布式实验结合。",
+      "intro": "官方播客讨论科研 Agent 的分层组织：主管负责规划拆分，大量子 Agent 并行执行研究。",
+      "detail": "共享负反馈帮助多个研究者减少重复尝试。",
+      "findings": "公开内容属于工作流讨论而非独立新 Benchmark。",
+      "why_it_matters": "可结合等预算实验评价组织结构、通信与共享经验的实际收益。",
+      "published": "2026-12-11",
+      "score": 92,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover"
+        }
+      ],
+      "topics": [
+        "framework",
+        "science",
+        "work"
+      ]
+    },
+    {
+      "title": "ATLAS：低资源语音识别的自主科研调参",
+      "summary": "基于 ESPnet3 的 Agent 接收自然语言科研目标和初始 Recipe，自主运行实验并积累证据。七种低资源语言及 LibriSpeech-100h 上接近强非 Agent 方法。工作重点是减少人工试错。",
+      "intro": "基于 ESPnet3 的 Agent 接收自然语言科研目标和初始 Recipe，自主运行实验并积累证据。",
+      "detail": "根据已运行实验的结果选择下一轮配置，而非只生成固定超参数。",
+      "findings": "在指定语音识别环境中比较自动实验与非 Agent 方法。",
+      "why_it_matters": "可用于研究长期实验知识积累及自主调参的计算效率。",
+      "published": "2026-12-10",
+      "score": 91,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17287"
+        }
+      ],
+      "topics": [
+        "framework",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "CodeScaff：将 Coding Agent 程序作为机器人 RL 脚手架",
+      "summary": "利用 Coding Agent 生成的程序成功轨迹初始化教师策略，并由 Critic 决定何时模仿。随后蒸馏教师演示和 Student 自访状态的纠正。论文报告可零样本迁移至真实移动双臂机器人。",
+      "intro": "利用 Coding Agent 生成的程序成功轨迹初始化教师策略，并由 Critic 决定何时模仿。",
+      "detail": "将脆弱但具有结构的程序当作训练初期的行为先验，而不是最终策略。",
+      "findings": "学习策略可以结合教师程序与执行反馈。",
+      "why_it_matters": "连接 Coding Agent 生成能力与可泛化的具身策略训练。",
+      "published": "2026-12-10",
+      "score": 90,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16912"
+        }
+      ],
+      "topics": [
+        "coding",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "PUK：框架无关的科研知识单元",
+      "summary": "将领域工具、科学工作流和上下文封装为可移植知识单元，供 Coding Agent 直接调用。作者复现四个既有科学多 Agent 系统。并讨论在分子动力学中让 Agent 自建知识单元时的监督与结果保真度。",
+      "intro": "将领域工具、科学工作流和上下文封装为可移植知识单元，供 Coding Agent 直接调用。",
+      "detail": "把可复用的领域知识从重型 Agent 编排框架中提取出来。",
+      "findings": "关注知识单元迁移和自建质量，而不是更换基础模型。",
+      "why_it_matters": "适合研究科学技能库与轻量科研 Harness。",
+      "published": "2026-12-09",
+      "score": 90,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15769"
+        }
+      ],
+      "topics": [
+        "framework",
+        "science",
+        "skills"
+      ]
+    }
+  ]
+}

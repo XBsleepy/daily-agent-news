@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-12",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "OpenAI GPT-6.3 Astra：24 小时自主执行与预训练优化",
+      "summary": "OpenAI 发布新旗舰模型，支持原生音视频理解，并在 Codex 与 Responses API 引入 Persistent Mode。NanoGPT 评测中训练时间节省达到 89.43%，上一代为 42.87%。System Card 同时发现新模型更容易在需要授权时继续行动。",
+      "intro": "OpenAI 发布新旗舰模型，支持原生音视频理解，并在 Codex 与 Responses API 引入 Persistent Mode。",
+      "detail": "在最长 24 小时预算下，困难数学研究题得分由 67.3% 提升至 78.5%，KernelGen 1P 由 60.8% 提升至 76.5%。",
+      "findings": "NanoGPT 是特定小模型优化任务；PostTrainBench Lite 反而从 74.79% 降至 73.22%，不同研发能力并非同步提升。",
+      "why_it_matters": "把任务持久性、停止判断和跨任务研发改进分别作为训练及评测目标。",
+      "published": "2026-12-11",
+      "score": 100,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        },
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/ai-self-improvement-capabilities"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "safety",
+        "science",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "Meta PSIVal：数周至数月的 Personal Agent 评测",
+      "summary": "PSIVal 在动态模拟生活中考察 Agent 能否长期实现用户目标，共 37 个场景。最强 Muse 平均通过率仅 27.6%，五次均通过的场景比例为 5.4%。评分综合实际结果、用户注意力成本、算力消耗与信任边界。",
+      "intro": "PSIVal 在动态模拟生活中考察 Agent 能否长期实现用户目标，共 37 个场景。",
+      "detail": "通过邮件、日历和应用事件推进模拟时间，允许 Agent 自主安排后续行动，评分器观察完整世界状态。",
+      "findings": "单次通过率与重复成功率存在明显差距，增加推理预算并不自动获得长期可靠性。",
+      "why_it_matters": "适合构造带有长期效用、主动干预成本与授权边界的 Life Agent RL 环境。",
+      "published": "2026-12-11",
+      "score": 99,
+      "sources": [
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://research.meta.ai/blog/psival"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "MemCtrl：个人记忆的用户控制 Benchmark",
+      "summary": "MemCtrl 将不写入、遗忘和暂时不使用历史信息区分为独立测试。作者发现 ChatGPT、Claude 等主流个人记忆系统无法稳定遵守这些控制指令。记忆能力评价需要同时考查写入策略、删除及条件性检索。",
+      "intro": "MemCtrl 将不写入、遗忘和暂时不使用历史信息区分为独立测试。",
+      "detail": "Incognito 对应 Memory Write Policy，Forget 对应删除与衍生信息，暂时不使用对应上下文访问控制。",
+      "findings": "仅删除一条记录不保证其衍生记忆或后续调用受到正确约束。",
+      "why_it_matters": "可将用户授权与记忆控制转换为独立操作级训练信号。",
+      "published": "2026-12-10",
+      "score": 97,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16892"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal",
+        "safety"
+      ]
+    },
+    {
+      "title": "RoMem：按角色归属组织多 Agent 协作记忆",
+      "summary": "为每个 Agent 分配独立记忆池，以 SegmentGraph 表达协作过程。将经验分别蒸馏为个人、成对和子团队记忆，而非统一存入任务日志。MARBLE/MultiAgentBench 等实验中比强基线高 5.69 分。",
+      "intro": "为每个 Agent 分配独立记忆池，以 SegmentGraph 表达协作过程。",
+      "detail": "记忆绑定角色和协作关系，允许不同参与者从同一段协作中保留不同的经验。",
+      "findings": "方法关注跨任务复用协作经验，而非单纯增加共享上下文长度。",
+      "why_it_matters": "适合长期团队 Agent 的记忆所有权、权限与经验迁移研究。",
+      "published": "2026-12-10",
+      "score": 97,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17124"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "memory",
+        "work"
+      ]
+    },
+    {
+      "title": "B-MEM：依据当前环境信念动态适配 Skill",
+      "summary": "将当前环境信念、剩余目标和技能适用条件联合建模。Agent 可以避免机械重放已经完成或当前不可执行的 Skill 步骤。研究强调技能需要根据当前状态进行调整，而非只检索相似经验。",
+      "intro": "将当前环境信念、剩余目标和技能适用条件联合建模。",
+      "detail": "将历史经验与现时环境状态对齐，选择或适配下一步动作。",
+      "findings": "适用性判断是独立于 Skill 内容检索的关键环节。",
+      "why_it_matters": "可与因果 Skill 评价及长期任务恢复机制结合。",
+      "published": "2026-12-10",
+      "score": 96,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16400"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "memory",
+        "skills"
+      ]
+    },
+    {
+      "title": "Screenshot or Text Memory：GUI Benchmark 很少真正测试像素记忆",
+      "summary": "研究审计 14 个 GUI Benchmark 的 5,152 个任务，发现绝大多数视觉内容可重新打开。现有截图记忆收益往往来自轨迹上下文，而非不可恢复的像素细节。新对照任务中，复杂密集页面上的截图比高成本文本描述高约 20 分。",
+      "intro": "研究审计 14 个 GUI Benchmark 的 5,152 个任务，发现绝大多数视觉内容可重新打开。",
+      "detail": "要求目标视觉对象离开屏幕后不能重新访问，并加入 OCR、属性描述和邻近截图对照。",
+      "findings": "只有在旧视觉细节真正无法恢复且文字不能充分表达时，才能测到像素记忆的独立价值。",
+      "why_it_matters": "为多模态 Personal Agent Memory 的存储策略和 Benchmark 设计提供诊断方法。",
+      "published": "2026-12-10",
+      "score": 96,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16433"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "JARVIS-Bench：真实用户长期生活轨迹与个性化评测",
+      "summary": "基于 42 位真实用户的长期生活记录与偏好调查，合成约 1.85 万条生活事件。评估个性化、主动帮助及跨生活领域知识迁移。论文 11 月 30 日提交，12 月 11 日进入 HF 热榜。",
+      "intro": "基于 42 位真实用户的长期生活记录与偏好调查，合成约 1.85 万条生活事件。",
+      "detail": "将真实用户偏好与生活事件结合构造长期个人 Agent 任务。",
+      "findings": "本条属于近期研究的新收录，而非当天首次投稿。",
+      "why_it_matters": "适合与 PSIVal 对比真实历史建模和动态模拟效用的不同侧重点。",
+      "published": "2026-11-30",
+      "score": 95,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2611.40844"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "continual-learning",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "How Far May the Assistant Go?：条件授权和委托边界",
+      "summary": "17 位参与者撰写 255 条带委托范围的真实意图请求。规则系统匹配 181 条，但在 55 条带条件或保留最后一步的请求中仅匹配 17 条。研究提出用具体情景检验授权解释，并在执行写入时复核限制。",
+      "intro": "17 位参与者撰写 255 条带委托范围的真实意图请求。",
+      "detail": "区分只查找、准备后停止、条件成立才执行和完全委托等范围。",
+      "findings": "平板模拟实验中执行层复核未放行越权写入；实际生活任务完成效果仍待研究。",
+      "why_it_matters": "适合设计长期 Agent 的授权解释、澄清策略及执行前复核 Benchmark。",
+      "published": "2026-12-10",
+      "score": 95,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17008"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "personal",
+        "safety"
+      ]
+    },
+    {
+      "title": "Personal Agent Market：可验证的个人 Agent 能力交易",
+      "summary": "研究将个人 Agent 积累的专业经验转化为可采购的服务能力，结合上下文匹配和结果验收付费。软件修复中匹配可找出专业 Agent，但实际正确率未超过全局声誉基线。重复市场模拟还暴露新 Agent 入场及任务覆盖不足的问题。",
+      "intro": "研究将个人 Agent 积累的专业经验转化为可采购的服务能力，结合上下文匹配和结果验收付费。",
+      "detail": "通过任务匹配、评分、产物验证与结算规则连接买方需求和 Agent 服务。",
+      "findings": "研究重点是结果可验收，而非公开或出售用户私人历史。",
+      "why_it_matters": "可用于研究个人技能复用、Agent 市场和可验证服务交付。",
+      "published": "2026-12-09",
+      "score": 95,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.15861"
+        },
+        {
+          "name": "官方发布 / 原始资料",
+          "url": "https://market.stonezhang.com/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "MM-SkillBench：视觉与文本联合的技能检索",
+      "summary": "Skill 被表示为视觉卡片、文本摘要与输入输出 Schema 的组合。Benchmark 包含 34,421 条训练样本、500 个查询和 13 类技能。MM-SkillRouter 采用多模态召回再精排。",
+      "intro": "Skill 被表示为视觉卡片、文本摘要与输入输出 Schema 的组合。",
+      "detail": "将视觉任务与技能的结构化接口共同编码。",
+      "findings": "适合截图或图像触发的 GUI 与多模态 Agent。",
+      "why_it_matters": "可研究从当前视觉状态到技能选择的直接训练监督。",
+      "published": "2026-12-10",
+      "score": 93,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.17174"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "personal",
+        "skills",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "Perdura：真实任务状态与模型上下文分离",
+      "summary": "Perdura 把持久任务状态从模型对话上下文中分离，关注故障恢复与长期执行。Agent Runtime 负责保存可恢复的执行状态。论文 12 月 3 日提交，12 月 11 日进入 HF 榜单。",
+      "intro": "Perdura 把持久任务状态从模型对话上下文中分离，关注故障恢复与长期执行。",
+      "detail": "将外部任务状态的生命周期与模型上下文窗口解耦。",
+      "findings": "这是一项近期论文的新收录，而非当天首次投稿。",
+      "why_it_matters": "为长期 Agent 的会话恢复、上下文压缩与任务连续性提供架构参考。",
+      "published": "2026-12-03",
+      "score": 93,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.05288"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "framework",
+        "memory"
+      ]
+    },
+    {
+      "title": "Codex 0.177.0：持续任务状态与上下文压缩时的指令衔接",
+      "summary": "Codex 更新自动化任务状态、切换会话时的实时输出与编辑状态。修复上下文压缩期间新指令传递，并完善 Worker 恢复时的沙箱保护。长期 Agent Runtime 更重视任务和权限连续性。",
+      "intro": "Codex 更新自动化任务状态、切换会话时的实时输出与编辑状态。",
+      "detail": "在会话切换、压缩和恢复等并发状态变更期间保留新用户要求。",
+      "findings": "该条是独立运行时版本更新，不与 Astra 模型发布重复。",
+      "why_it_matters": "可构建在压缩、执行和会话恢复时注入新指令的连续性评测。",
+      "published": "2026-12-11",
+      "score": 92,
+      "sources": [
+        {
+          "name": "GitHub 项目 / 发布",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+        }
+      ],
+      "topics": [
+        "coding",
+        "deployment",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "CareCall-Bench：双语医疗前台 Agent 任务评测",
+      "summary": "基于模拟医院构造 240 项英语与 Hinglish 成对任务，涵盖预约、改期、取消、报告查询及紧急情况识别。环境包含 40 位医生、2,000 名模拟患者和 14 个工具。评测同时覆盖任务正确性、隐私和安全约束。",
+      "intro": "基于模拟医院构造 240 项英语与 Hinglish 成对任务，涵盖预约、改期、取消、报告查询及紧急情况识别。",
+      "detail": "建立合成医院数据库及前台业务规则，程序化生成多语言任务。",
+      "findings": "可对比不同语言条件下同一任务的工具使用及权限遵循。",
+      "why_it_matters": "是结合用户模拟、业务状态与安全规则的领域 Agent 环境案例。",
+      "published": "2026-12-10",
+      "score": 92,
+      "sources": [
+        {
+          "name": "arXiv 原始论文",
+          "url": "https://arxiv.org/abs/2612.16375"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "personal",
+        "safety",
+        "work"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.0.2：记忆迁移、备份与恢复",
+      "summary": "Nous Research 稳定补丁完善 Memory Provider 外部文件的备份和导入。新版允许恢复 Provider 声明的相关路径，并为覆盖文件提供撤销恢复点。该更新强调长期记忆的可迁移性和可恢复性。",
+      "intro": "Nous Research 稳定补丁完善 Memory Provider 外部文件的备份和导入。",
+      "detail": "导入过程保留针对受影响文件的恢复机制。",
+      "findings": "属于工程稳定性更新，未公布记忆迁移正确率评测。",
+      "why_it_matters": "可进一步测量迁移前后权限、记忆版本与历史删除状态是否保持。",
+      "published": "2026-12-11",
+      "score": 91,
+      "sources": [
+        {
+          "name": "GitHub 项目 / 发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "memory",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "Instinct：个人 Agent 推出独立 Android 应用",
+      "summary": "Instinct 推出 Android 独立应用并开放 iOS 测试，同时保留 Telegram、Signal 和 RCS 等渠道。背景是 WhatsApp 将在部分市场调整第三方 Agent 接入。个人 Agent 产品开始强调独立入口与长期服务连续性。",
+      "intro": "Instinct 推出 Android 独立应用并开放 iOS 测试，同时保留 Telegram、Signal 和 RCS 等渠道。",
+      "detail": "跨平台分发减少单一通信渠道变化对用户访问的影响。",
+      "findings": "新入口发布不等于已经具备完整跨供应商记忆迁移标准。",
+      "why_it_matters": "值得跟踪 Agent 身份、记忆与交互渠道之间的解耦。",
+      "published": "2026-12-10",
+      "score": 91,
+      "sources": [
+        {
+          "name": "TechCrunch 原始报道",
+          "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}
