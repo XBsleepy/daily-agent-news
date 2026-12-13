@@ -1,0 +1,266 @@
+{
+  "date": "2026-12-13",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "OpenClaw：主动参与决策、空闲记忆整理与持久任务状态",
+      "summary": "12 月 12 日 Beta 引入独立 Decision Model，先判断是否应该参与群聊，再决定是否调用主模型生成回复。符合条件的大型空闲会话可利用有效缓存进行后台记忆压缩。当天稳定版还支持跨工具调用和上下文压缩的 Persistent Reasoning。",
+      "intro": "12 月 12 日 Beta 引入独立 Decision Model，先判断是否应该参与群聊，再决定是否调用主模型生成回复。",
+      "detail": "Beta 的参与判断需要启用配置；空闲整理面向约 150K Token 以上的特定会话。稳定版在直接 Responses API 模式下维护不因上下文压缩而重置的 24 小时任务截止时间。",
+      "findings": "主动决策、后台维护、持久预算均是可单独测试的 Runtime 机制；Notion 知识导入也在 Beta 中加入。",
+      "why_it_matters": "研究干预时机、记忆整理时机和压缩后的目标/预算/授权一致性。",
+      "published": "2026-12-12",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.1"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/openclaw/openclaw/pull/159478"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/openclaw/openclaw/pull/217081"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.10"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "deployment",
+        "tool-use",
+        "product"
+      ]
+    },
+    {
+      "title": "AA-CalendarBench：重复成功率评价日历助理",
+      "summary": "Artificial Analysis 构建 13 个复杂日程场景，要求 Agent 查找事实、处理会议冲突、修改日历并撰写邮件。每个场景执行五次，五次均通过才计入 pass^5。以重放工具调用后的实际日历状态作为主要评分。",
+      "intro": "Artificial Analysis 构建 13 个复杂日程场景，要求 Agent 查找事实、处理会议冲突、修改日历并撰写邮件。",
+      "detail": "使用模拟 Gmail 与 Google Calendar MCP 工具，代码检查日历状态，模型 Rubric 判断邮件质量与隐私泄漏。",
+      "findings": "更简单工具与更宽操作权限的联合实验提高了平均分，二者的影响尚未分离。",
+      "why_it_matters": "将重复可靠性与工具接口质量纳入 Work/Personal Agent RL 评测。",
+      "published": "2026-12-10",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://artificialanalysis.ai/evaluations/aa-calendarbench"
+        }
+      ],
+      "topics": [
+        "personal",
+        "work",
+        "tool-use",
+        "benchmark",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.0.3：长期任务恢复与上下文管理",
+      "summary": "北京时间 12 月 13 日凌晨发布 v1.0.3，支持 Goal 阻塞状态检查与恢复。新版本提前准备上下文压缩摘要、支持插件适配器热重载并改善 Gateway 进程管理。对长时间自主运行中的任务连续性具有工程意义。",
+      "intro": "北京时间 12 月 13 日凌晨发布 v1.0.3，支持 Goal 阻塞状态检查与恢复。",
+      "detail": "覆盖 Desktop、CLI、Docker 与 Cloud 渠道，官方版本记录包括 GPT-6.3 Astra 支持。",
+      "findings": "本次为 Runtime 迭代，不是新的自进化算法；部分 Linux Desktop 端到端测试获发布豁免。",
+      "why_it_matters": "评价模型切换、重启、压缩和插件更新前后任务状态是否一致。",
+      "published": "2026-12-13",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "memory",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "CAMA：多 Agent 记忆的相关性偏差与虚假共识",
+      "summary": "多个 Agent 保存的记录可能源自同一上游信息，简单投票会把重复证据误当作独立支持。CAMA 结合来源符号先验与神经依赖推断，估计有效独立证据数量。主动检索策略进一步寻找缺失的独立证据。",
+      "intro": "多个 Agent 保存的记录可能源自同一上游信息，简单投票会把重复证据误当作独立支持。",
+      "detail": "按当前问题将记忆组织成证据组，并主动追踪上游来源或替代证据。",
+      "findings": "初版 8 月 20 日，12 月 10 日修订，论文标注 AAAI 2027 接收。",
+      "why_it_matters": "长期 Agent 记忆应保存证据来源及依赖关系，而非只保存结论。",
+      "published": "2026-12-10",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2608.19701"
+        }
+      ],
+      "topics": [
+        "memory",
+        "continual-learning",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "When Agent Responses Shape What Follows：Agent 自身行为污染未来交互",
+      "summary": "从商业多人游戏语音 AI 队友的实际韩英交互日志出发，研究先前回复如何塑造后续互动。历史中 Agent 自己的错误占比越高，即便使用改进后的规范，后续安全表现也会下降。删除部分历史失败内容可改善表现。",
+      "intro": "从商业多人游戏语音 AI 队友的实际韩英交互日志出发，研究先前回复如何塑造后续互动。",
+      "detail": "重建生产环境历史，比较不同用户压力与历史 Agent 行为条件。",
+      "findings": "长期安全不仅是当前输入分类，也与 Agent 参与方式和历史状态有关。",
+      "why_it_matters": "训练历史纠错、承诺撤销与记忆状态修复，而非只训练单轮拒绝。",
+      "published": "2026-12-10",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.17122"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "safety",
+        "continual-learning",
+        "framework"
+      ]
+    },
+    {
+      "title": "Schema-Mem：事实级结构化个人记忆与冲突更新",
+      "summary": "将会话知识分解为事实级 Schema 单元，使用混合检索关联历史记录。模型验证模块处理冲突并整合新细节，多源检索用于回答生成。论文在 LoCoMo 与 LongMemEval 上报告有效性。",
+      "intro": "将会话知识分解为事实级 Schema 单元，使用混合检索关联历史记录。",
+      "detail": "逐轮抽取事实、链接已有单元、修订冲突并构造连接图。",
+      "findings": "12 月 2 日首发，本期补读。",
+      "why_it_matters": "比较记忆结构、冲突消解与来源追踪在动态个人知识中的独立贡献。",
+      "published": "2026-12-02",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.03541"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "continual-learning",
+        "framework"
+      ]
+    },
+    {
+      "title": "Naver Bird：整合韩国本地生活服务的个人 Agent 预告",
+      "summary": "12 月 12 日媒体报道 Naver 计划在当月推出独立 Personal Agent Bird。产品计划整合搜索、购物、地图、预约、支付以及外部浏览器操作，并尝试主动提供帮助。尚未正式上线。",
+      "intro": "12 月 12 日媒体报道 Naver 计划在当月推出独立 Personal Agent Bird。",
+      "detail": "原生生态服务与外部网站执行结合，覆盖从发现需求到真实交易的过程。",
+      "findings": "公开报道未给出记忆架构或任务成功率。",
+      "why_it_matters": "关注行为历史、用户意图、授权交易及真实履约验证。",
+      "published": "2026-12-12",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.gokorea.kr/news/articleView.html?idxno=889051"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://www.yna.co.kr/view/AKR20261211137000017?input=1215m"
+        }
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "product"
+      ]
+    },
+    {
+      "title": "The Null Epoch：91 天持续环境的 Agent 决策数据",
+      "summary": "近期发布的项目记录 91 天持续环境与约 44.5 万次 Agent 决策。不同于一次性 Benchmark，该数据可用于研究跨时间的策略变化、事件依赖和长期行为。属于 12 月 10 日数据发布的补读。",
+      "intro": "近期发布的项目记录 91 天持续环境与约 44.5 万次 Agent 决策。",
+      "detail": "以持续环境产生的决策历史为数据，而非独立静态问答。",
+      "findings": "可从项目数据说明了解采集和任务边界。",
+      "why_it_matters": "研究长期 Agent 记忆、策略漂移与跨事件经验复用。",
+      "published": "2026-12-10",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://firespawnstudios.net/blog/null-epoch-season-1-dataset/"
+        }
+      ],
+      "topics": [
+        "environments",
+        "continual-learning",
+        "memory",
+        "data-synthesis"
+      ]
+    },
+    {
+      "title": "Google Gemini Transcribe 1 / Live 1：语音 Agent 前端更新",
+      "summary": "Live 1 面向实时语音 Agent、电话和噪声环境，支持 88 种语言。Transcribe 1 支持最长八小时批量录音、逐词时间戳与短录音的多说话人分离。两者均支持最多 1,000 个自定义术语。",
+      "intro": "Live 1 面向实时语音 Agent、电话和噪声环境，支持 88 种语言。",
+      "detail": "实时交互与批处理采用不同产品接口。",
+      "findings": "长音频与术语支持有助于专业场景中构建语音上下文。",
+      "why_it_matters": "构造连续音频事件、说话人切换和领域词汇下的 Life Agent 评测。",
+      "published": "2026-12-12",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "Meta Muse：扩展后用户增长与活跃度的新观察",
+      "summary": "Sensor Tower 数据显示，12 月 7 日欧洲上线当日全球下载约 87.4 万，12 月 8 日累计约 3,510 万。12 月 12 日相关报道指出整体增长较上线初期放缓，新增下载更多来自海外。该条仅记录新增市场反馈，不重复此前地区上线消息。",
+      "intro": "Sensor Tower 数据显示，12 月 7 日欧洲上线当日全球下载约 87.4 万，12 月 8 日累计约 3,510 万。",
+      "detail": "数据来自分析机构及媒体报道，并非 Meta 官方留存统计。",
+      "findings": "下载量与长期活跃、真实任务完成率不同。",
+      "why_it_matters": "跟踪 Personal Agent 的长期使用频次、留存与主动任务实际价值。",
+      "published": "2026-12-12",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.proactiveinvestors.com/companies/news/1103349/meta-s-muse-ai-app-gains-momentum-after-eu-expansion-jefferies-says-1103349.html"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://www.investors.com/news/technology/meta-stock-muse-expansion-charm-ai-zuckerberg/"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "OpenAI SDK：新增 Agent Session Expiration 支持",
+      "summary": "12 月 12 日多个语言 SDK 更新，增加 Agent 会话过期的 API 支持。Python、Node、Go、Java 和 Ruby 均有对应版本。会话生命周期管理可与长程任务状态及资源回收分离设计。",
+      "intro": "12 月 12 日多个语言 SDK 更新，增加 Agent 会话过期的 API 支持。",
+      "detail": "对应 Python v3.68.0、Node v7.74.0 等发布。",
+      "findings": "这是 SDK 接口更新，不是新模型发布。",
+      "why_it_matters": "关注会话过期前后的任务恢复、权限重新确认和状态一致性。",
+      "published": "2026-12-12",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://ai24updates.com/events/openai-sdk-agent-session-expiration-2026-12-12"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "tool-use",
+        "product"
+      ]
+    }
+  ]
+}

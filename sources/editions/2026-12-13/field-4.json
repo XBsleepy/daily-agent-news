@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-13",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "OPSD Thinking Collapse：正确轨迹也可能损害困难推理",
+      "summary": "在策略自蒸馏使 Teacher 利用特权信息缩短推理，但 Student 可能学到过早停止思考的策略。用数学自生成轨迹训练后，困难 ZebraLogic XL 准确率由 38% 降至 5%—7%。正确轨迹与未过滤轨迹均可能导致思维坍缩。",
+      "intro": "在策略自蒸馏使 Teacher 利用特权信息缩短推理，但 Student 可能学到过早停止思考的策略。",
+      "detail": "Qwen3-8B 与 Gemma-4-E4B 实验使用 4,765 道数学训练题，对照最终答案、人工解答、自生成及外部模型轨迹。",
+      "findings": "容易逻辑题仍接近满分；困难题推理长度约减半，长度匹配的自身轨迹也仅约 10%。",
+      "why_it_matters": "研究难度自适应特权信息、Teacher 可达性及困难任务推理扩展能力。",
+      "published": "2026-12-10",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.17319"
+        }
+      ],
+      "topics": [
+        "training",
+        "evaluation",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "ErrorBook-RSI：双账本抑制自进化的附带退化",
+      "summary": "在 HyperAgents 审计中，进化后的 Meta Agent 更善于定位问题和解决新题，却无法有效控制原有能力退化。ErrorBook 将候选相对父代的新增能力和退化分别记账，随后执行定向修复并用噪声校准门控接受修改。递归应用时，未见 Peer Review 父代上的超额损失降低近 90%。",
+      "intro": "在 HyperAgents 审计中，进化后的 Meta Agent 更善于定位问题和解决新题，却无法有效控制原有能力退化。",
+      "detail": "同起点对照区分新增解题能力与附带退化，并在锁定预算下分别演化任务 Agent 和 Meta Agent。",
+      "findings": "IMO-GradingBench 任务级方法相对贪心选择提升 3.6 个百分点；Meta 改进器可零样本迁移至该任务。",
+      "why_it_matters": "将保留收益与修复退化作为两个独立的 RSI 验证目标。",
+      "published": "2026-12-10",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.16674"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/zampttt/rsi-recursion-audit"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "continual-learning",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "Fidian Collina：通用 Agentic Verifier 成为独立产业方向",
+      "summary": "12 月 7 日发布的 Collina 通过主动检查实际环境与交付物验证 Agent 成果，而非仅使用固定测试。公司审计 20 项前沿 Benchmark 的约 5 万条 Rollout，发现官方验证器常有错误接受与拒绝。其报告中有效结果被错拒比例由约 30% 降至 7%。",
+      "intro": "12 月 7 日发布的 Collina 通过主动检查实际环境与交付物验证 Agent 成果，而非仅使用固定测试。",
+      "detail": "验证 Agent 根据任务主动构造检查，目标覆盖 Agent Evaluation、Post-training 与持续改进。",
+      "findings": "官方通过结果中的错误比例约 20%，Collina 约 12%；两项指标的分母不同，数据来自公司报告。",
+      "why_it_matters": "适合构建跨任务 Verifier QC 与自进化接受门控。",
+      "published": "2026-12-07",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://fidian.ai/collina/"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://fidian.ai/blog/benchmarking-the-benchmarks/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "self-evolution",
+        "training",
+        "product"
+      ]
+    },
+    {
+      "title": "Google Research Harness²：任务内与跨任务双层递归",
+      "summary": "固定模型权重，在单任务中提出 Harness 修改、探测效果并组合有效组件。跨任务层保留已采用的 Harness 和证据支持的经验，用于未来改进。单步递归在 WorkBuddy-Bench 上最高提升 11.5 分。",
+      "intro": "固定模型权重，在单任务中提出 Harness 修改、探测效果并组合有效组件。",
+      "detail": "Propose–Probe–Compose 对比同一任务上的行为差异，无需真实答案作为反馈；跨任务改进器使用持久经验。",
+      "findings": "JobBench 最高提升 4.5 分，LAB 部分通过率最高提升 11.8 个百分点；并行偏向广度，顺序偏向深度。",
+      "why_it_matters": "将任务级修改与改进器自身的经验学习分别评价，检验跨任务泛化。",
+      "published": "2026-12-13",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/google-research/harness2"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "work",
+        "continual-learning",
+        "framework"
+      ]
+    },
+    {
+      "title": "OpenClaw：主动参与决策、空闲记忆整理与持久任务状态",
+      "summary": "12 月 12 日 Beta 引入独立 Decision Model，先判断是否应该参与群聊，再决定是否调用主模型生成回复。符合条件的大型空闲会话可利用有效缓存进行后台记忆压缩。当天稳定版还支持跨工具调用和上下文压缩的 Persistent Reasoning。",
+      "intro": "12 月 12 日 Beta 引入独立 Decision Model，先判断是否应该参与群聊，再决定是否调用主模型生成回复。",
+      "detail": "Beta 的参与判断需要启用配置；空闲整理面向约 150K Token 以上的特定会话。稳定版在直接 Responses API 模式下维护不因上下文压缩而重置的 24 小时任务截止时间。",
+      "findings": "主动决策、后台维护、持久预算均是可单独测试的 Runtime 机制；Notion 知识导入也在 Beta 中加入。",
+      "why_it_matters": "研究干预时机、记忆整理时机和压缩后的目标/预算/授权一致性。",
+      "published": "2026-12-12",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.1"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/openclaw/openclaw/pull/159478"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/openclaw/openclaw/pull/217081"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.10"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "deployment",
+        "tool-use",
+        "product"
+      ]
+    },
+    {
+      "title": "Proof Finder：形式化科研产物的第三方检查",
+      "summary": "Nous Research 的开源 Proof Finder 支持自主数学研究、反例搜索和 Lean 4 形式化验证。12 月 12 日新第三方报道检查了 12 项公开研究，其中 11 项包含 Lean 代码。检查没有独立编译全部项目或评估全部数学原创性。",
+      "intro": "Nous Research 的开源 Proof Finder 支持自主数学研究、反例搜索和 Lean 4 形式化验证。",
+      "detail": "插件包含持久化 Lean LSP、SQLite Proof Ledger 与多轮研究工作流；公开仓库提供论文及证明材料。",
+      "findings": "形式化证明检查与原问题的表达准确性、假设有效性及研究新颖性仍是不同层次。",
+      "why_it_matters": "构建 Specification Fidelity Benchmark，评价科研 Agent 将自然语言问题转为形式化命题的能力。",
+      "published": "2026-12-12",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/NousResearch/proof-finder"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/NousResearch/math-and-science"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://i10x.ai/news/nous-research-proof-finder-hermes-agent-lean-4-theorem-proving-results-audit"
+        }
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "self-evolution",
+        "framework"
+      ]
+    },
+    {
+      "title": "StackEvolve：Coding Agent 自动优化 RL 与 Serving 系统",
+      "summary": "多个 Agent 在隔离 worktree 上异步提出优化，合入前经过静态检查、交错 AB/BA 基准、证据审核与整步回滚。作者在 verl 的 Coding Agent RL 中报告 2.32 倍整步加速。验证环节检查精度并保持与 BF16 的对齐。",
+      "intro": "多个 Agent 在隔离 worktree 上异步提出优化，合入前经过静态检查、交错 AB/BA 基准、证据审核与整步回滚。",
+      "detail": "异步搜索与固定验证门控分离，避免将不稳定的单次性能变化作为收益。",
+      "findings": "系统效率和结果一致性需同时通过。",
+      "why_it_matters": "作为 AI4AI 基础设施自优化和高可信工程反馈的案例。",
+      "published": "2026-12-11",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.16914"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "coding",
+        "training",
+        "deployment",
+        "framework"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra 第三方评测：持续推理不必然提高综合分",
+      "summary": "12 月 11—12 日首批第三方测量显示，Artificial Analysis 综合指数 Max 档约 64，Persistent 档约 63。Persistent 每任务输出约 83.5K Token，接近 Max 档的两倍。在困难知识问答中亦观察到幻觉率回退。",
+      "intro": "12 月 11—12 日首批第三方测量显示，Artificial Analysis 综合指数 Max 档约 64，Persistent 档约 63。",
+      "detail": "本条只报道昨日官方发布之后的新增第三方测量，不再重复模型首发与规格。",
+      "findings": "长时间预算在特定科研任务有价值，但综合评测并非单调受益。",
+      "why_it_matters": "按任务选择推理预算，并同时评价准确率、成本与停止判断。",
+      "published": "2026-12-12",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://modelbrief.app/zh/gpt-6-3-astra/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "training",
+        "product"
+      ]
+    },
+    {
+      "title": "RECTHRY：假设驱动的推荐模型自主科研",
+      "summary": "将推荐模型研发组织为瓶颈假设、干预想法、可执行候选三个层级。每轮批量并行试验，用结果更新假设，并通过共享 lineage graph 保存研究证据。三个公开 Benchmark 每个 250 次试验，在两个序列检索任务上超过受测 LLM Agent。",
+      "intro": "将推荐模型研发组织为瓶颈假设、干预想法、可执行候选三个层级。",
+      "detail": "候选包含具体实现与训练配置；人类可以编辑假设与想法。",
+      "findings": "在观看时长预测中保持竞争力，也应用于生产推荐模型。",
+      "why_it_matters": "将科研 Agent 的搜索结果从标量奖励扩展为可复查的证据图。",
+      "published": "2026-12-10",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.16576"
+        }
+      ],
+      "topics": [
+        "science",
+        "self-evolution",
+        "training",
+        "framework"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.0.3：长期任务恢复与上下文管理",
+      "summary": "北京时间 12 月 13 日凌晨发布 v1.0.3，支持 Goal 阻塞状态检查与恢复。新版本提前准备上下文压缩摘要、支持插件适配器热重载并改善 Gateway 进程管理。对长时间自主运行中的任务连续性具有工程意义。",
+      "intro": "北京时间 12 月 13 日凌晨发布 v1.0.3，支持 Goal 阻塞状态检查与恢复。",
+      "detail": "覆盖 Desktop、CLI、Docker 与 Cloud 渠道，官方版本记录包括 GPT-6.3 Astra 支持。",
+      "findings": "本次为 Runtime 迭代，不是新的自进化算法；部分 Linux Desktop 端到端测试获发布豁免。",
+      "why_it_matters": "评价模型切换、重启、压缩和插件更新前后任务状态是否一致。",
+      "published": "2026-12-13",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "memory",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "Stepfork：Agent 轨迹重放、分叉与变异测试",
+      "summary": "近期社区项目在 12 月 12 日获得关注，尝试把 Agent 执行轨迹变成可重放和可分叉的实验对象。通过在历史决策点建立分支，可比较不同执行策略的结果。适合将失败点诊断转为反事实测试。",
+      "intro": "近期社区项目在 12 月 12 日获得关注，尝试把 Agent 执行轨迹变成可重放和可分叉的实验对象。",
+      "detail": "项目关注轨迹 replay、fork 与 Mutation Testing。",
+      "findings": "工程项目尚不等同于大规模已验证的训练方法。",
+      "why_it_matters": "将黄金前置状态与真实失败状态配对，构建局部可执行训练任务。",
+      "published": "2026-12-12",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/utsab345/stepfork"
+        }
+      ],
+      "topics": [
+        "environments",
+        "evaluation",
+        "coding",
+        "framework"
+      ]
+    },
+    {
+      "title": "CAMA：多 Agent 记忆的相关性偏差与虚假共识",
+      "summary": "多个 Agent 保存的记录可能源自同一上游信息，简单投票会把重复证据误当作独立支持。CAMA 结合来源符号先验与神经依赖推断，估计有效独立证据数量。主动检索策略进一步寻找缺失的独立证据。",
+      "intro": "多个 Agent 保存的记录可能源自同一上游信息，简单投票会把重复证据误当作独立支持。",
+      "detail": "按当前问题将记忆组织成证据组，并主动追踪上游来源或替代证据。",
+      "findings": "初版 8 月 20 日，12 月 10 日修订，论文标注 AAAI 2027 接收。",
+      "why_it_matters": "长期 Agent 记忆应保存证据来源及依赖关系，而非只保存结论。",
+      "published": "2026-12-10",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2608.19701"
+        }
+      ],
+      "topics": [
+        "memory",
+        "continual-learning",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "Anytime-Valid LLM Evaluation：按成本自适应分配采样深度",
+      "summary": "同一任务的多次生成通常相关，不能简单视作独立实验。研究使用任务级序贯 e-process，根据已完成任务选择后续生成深度，平衡增加任务数与增加每题采样数。六组 HumanEval 比较中，策略与验证最优固定深度的拒绝概率差最多 1.1 个百分点。",
+      "intro": "同一任务的多次生成通常相关，不能简单视作独立实验。",
+      "detail": "将生成成本与任务内、任务间不确定性纳入配对模型比较。",
+      "findings": "结果为限定实验成本场景；预算差最多 1.5 个百分点。",
+      "why_it_matters": "适合 Agent RL 实验的动态 Rollout 预算与可靠比较。",
+      "published": "2026-12-10",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.17256"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "training",
+        "framework"
+      ]
+    },
+    {
+      "title": "NeurIPS 2026：持续学习与 RSI Workshop",
+      "summary": "12 月 12 日研讨会覆盖持续预训练、持续后训练、长期技能学习、经验复用与具身 Agent。议程专门讨论持续学习如何发展为递归自我改进，并包括 Experience-Handoff RL 与 MLE-World 相关报告。经验保存和实验结果预测可形成互补研发机制。",
+      "intro": "12 月 12 日研讨会覆盖持续预训练、持续后训练、长期技能学习、经验复用与具身 Agent。",
+      "detail": "会议议程涉及失败驱动后训练、旧策略反馈利用与真实环境持续 RL。",
+      "findings": "该条依据会议议程与摘要报道研究主题。",
+      "why_it_matters": "研究经验生成器与实验预测器是否可以分别学习并提升未来科研效率。",
+      "published": "2026-12-12",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://neurips26-cl4fmagents.github.io/"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "continual-learning",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "NeurIPS 2026 Who Verifies the Agents?：独立验证研究",
+      "summary": "12 月 12 日研讨会将 Agent Verification 作为独立研究议题。关注修改 Prompt、工具或推理策略后如何验证真实收益，以及难以程序化评估的开放式工作。与 Fidian 等通用验证器创业路线相呼应。",
+      "intro": "12 月 12 日研讨会将 Agent Verification 作为独立研究议题。",
+      "detail": "会议议程覆盖环境反馈、程序化验证与行为可靠性。",
+      "findings": "研讨会是交流活动，不是单一实验结果。",
+      "why_it_matters": "为 Verifier Engineering 和 Harness Engineering 建立独立评价协议。",
+      "published": "2026-12-12",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://verify-agents-workshop.github.io/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "self-evolution",
+        "science"
+      ]
+    },
+    {
+      "title": "The Null Epoch：91 天持续环境的 Agent 决策数据",
+      "summary": "近期发布的项目记录 91 天持续环境与约 44.5 万次 Agent 决策。不同于一次性 Benchmark，该数据可用于研究跨时间的策略变化、事件依赖和长期行为。属于 12 月 10 日数据发布的补读。",
+      "intro": "近期发布的项目记录 91 天持续环境与约 44.5 万次 Agent 决策。",
+      "detail": "以持续环境产生的决策历史为数据，而非独立静态问答。",
+      "findings": "可从项目数据说明了解采集和任务边界。",
+      "why_it_matters": "研究长期 Agent 记忆、策略漂移与跨事件经验复用。",
+      "published": "2026-12-10",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://firespawnstudios.net/blog/null-epoch-season-1-dataset/"
+        }
+      ],
+      "topics": [
+        "environments",
+        "continual-learning",
+        "memory",
+        "data-synthesis"
+      ]
+    },
+    {
+      "title": "CG-Lateral：可审计的并行数学发现协议",
+      "summary": "多 Agent 并行搜索、反例审计、答案隔离与 tabu memory 被用于开放猜想研究。28 个案例附 Lean 4 检查。受控消融中静态发散提示并未显著优于零基线。",
+      "intro": "多 Agent 并行搜索、反例审计、答案隔离与 tabu memory 被用于开放猜想研究。",
+      "detail": "通过可认证 ledger 保存候选结论和审计证据。",
+      "findings": "主要价值可能来自并行与审计协议，而非固定 lateral prompt。",
+      "why_it_matters": "用独立验证拆分创意生成与科研证据积累的贡献。",
+      "published": "2026-12-11",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.17067"
+        }
+      ],
+      "topics": [
+        "science",
+        "self-evolution",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "CAFE：以停滞检测控制可解释性 Agent 的计算预算",
+      "summary": "面向 SAE Feature Explanation 的 Agent 不再按固定轮数持续修订，而是在改善停滞时结束并交接。TokenChange 作为输出侧验证信号补充判断。目标是在保持解释质量的同时减少推理 Token。",
+      "intro": "面向 SAE Feature Explanation 的 Agent 不再按固定轮数持续修订，而是在改善停滞时结束并交接。",
+      "detail": "将停止决策和解释结果验证分开。",
+      "findings": "重点是特定可解释性任务中的计算效率。",
+      "why_it_matters": "用于研究不同难度下的动态计算分配和提前停止策略。",
+      "published": "2026-12-11",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.17119"
+        }
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "tool-use",
+        "framework"
+      ]
+    },
+    {
+      "title": "Watchman：Harness 效率与独立审计",
+      "summary": "12 月 12 日社区公告介绍 Watchman 项目，关注 Agent Harness 效率与独立审计。它与轨迹诊断、执行记录和结果评价的基础设施方向相关。可作为后续工程观察项。",
+      "intro": "12 月 12 日社区公告介绍 Watchman 项目，关注 Agent Harness 效率与独立审计。",
+      "detail": "项目以独立审计和 Harness 效率为关注点。",
+      "findings": "公开摘要未给出稳定的可比较基准数字。",
+      "why_it_matters": "将执行 Agent 与审计 Agent 分离，评价额外审查的成本收益。",
+      "published": "2026-12-12",
+      "score": 92,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/incordai/Watchman"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "coding",
+        "deployment",
+        "framework"
+      ]
+    },
+    {
+      "title": "Brain Teaching Challenge：有限教学预算下的课程设计",
+      "summary": "Hugging Face 社区竞赛让参与者设计如何训练固定数字神经电路，而不是训练新语言模型。有限教学预算下，需要选择 Curriculum、重试和奖励策略。可作为小规模可复现的持续学习实验环境。",
+      "intro": "Hugging Face 社区竞赛让参与者设计如何训练固定数字神经电路，而不是训练新语言模型。",
+      "detail": "固定学习对象，改变外部教学策略。",
+      "findings": "属于社区竞赛与实验测试床。",
+      "why_it_matters": "研究失败驱动任务选择、遗忘及再适应之间的关系。",
+      "published": "2026-12-12",
+      "score": 92,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://huggingface.co/blog/FINAL-Bench/the-brain-teaching-challenge-how-would-you-teach-1"
+        }
+      ],
+      "topics": [
+        "training",
+        "continual-learning",
+        "environments",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Temporal Skill Reuse：多智能体协作的时间扩展技能",
+      "summary": "将多智能体探索由单步联合动作扩展为可复用的长时间技能。目标是降低协作中重复探索的成本，而不是每轮从头试错。该工作适合与角色记忆和经验复用研究结合。",
+      "intro": "将多智能体探索由单步联合动作扩展为可复用的长时间技能。",
+      "detail": "采用时间扩展的技能表示来组织协作行为。",
+      "findings": "本期作为近期论文补读。",
+      "why_it_matters": "比较技能复用、联合动作粒度与跨任务泛化。",
+      "published": "2026-12-11",
+      "score": 92,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.14873"
+        }
+      ],
+      "topics": [
+        "skills",
+        "continual-learning",
+        "training",
+        "framework"
+      ]
+    }
+  ]
+}
