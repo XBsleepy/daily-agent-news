@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-14",
+  "field": "field-1",
+  "items": [
+    {
+      "title": "Meta ArtRL：训练过程中在线改写零方差任务",
+      "summary": "近期研究补读：固定任务池中的全对或全错任务无法提供有效组内优势，ArtRL 让 Coding Agent 读取 Rollout 并在线改写任务难度。新任务在隔离沙箱中验证后异步加入训练。Qwen3.5-9B 在 Terminal-Bench 2.1 从 22.2% 提升至 40.2%，固定任务 RL 为 31.0%。",
+      "intro": "近期研究补读：固定任务池中的全对或全错任务无法提供有效组内优势，ArtRL 让 Coding Agent 读取 Rollout 并在线改写任务难度。",
+      "detail": "ArtRL 将任务重写与策略训练并行运行：根据零方差事件触发改写，让过易任务变难、过难任务变易，再独立验证新环境。官方项目同时报告 122B-A10B 模型达到 56.0%。",
+      "findings": "近期研究补读：固定任务池中的全对或全错任务无法提供有效组内优势，ArtRL 让 Coding Agent 读取 Rollout 并在线改写任务难度。新任务在隔离沙箱中验证后异步加入训练。Qwen3.5-9B 在 Terminal-Bench 2.1 从 22.2% 提升至 40.2%，固定任务 RL 为 31.0%。",
+      "why_it_matters": "直接研究模型能力边界驱动的 Task Factory，并比较在线任务生成、固定任务池和计算匹配基线。",
+      "published": "2026-12-11",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/facebookresearch/ArtRL"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "小红书 RedRSI-RL：让 Coding Agent 持续优化后训练系统",
+      "summary": "12 月 13 日新报道聚焦 RedRSI-RL：外层优化研发工作流，内层并行修改训练系统，运行时支持热调优。特定后训练负载吞吐最高提升至 3.18 倍，Clip-Cov 消融中工作流演化单独带来 34.4% 提升。相关 RedRSI-Serve 将同类思路扩展到推理基础设施。",
+      "intro": "12 月 13 日新报道聚焦 RedRSI-RL：外层优化研发工作流，内层并行修改训练系统，运行时支持热调优。",
+      "detail": "技术报告于 12 月 11 日发布。Workflow Evolution 根据历史失败调整分工和搜索策略；Parallel Execution 隔离候选代码；Runtime Co-Design 在训练运行中测试修改。65 分钟 SFT 实验中，冷重启、固定配置、热调优分别完成 4751 万、6581 万、7344 万 Token。",
+      "findings": "12 月 13 日新报道聚焦 RedRSI-RL：外层优化研发工作流，内层并行修改训练系统，运行时支持热调优。特定后训练负载吞吐最高提升至 3.18 倍，Clip-Cov 消融中工作流演化单独带来 34.4% 提升。相关 RedRSI-Serve 将同类思路扩展到推理基础设施。",
+      "why_it_matters": "把优化 Agent 的成本、失败实验、最终模型质量和跨 GPU/NPU 迁移纳入统一评价。",
+      "published": "2026-12-13",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/redai-studio/RedRSI-RL"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://pandaily.com/xiaohongshu-redrsi-rl-open-source-post-training-rl-infrastructure"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/redai-studio/RedRSI-Serve"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "RSIGames-PlayBench：表面自学习收益大部分来自更换 Executor",
+      "summary": "近期补读：九个 Learner 生成游戏规则并交给共享 Executor，冻结后重测得分提升 39.8%。对照分解发现，78.2% 的提升来自 Executor 更换，规则独立收益仅 +0.86，置信区间包含零。相同三次尝试预算下，反思 Harness 与独立重试均通过 77/100 项短任务。",
+      "intro": "近期补读：九个 Learner 生成游戏规则并交给共享 Executor，冻结后重测得分提升 39.8%。",
+      "detail": "研究重新计算 324 个公开 Episode 分数，并核对历史批次及短任务档案。规则效应的 95% 置信区间为 −2.11 到 4.29；三个规则包具有可信正收益，一个产生可信负收益。",
+      "findings": "近期补读：九个 Learner 生成游戏规则并交给共享 Executor，冻结后重测得分提升 39.8%。对照分解发现，78.2% 的提升来自 Executor 更换，规则独立收益仅 +0.86，置信区间包含零。相同三次尝试预算下，反思 Harness 与独立重试均通过 77/100 项短任务。",
+      "why_it_matters": "应固定 Executor、重试次数、测试初态和计算预算，区分经验迁移与执行器升级。",
+      "published": "2026-12-10",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.17023"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/Coolnextai/RSIGames-PlayBench"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "continual-learning",
+        "evaluation",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "Partial Credit GRPO：证据验证从二分类走向部分支持",
+      "summary": "Hugging Face 社区将引用验证改为支持、部分支持、不支持三分类，同时输出支撑结论的句子编号。以 Qwen3 为基座进行 SFT 和离线 GRPO，惩罚把部分支持判为完全支持的行为。该任务可为 Research Agent 提供更细粒度的证据反馈。",
+      "intro": "Hugging Face 社区将引用验证改为支持、部分支持、不支持三分类，同时输出支撑结论的句子编号。",
+      "detail": "社区工作使用 WiCE 英文 Wikipedia 引用数据，对支持边界进行评估，公开模型、训练集和评测集。实验目前主要来自单域单种子设置。",
+      "findings": "Hugging Face 社区将引用验证改为支持、部分支持、不支持三分类，同时输出支撑结论的句子编号。以 Qwen3 为基座进行 SFT 和离线 GRPO，惩罚把部分支持判为完全支持的行为。该任务可为 Research Agent 提供更细粒度的证据反馈。",
+      "why_it_matters": "可扩展为 Claim-level Verifier，分别评价事实支持程度、证据定位和最终答案的覆盖率。",
+      "published": "2026-12-13",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://huggingface.co/blog/Rockerleo/partial-credit"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://huggingface.co/datasets/Rockerleo/partial-credit-wice-sft"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "pix2mem-agent：通过 RL 学习写入跨年份视觉记忆",
+      "summary": "近期补读：Agent 主动探索用户的长期照片历史，将单张图像描述扩展为跨图像、跨时间的个人视觉记忆。RL 双奖励同时衡量上下文信息量和视觉忠实度，训练时不读取下游问题。论文报告下游问答分数提高 12.3%，任务 Agent 的 Token 用量也有所减少。",
+      "intro": "近期补读：Agent 主动探索用户的长期照片历史，将单张图像描述扩展为跨图像、跨时间的个人视觉记忆。",
+      "detail": "视觉记忆写入者需要决定搜索哪些历史照片、连接哪些观察，以及如何补充孤立图像的个人上下文。以独立下游问答作为记忆效用评估，而不是直接在问答目标上训练。",
+      "findings": "近期补读：Agent 主动探索用户的长期照片历史，将单张图像描述扩展为跨图像、跨时间的个人视觉记忆。RL 双奖励同时衡量上下文信息量和视觉忠实度，训练时不读取下游问题。论文报告下游问答分数提高 12.3%，任务 Agent 的 Token 用量也有所减少。",
+      "why_it_matters": "适合研究预先未知未来问题时的主动记忆写入，以及多模态个人记忆的效用与真实性。",
+      "published": "2026-12-09",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.15489"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "EpiParamAgent：可验证的流行病学系统综述工作流",
+      "summary": "近期补读：Agent 从布尔检索式出发，串联文献筛选、参数抽取与证据合成。研究在 22 项已发表系统综述、12758 条记录上测试，数小时完成单项工作流，参数估计接近参考综述。提供参考文献集合后，估计进一步改善。",
+      "intro": "近期补读：Agent 从布尔检索式出发，串联文献筛选、参数抽取与证据合成。",
+      "detail": "系统复现 COVID-19 与 mpox 综述，分别衡量筛选质量和参数估计误差；可将文献集合、结构化抽取与最终统计量作为分阶段验证信号。",
+      "findings": "近期补读：Agent 从布尔检索式出发，串联文献筛选、参数抽取与证据合成。研究在 22 项已发表系统综述、12758 条记录上测试，数小时完成单项工作流，参数估计接近参考综述。提供参考文献集合后，估计进一步改善。",
+      "why_it_matters": "为科学 Agent RL 环境提供真实原始资料、工具、独立中间状态和最终参考结果的构造范式。",
+      "published": "2026-12-10",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.16120"
+        }
+      ],
+      "topics": [
+        "environments",
+        "evaluation",
+        "framework",
+        "science"
+      ]
+    }
+  ]
+}

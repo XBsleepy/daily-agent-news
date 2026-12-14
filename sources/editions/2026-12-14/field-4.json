@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-14",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "Meta ArtRL：训练过程中在线改写零方差任务",
+      "summary": "近期研究补读：固定任务池中的全对或全错任务无法提供有效组内优势，ArtRL 让 Coding Agent 读取 Rollout 并在线改写任务难度。新任务在隔离沙箱中验证后异步加入训练。Qwen3.5-9B 在 Terminal-Bench 2.1 从 22.2% 提升至 40.2%，固定任务 RL 为 31.0%。",
+      "intro": "近期研究补读：固定任务池中的全对或全错任务无法提供有效组内优势，ArtRL 让 Coding Agent 读取 Rollout 并在线改写任务难度。",
+      "detail": "ArtRL 将任务重写与策略训练并行运行：根据零方差事件触发改写，让过易任务变难、过难任务变易，再独立验证新环境。官方项目同时报告 122B-A10B 模型达到 56.0%。",
+      "findings": "近期研究补读：固定任务池中的全对或全错任务无法提供有效组内优势，ArtRL 让 Coding Agent 读取 Rollout 并在线改写任务难度。新任务在隔离沙箱中验证后异步加入训练。Qwen3.5-9B 在 Terminal-Bench 2.1 从 22.2% 提升至 40.2%，固定任务 RL 为 31.0%。",
+      "why_it_matters": "直接研究模型能力边界驱动的 Task Factory，并比较在线任务生成、固定任务池和计算匹配基线。",
+      "published": "2026-12-11",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/facebookresearch/ArtRL"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "小红书 RedRSI-RL：让 Coding Agent 持续优化后训练系统",
+      "summary": "12 月 13 日新报道聚焦 RedRSI-RL：外层优化研发工作流，内层并行修改训练系统，运行时支持热调优。特定后训练负载吞吐最高提升至 3.18 倍，Clip-Cov 消融中工作流演化单独带来 34.4% 提升。相关 RedRSI-Serve 将同类思路扩展到推理基础设施。",
+      "intro": "12 月 13 日新报道聚焦 RedRSI-RL：外层优化研发工作流，内层并行修改训练系统，运行时支持热调优。",
+      "detail": "技术报告于 12 月 11 日发布。Workflow Evolution 根据历史失败调整分工和搜索策略；Parallel Execution 隔离候选代码；Runtime Co-Design 在训练运行中测试修改。65 分钟 SFT 实验中，冷重启、固定配置、热调优分别完成 4751 万、6581 万、7344 万 Token。",
+      "findings": "12 月 13 日新报道聚焦 RedRSI-RL：外层优化研发工作流，内层并行修改训练系统，运行时支持热调优。特定后训练负载吞吐最高提升至 3.18 倍，Clip-Cov 消融中工作流演化单独带来 34.4% 提升。相关 RedRSI-Serve 将同类思路扩展到推理基础设施。",
+      "why_it_matters": "把优化 Agent 的成本、失败实验、最终模型质量和跨 GPU/NPU 迁移纳入统一评价。",
+      "published": "2026-12-13",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/redai-studio/RedRSI-RL"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://pandaily.com/xiaohongshu-redrsi-rl-open-source-post-training-rl-infrastructure"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/redai-studio/RedRSI-Serve"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "RSIGames-PlayBench：表面自学习收益大部分来自更换 Executor",
+      "summary": "近期补读：九个 Learner 生成游戏规则并交给共享 Executor，冻结后重测得分提升 39.8%。对照分解发现，78.2% 的提升来自 Executor 更换，规则独立收益仅 +0.86，置信区间包含零。相同三次尝试预算下，反思 Harness 与独立重试均通过 77/100 项短任务。",
+      "intro": "近期补读：九个 Learner 生成游戏规则并交给共享 Executor，冻结后重测得分提升 39.8%。",
+      "detail": "研究重新计算 324 个公开 Episode 分数，并核对历史批次及短任务档案。规则效应的 95% 置信区间为 −2.11 到 4.29；三个规则包具有可信正收益，一个产生可信负收益。",
+      "findings": "近期补读：九个 Learner 生成游戏规则并交给共享 Executor，冻结后重测得分提升 39.8%。对照分解发现，78.2% 的提升来自 Executor 更换，规则独立收益仅 +0.86，置信区间包含零。相同三次尝试预算下，反思 Harness 与独立重试均通过 77/100 项短任务。",
+      "why_it_matters": "应固定 Executor、重试次数、测试初态和计算预算，区分经验迁移与执行器升级。",
+      "published": "2026-12-10",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.17023"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/Coolnextai/RSIGames-PlayBench"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "continual-learning",
+        "evaluation",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "华为 FAST-Evolve / EvoTrias：程序自进化中的三权分立",
+      "summary": "12 月 13 日发布报道介绍 FAST-Evolve 与 EvoTrias：Govern 管理搜索、预算和种群，Propose 由 Coding Agent 生成候选，Judge 独立验证。相比 CORAL-4，论文报告 Token 成本降低 64%。该工作将自主权分配作为程序进化的重要设计变量。",
+      "intro": "12 月 13 日发布报道介绍 FAST-Evolve 与 EvoTrias：Govern 管理搜索、预算和种群，Propose 由 Coding Agent 生成候选，Judge 独立验证。",
+      "detail": "论文 11 月 11 日首次提交、11 月 21 日修订；插件支持 Claude Code 和 OpenCode。结构化控制器管理历史与种群，减少模型重复阅读完整进化史；实验涉及约 68 万行 OR-Tools 代码库。并行度从 1 到 8 时报告 Token 成本变化不足 5%。",
+      "findings": "12 月 13 日发布报道介绍 FAST-Evolve 与 EvoTrias：Govern 管理搜索、预算和种群，Propose 由 Coding Agent 生成候选，Judge 独立验证。相比 CORAL-4，论文报告 Token 成本降低 64%。该工作将自主权分配作为程序进化的重要设计变量。",
+      "why_it_matters": "可建立 Autonomy Allocation Benchmark，对比哪些研究决策应该交给 Agent，哪些由可复现控制器负责。",
+      "published": "2026-12-13",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/openJiuwen-ai/FAST-Evolve"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://arxiv.org/abs/2611.15309"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "framework",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "多 Agent 专业化可能引发长期探索退化",
+      "summary": "12 月 13 日 Workshop 调研补充了 12 月 4 日论文：集体奖励促进维护与生产角色的专业化，但维护 Agent 会逐渐缩小探索范围。共享资源因此无法充分恢复，特定序贯社会困境实验中组织表现最多下降 93%。长期协作能力不等同于长期探索能力。",
+      "intro": "12 月 13 日 Workshop 调研补充了 12 月 4 日论文：集体奖励促进维护与生产角色的专业化，但维护 Agent 会逐渐缩小探索范围。",
+      "detail": "研究在深度 RL 和 LLM Agent 的序贯社会困境中比较个体奖励与集体奖励。协作初期提高产出，后续维护不足使生产角色可使用资源减少。",
+      "findings": "12 月 13 日 Workshop 调研补充了 12 月 4 日论文：集体奖励促进维护与生产角色的专业化，但维护 Agent 会逐渐缩小探索范围。共享资源因此无法充分恢复，特定序贯社会困境实验中组织表现最多下降 93%。长期协作能力不等同于长期探索能力。",
+      "why_it_matters": "长期多 Agent 训练应单独测量探索覆盖、角色可替换性和共享资源恢复能力。",
+      "published": "2026-12-13",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.07273"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "evaluation",
+        "framework",
+        "self-evolution"
+      ]
+    }
+  ]
+}

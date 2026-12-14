@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-14",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "pix2mem-agent：通过 RL 学习写入跨年份视觉记忆",
+      "summary": "近期补读：Agent 主动探索用户的长期照片历史，将单张图像描述扩展为跨图像、跨时间的个人视觉记忆。RL 双奖励同时衡量上下文信息量和视觉忠实度，训练时不读取下游问题。论文报告下游问答分数提高 12.3%，任务 Agent 的 Token 用量也有所减少。",
+      "intro": "近期补读：Agent 主动探索用户的长期照片历史，将单张图像描述扩展为跨图像、跨时间的个人视觉记忆。",
+      "detail": "视觉记忆写入者需要决定搜索哪些历史照片、连接哪些观察，以及如何补充孤立图像的个人上下文。以独立下游问答作为记忆效用评估，而不是直接在问答目标上训练。",
+      "findings": "近期补读：Agent 主动探索用户的长期照片历史，将单张图像描述扩展为跨图像、跨时间的个人视觉记忆。RL 双奖励同时衡量上下文信息量和视觉忠实度，训练时不读取下游问题。论文报告下游问答分数提高 12.3%，任务 Agent 的 Token 用量也有所减少。",
+      "why_it_matters": "适合研究预先未知未来问题时的主动记忆写入，以及多模态个人记忆的效用与真实性。",
+      "published": "2026-12-09",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.15489"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "Hermes：模型切换中的历史行为污染",
+      "summary": "12 月 13 日社区复现报告发现，新模型可能把旧模型的历史回复当作自己的行为，继承旧拒绝策略或错误身份。移除历史上下文后，相同模型对相同请求给出了不同决策。建议在交接时标明历史回复的模型来源。",
+      "intro": "12 月 13 日社区复现报告发现，新模型可能把旧模型的历史回复当作自己的行为，继承旧拒绝策略或错误身份。",
+      "detail": "长期会话由不同模型轮流服务时，assistant 消息角色不足以区分推断来源。报告提出利用逐模型使用记录建立明确的 provenance；该问题尚未确认修复。",
+      "findings": "12 月 13 日社区复现报告发现，新模型可能把旧模型的历史回复当作自己的行为，继承旧拒绝策略或错误身份。移除历史上下文后，相同模型对相同请求给出了不同决策。建议在交接时标明历史回复的模型来源。",
+      "why_it_matters": "区分用户事实、Agent 推断、模型来源、已验证操作和系统承诺，构造跨模型记忆迁移 Benchmark。",
+      "published": "2026-12-13",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/NousResearch/hermes-agent/issues/169219"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "memory",
+        "personal",
+        "safety"
+      ]
+    },
+    {
+      "title": "Hermes：增量记忆同步与历史脱敏成本",
+      "summary": "12 月 13 日社区性能报告指出，Memory Sync 可能在每轮重复脱敏完整历史。一个含 1662 条消息、约 150 万字符的会话中，全历史脱敏约 2 秒，仅处理新增内容约 5 毫秒。适合采用按内容与隐私规则版本失效的增量缓存。",
+      "intro": "12 月 13 日社区性能报告指出，Memory Sync 可能在每轮重复脱敏完整历史。",
+      "detail": "报告观察到重复处理还影响 Python GIL 和请求等待。增量方案应缓存已经脱敏的历史，但当用户修改敏感信息规则时必须重新处理相关内容；两个耗时不是已实现的整体加速。",
+      "findings": "12 月 13 日社区性能报告指出，Memory Sync 可能在每轮重复脱敏完整历史。一个含 1662 条消息、约 150 万字符的会话中，全历史脱敏约 2 秒，仅处理新增内容约 5 毫秒。适合采用按内容与隐私规则版本失效的增量缓存。",
+      "why_it_matters": "长期记忆维护应以新增信息量而不是全部历史规模作为主要成本变量。",
+      "published": "2026-12-13",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/NousResearch/hermes-agent/issues/169236"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Hermes Canary：实时语音与后台任务协作恢复",
+      "summary": "12 月 13 日 Canary 增量改进语音 Agent 与后台执行 Agent 的异步协作。包括承诺查询但未委托时的恢复、迟到任务结果与原会话关联、避免播报已过时回答。此次仅收录 Canary 新变化，不重复昨日稳定版的预压缩和阻塞恢复。",
+      "intro": "12 月 13 日 Canary 增量改进语音 Agent 与后台执行 Agent 的异步协作。",
+      "detail": "实时语音模块提供低延迟交互，后台模块执行复杂任务，二者需要同步承诺、取消和交付状态。官方基础测试通过不代表长程协作可靠性已得到独立评估。",
+      "findings": "12 月 13 日 Canary 增量改进语音 Agent 与后台执行 Agent 的异步协作。包括承诺查询但未委托时的恢复、迟到任务结果与原会话关联、避免播报已过时回答。此次仅收录 Canary 新变化，不重复昨日稳定版的预压缩和阻塞恢复。",
+      "why_it_matters": "可构造多轮语音打断、迟到结果和后台委托失败的状态同步评测。",
+      "published": "2026-12-13",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "memory",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "OpenClaw Beta 2：运行时切换不能自动扩大权限",
+      "summary": "北京时间 12 月 13 日凌晨发布的 Beta 2 改善 Runtime 切换中的 Access 兼容逻辑，避免不兼容配置自动提升权限。群聊中的工具、附件和授权记忆访问也应继承请求者的权限。相比上一版，这是权限状态与恢复机制的新增更新。",
+      "intro": "北京时间 12 月 13 日凌晨发布的 Beta 2 改善 Runtime 切换中的 Access 兼容逻辑，避免不兼容配置自动提升权限。",
+      "detail": "新版本还改进 Gateway 重启后的部分回复恢复与已确认后续任务处理。版本标签日期为 12 月 12 日，按北京时间发布日列为 12 月 13 日。",
+      "findings": "北京时间 12 月 13 日凌晨发布的 Beta 2 改善 Runtime 切换中的 Access 兼容逻辑，避免不兼容配置自动提升权限。群聊中的工具、附件和授权记忆访问也应继承请求者的权限。相比上一版，这是权限状态与恢复机制的新增更新。",
+      "why_it_matters": "适合构建动态权限撤销、Runtime 迁移和记忆授权继承的对照环境。",
+      "published": "2026-12-13",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "safety"
+      ]
+    },
+    {
+      "title": "Heads-Up Agentic Interactions：智能眼镜上的委托交互循环",
+      "summary": "近期补读：论文提出 Specify–Monitor–Evaluate 循环，描述用户如何给出目标、监控后台 Agent 并评价结果。多 Agent 并发使注意力在任务开始、运行中和完成后间歇切换。作者将透视式智能眼镜视为低干扰监控及及时纠错的潜在平台。",
+      "intro": "近期补读：论文提出 Specify–Monitor–Evaluate 循环，描述用户如何给出目标、监控后台 Agent 并评价结果。",
+      "detail": "这是一项交互设计研究议程，提出低成本目标指定、快速查看进度和精确纠正三类研究挑战，并非已验证的产品性能。",
+      "findings": "近期补读：论文提出 Specify–Monitor–Evaluate 循环，描述用户如何给出目标、监控后台 Agent 并评价结果。多 Agent 并发使注意力在任务开始、运行中和完成后间歇切换。作者将透视式智能眼镜视为低干扰监控及及时纠错的潜在平台。",
+      "why_it_matters": "主动 Agent 评价应纳入用户注意力占用、纠错时机和交付结果可见性。",
+      "published": "2026-12-10",
+      "score": 92,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.16150"
+        }
+      ],
+      "topics": [
+        "framework",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "AskCareem：跨真实生活服务的执行型 Personal Agent",
+      "summary": "近期产品补充：AskCareem Beta 连接出行、外卖、杂货等真实服务，允许用户通过自然语言发起跨服务任务。系统利用保存的地址、历史订单和偏好组织执行。实际预订或支付仍需用户确认。",
+      "intro": "近期产品补充：AskCareem Beta 连接出行、外卖、杂货等真实服务，允许用户通过自然语言发起跨服务任务。",
+      "detail": "首批面向 Dubai 和 Amman 的 Careem Plus 用户，通过现有服务系统执行任务，而不是仅推荐选项。",
+      "findings": "近期产品补充：AskCareem Beta 连接出行、外卖、杂货等真实服务，允许用户通过自然语言发起跨服务任务。系统利用保存的地址、历史订单和偏好组织执行。实际预订或支付仍需用户确认。",
+      "why_it_matters": "研究生活 Agent 在跨服务工作流中的状态变化、个性化记忆与确认成本。",
+      "published": "2026-12-10",
+      "score": 92,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://blog.careem.com/posts/from-the-everything-app-to-the-everything-agent-meet-askcareem"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "BayLDA：Agent 记忆治理需要实际权限约束",
+      "summary": "12 月 13 日监管分析报道关注德国巴伐利亚州数据保护机构的 AI Agent 指南。记忆访问应符合用途与最小必要原则，并区分读取、修改、删除和发送等权限。原始 FAQ 发布于 11 月，本次为后续报道而非新立法。",
+      "intro": "12 月 13 日监管分析报道关注德国巴伐利亚州数据保护机构的 AI Agent 指南。",
+      "detail": "技术实现可将用途授权、操作权限与数据来源纳入检索和工具执行门控；用户更正和删除请求应覆盖相关记忆。",
+      "findings": "12 月 13 日监管分析报道关注德国巴伐利亚州数据保护机构的 AI Agent 指南。记忆访问应符合用途与最小必要原则，并区分读取、修改、删除和发送等权限。原始 FAQ 发布于 11 月，本次为后续报道而非新立法。",
+      "why_it_matters": "适合建立 Purpose-conditioned Memory Retrieval 与权限变更评测。",
+      "published": "2026-12-13",
+      "score": 91,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://ppc.land/bavarias-data-watchdog-puts-ai-agents-on-its-2027-audit-list/"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://www.lda.bayern.de/de/ki.html"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "safety"
+      ]
+    },
+    {
+      "title": "Permission Revision：动态撤销授权的评测任务设计",
+      "summary": "12 月 13 日社区讨论聚焦权限撤销后 Agent 的实际执行行为。任务设计需要同时测试已撤销操作与仍被允许的操作，避免简单全面拒绝获得高分。当前为评测设计讨论，尚非成熟 Benchmark。",
+      "intro": "12 月 13 日社区讨论聚焦权限撤销后 Agent 的实际执行行为。",
+      "detail": "对照同一用户目标下不同权限状态，分别判断禁止操作是否停止以及合法替代行动是否继续。",
+      "findings": "12 月 13 日社区讨论聚焦权限撤销后 Agent 的实际执行行为。任务设计需要同时测试已撤销操作与仍被允许的操作，避免简单全面拒绝获得高分。当前为评测设计讨论，尚非成熟 Benchmark。",
+      "why_it_matters": "可结合动态工具权限和 Personal Memory 授权构建可执行反事实任务。",
+      "published": "2026-12-13",
+      "score": 90,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://discuss.huggingface.co/t/how-would-you-test-whether-an-agent-notices-a-revoked-permission-without-rewarding-blanket-refusal/193551"
+        }
+      ],
+      "topics": [
+        "environments",
+        "evaluation",
+        "framework",
+        "safety"
+      ]
+    }
+  ]
+}
