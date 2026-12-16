@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "demo": false,
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T08:31:13+08:00",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T08:33:59+08:00",
   "fields": [
     {
       "id": "field-1",
@@ -131,48 +131,18 @@
       "group": "format"
     }
   ],
-  "brief": "周一早间关注后训练基础设施 RSI、在线任务重写、自学习收益归因与长期 Agent Runtime。周末新增论文较少，补读研究按原始日期或新增报道日期区分；同一项目只保留实质增量。",
+  "brief": "今日主线：多Agent研发扩展、Model–Harness联合演化、失败轨迹再利用、训练环境独立审计与长期工作记忆。已报道的ArtRL不重复收录。",
   "items": [
     {
-      "id": "2f8407d0a1bbc6fe",
-      "title": "Meta ArtRL：训练过程中在线改写零方差任务",
-      "summary": "近期研究补读：固定任务池中的全对或全错任务无法提供有效组内优势，ArtRL 让 Coding Agent 读取 Rollout 并在线改写任务难度。新任务在隔离沙箱中验证后异步加入训练。Qwen3.5-9B 在 Terminal-Bench 2.1 从 22.2% 提升至 40.2%，固定任务 RL 为 31.0%。",
-      "intro": "近期研究补读：固定任务池中的全对或全错任务无法提供有效组内优势，ArtRL 让 Coding Agent 读取 Rollout 并在线改写任务难度。",
-      "detail": "ArtRL 将任务重写与策略训练并行运行：根据零方差事件触发改写，让过易任务变难、过难任务变易，再独立验证新环境。官方项目同时报告 122B-A10B 模型达到 56.0%。",
-      "findings": "近期研究补读：固定任务池中的全对或全错任务无法提供有效组内优势，ArtRL 让 Coding Agent 读取 Rollout 并在线改写任务难度。新任务在隔离沙箱中验证后异步加入训练。Qwen3.5-9B 在 Terminal-Bench 2.1 从 22.2% 提升至 40.2%，固定任务 RL 为 31.0%。",
-      "why_it_matters": "直接研究模型能力边界驱动的 Task Factory，并比较在线任务生成、固定任务池和计算匹配基线。",
-      "published": "2026-12-11",
-      "score": 99,
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-4",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://github.com/facebookresearch/ArtRL"
-        }
-      ],
-      "topics": [
-        "data-synthesis",
-        "environments",
-        "framework",
-        "self-evolution",
-        "training"
-      ]
-    },
-    {
-      "id": "6d5c5855bd14a3ce",
-      "title": "小红书 RedRSI-RL：让 Coding Agent 持续优化后训练系统",
-      "summary": "12 月 13 日新报道聚焦 RedRSI-RL：外层优化研发工作流，内层并行修改训练系统，运行时支持热调优。特定后训练负载吞吐最高提升至 3.18 倍，Clip-Cov 消融中工作流演化单独带来 34.4% 提升。相关 RedRSI-Serve 将同类思路扩展到推理基础设施。",
-      "intro": "12 月 13 日新报道聚焦 RedRSI-RL：外层优化研发工作流，内层并行修改训练系统，运行时支持热调优。",
-      "detail": "技术报告于 12 月 11 日发布。Workflow Evolution 根据历史失败调整分工和搜索策略；Parallel Execution 隔离候选代码；Runtime Co-Design 在训练运行中测试修改。65 分钟 SFT 实验中，冷重启、固定配置、热调优分别完成 4751 万、6581 万、7344 万 Token。",
-      "findings": "12 月 13 日新报道聚焦 RedRSI-RL：外层优化研发工作流，内层并行修改训练系统，运行时支持热调优。特定后训练负载吞吐最高提升至 3.18 倍，Clip-Cov 消融中工作流演化单独带来 34.4% 提升。相关 RedRSI-Serve 将同类思路扩展到推理基础设施。",
-      "why_it_matters": "把优化 Agent 的成本、失败实验、最终模型质量和跨 GPU/NPU 迁移纳入统一评价。",
-      "published": "2026-12-13",
-      "score": 99,
+      "id": "694ffa03d37219cb",
+      "title": "Anthropic：真实多 Agent 团队 Scaling 实证",
+      "summary": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。14项受控实验的团队扩展系数为0.38–0.91；100个Agent达到95%最终分数时，输出Token仅为10个Agent的1.14倍。抗体设计模拟中大团队约用一半时间达到同等预测质量。",
+      "intro": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。",
+      "detail": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。14项受控实验的团队扩展系数为0.38–0.91；100个Agent达到95%最终分数时，输出Token仅为10个Agent的1.14倍。抗体设计模拟中大团队约用一半时间达到同等预测质量。 比较固定任务、计算预算与实际完成时间，区分并行效率与研发能力提升。",
+      "findings": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。14项受控实验的团队扩展系数为0.38–0.91；100个Agent达到95%最终分数时，输出Token仅为10个Agent的1.14倍。抗体设计模拟中大团队约用一半时间达到同等预测质量。",
+      "why_it_matters": "比较固定任务、计算预算与实际完成时间，区分并行效率与研发能力提升。",
+      "published": "2026-12-15",
+      "score": 100,
       "fields": [
         "field-1",
         "field-4",
@@ -181,299 +151,666 @@
       "sources": [
         {
           "name": "原文",
-          "url": "https://github.com/redai-studio/RedRSI-RL"
-        },
-        {
-          "name": "相关资料",
-          "url": "https://pandaily.com/xiaohongshu-redrsi-rl-open-source-post-training-rl-infrastructure"
-        },
-        {
-          "name": "相关资料",
-          "url": "https://github.com/redai-studio/RedRSI-Serve"
+          "url": "https://www.anthropic.com/institute/scaling-agents"
         }
       ],
       "topics": [
-        "deployment",
-        "framework",
-        "self-evolution",
-        "training"
-      ]
-    },
-    {
-      "id": "d7eb36177b50d98d",
-      "title": "RSIGames-PlayBench：表面自学习收益大部分来自更换 Executor",
-      "summary": "近期补读：九个 Learner 生成游戏规则并交给共享 Executor，冻结后重测得分提升 39.8%。对照分解发现，78.2% 的提升来自 Executor 更换，规则独立收益仅 +0.86，置信区间包含零。相同三次尝试预算下，反思 Harness 与独立重试均通过 77/100 项短任务。",
-      "intro": "近期补读：九个 Learner 生成游戏规则并交给共享 Executor，冻结后重测得分提升 39.8%。",
-      "detail": "研究重新计算 324 个公开 Episode 分数，并核对历史批次及短任务档案。规则效应的 95% 置信区间为 −2.11 到 4.29；三个规则包具有可信正收益，一个产生可信负收益。",
-      "findings": "近期补读：九个 Learner 生成游戏规则并交给共享 Executor，冻结后重测得分提升 39.8%。对照分解发现，78.2% 的提升来自 Executor 更换，规则独立收益仅 +0.86，置信区间包含零。相同三次尝试预算下，反思 Harness 与独立重试均通过 77/100 项短任务。",
-      "why_it_matters": "应固定 Executor、重试次数、测试初态和计算预算，区分经验迁移与执行器升级。",
-      "published": "2026-12-10",
-      "score": 98,
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-4",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.17023"
-        },
-        {
-          "name": "相关资料",
-          "url": "https://github.com/Coolnextai/RSIGames-PlayBench"
-        }
-      ],
-      "topics": [
-        "benchmark",
-        "continual-learning",
-        "evaluation",
-        "self-evolution"
-      ]
-    },
-    {
-      "id": "f2889105196d6b15",
-      "title": "华为 FAST-Evolve / EvoTrias：程序自进化中的三权分立",
-      "summary": "12 月 13 日发布报道介绍 FAST-Evolve 与 EvoTrias：Govern 管理搜索、预算和种群，Propose 由 Coding Agent 生成候选，Judge 独立验证。相比 CORAL-4，论文报告 Token 成本降低 64%。该工作将自主权分配作为程序进化的重要设计变量。",
-      "intro": "12 月 13 日发布报道介绍 FAST-Evolve 与 EvoTrias：Govern 管理搜索、预算和种群，Propose 由 Coding Agent 生成候选，Judge 独立验证。",
-      "detail": "论文 11 月 11 日首次提交、11 月 21 日修订；插件支持 Claude Code 和 OpenCode。结构化控制器管理历史与种群，减少模型重复阅读完整进化史；实验涉及约 68 万行 OR-Tools 代码库。并行度从 1 到 8 时报告 Token 成本变化不足 5%。",
-      "findings": "12 月 13 日发布报道介绍 FAST-Evolve 与 EvoTrias：Govern 管理搜索、预算和种群，Propose 由 Coding Agent 生成候选，Judge 独立验证。相比 CORAL-4，论文报告 Token 成本降低 64%。该工作将自主权分配作为程序进化的重要设计变量。",
-      "why_it_matters": "可建立 Autonomy Allocation Benchmark，对比哪些研究决策应该交给 Agent，哪些由可复现控制器负责。",
-      "published": "2026-12-13",
-      "score": 98,
-      "fields": [
-        "field-3",
-        "field-4",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://github.com/openJiuwen-ai/FAST-Evolve"
-        },
-        {
-          "name": "相关资料",
-          "url": "https://arxiv.org/abs/2611.15309"
-        },
-        {
-          "name": "相关资料",
-          "url": "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX"
-        }
-      ],
-      "topics": [
-        "coding",
-        "evaluation",
-        "framework",
-        "self-evolution"
-      ]
-    },
-    {
-      "id": "2bff7f712b977880",
-      "title": "Partial Credit GRPO：证据验证从二分类走向部分支持",
-      "summary": "Hugging Face 社区将引用验证改为支持、部分支持、不支持三分类，同时输出支撑结论的句子编号。以 Qwen3 为基座进行 SFT 和离线 GRPO，惩罚把部分支持判为完全支持的行为。该任务可为 Research Agent 提供更细粒度的证据反馈。",
-      "intro": "Hugging Face 社区将引用验证改为支持、部分支持、不支持三分类，同时输出支撑结论的句子编号。",
-      "detail": "社区工作使用 WiCE 英文 Wikipedia 引用数据，对支持边界进行评估，公开模型、训练集和评测集。实验目前主要来自单域单种子设置。",
-      "findings": "Hugging Face 社区将引用验证改为支持、部分支持、不支持三分类，同时输出支撑结论的句子编号。以 Qwen3 为基座进行 SFT 和离线 GRPO，惩罚把部分支持判为完全支持的行为。该任务可为 Research Agent 提供更细粒度的证据反馈。",
-      "why_it_matters": "可扩展为 Claim-level Verifier，分别评价事实支持程度、证据定位和最终答案的覆盖率。",
-      "published": "2026-12-13",
-      "score": 97,
-      "fields": [
-        "field-1",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://huggingface.co/blog/Rockerleo/partial-credit"
-        },
-        {
-          "name": "相关资料",
-          "url": "https://huggingface.co/datasets/Rockerleo/partial-credit-wice-sft"
-        }
-      ],
-      "topics": [
-        "evaluation",
-        "framework",
-        "science",
-        "training"
-      ]
-    },
-    {
-      "id": "762b14f40e538598",
-      "title": "多 Agent 专业化可能引发长期探索退化",
-      "summary": "12 月 13 日 Workshop 调研补充了 12 月 4 日论文：集体奖励促进维护与生产角色的专业化，但维护 Agent 会逐渐缩小探索范围。共享资源因此无法充分恢复，特定序贯社会困境实验中组织表现最多下降 93%。长期协作能力不等同于长期探索能力。",
-      "intro": "12 月 13 日 Workshop 调研补充了 12 月 4 日论文：集体奖励促进维护与生产角色的专业化，但维护 Agent 会逐渐缩小探索范围。",
-      "detail": "研究在深度 RL 和 LLM Agent 的序贯社会困境中比较个体奖励与集体奖励。协作初期提高产出，后续维护不足使生产角色可使用资源减少。",
-      "findings": "12 月 13 日 Workshop 调研补充了 12 月 4 日论文：集体奖励促进维护与生产角色的专业化，但维护 Agent 会逐渐缩小探索范围。共享资源因此无法充分恢复，特定序贯社会困境实验中组织表现最多下降 93%。长期协作能力不等同于长期探索能力。",
-      "why_it_matters": "长期多 Agent 训练应单独测量探索覆盖、角色可替换性和共享资源恢复能力。",
-      "published": "2026-12-13",
-      "score": 97,
-      "fields": [
-        "field-4",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.07273"
-        }
-      ],
-      "topics": [
-        "continual-learning",
-        "evaluation",
-        "framework",
-        "self-evolution"
-      ]
-    },
-    {
-      "id": "a8fb39a4b0f5324c",
-      "title": "pix2mem-agent：通过 RL 学习写入跨年份视觉记忆",
-      "summary": "近期补读：Agent 主动探索用户的长期照片历史，将单张图像描述扩展为跨图像、跨时间的个人视觉记忆。RL 双奖励同时衡量上下文信息量和视觉忠实度，训练时不读取下游问题。论文报告下游问答分数提高 12.3%，任务 Agent 的 Token 用量也有所减少。",
-      "intro": "近期补读：Agent 主动探索用户的长期照片历史，将单张图像描述扩展为跨图像、跨时间的个人视觉记忆。",
-      "detail": "视觉记忆写入者需要决定搜索哪些历史照片、连接哪些观察，以及如何补充孤立图像的个人上下文。以独立下游问答作为记忆效用评估，而不是直接在问答目标上训练。",
-      "findings": "近期补读：Agent 主动探索用户的长期照片历史，将单张图像描述扩展为跨图像、跨时间的个人视觉记忆。RL 双奖励同时衡量上下文信息量和视觉忠实度，训练时不读取下游问题。论文报告下游问答分数提高 12.3%，任务 Agent 的 Token 用量也有所减少。",
-      "why_it_matters": "适合研究预先未知未来问题时的主动记忆写入，以及多模态个人记忆的效用与真实性。",
-      "published": "2026-12-09",
-      "score": 97,
-      "fields": [
-        "field-1",
-        "field-2",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.15489"
-        }
-      ],
-      "topics": [
-        "framework",
-        "memory",
-        "personal",
-        "training"
-      ]
-    },
-    {
-      "id": "0a4ec39171e820d8",
-      "title": "Hermes：模型切换中的历史行为污染",
-      "summary": "12 月 13 日社区复现报告发现，新模型可能把旧模型的历史回复当作自己的行为，继承旧拒绝策略或错误身份。移除历史上下文后，相同模型对相同请求给出了不同决策。建议在交接时标明历史回复的模型来源。",
-      "intro": "12 月 13 日社区复现报告发现，新模型可能把旧模型的历史回复当作自己的行为，继承旧拒绝策略或错误身份。",
-      "detail": "长期会话由不同模型轮流服务时，assistant 消息角色不足以区分推断来源。报告提出利用逐模型使用记录建立明确的 provenance；该问题尚未确认修复。",
-      "findings": "12 月 13 日社区复现报告发现，新模型可能把旧模型的历史回复当作自己的行为，继承旧拒绝策略或错误身份。移除历史上下文后，相同模型对相同请求给出了不同决策。建议在交接时标明历史回复的模型来源。",
-      "why_it_matters": "区分用户事实、Agent 推断、模型来源、已验证操作和系统承诺，构造跨模型记忆迁移 Benchmark。",
-      "published": "2026-12-13",
-      "score": 96,
-      "fields": [
-        "field-2",
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://github.com/NousResearch/hermes-agent/issues/169219"
-        }
-      ],
-      "topics": [
-        "evaluation",
-        "memory",
-        "personal",
-        "safety"
-      ]
-    },
-    {
-      "id": "a86ef29e76c14066",
-      "title": "When the Gate Fails：把工具安全门的无判决纳入 Harness 评价",
-      "summary": "近期补读：工具调用前的安全门除了允许和拒绝，还可能崩溃、超时或返回无效结果。研究用八种 Harness、1498 次运行评价失败时的实际执行语义；同一 Guard 在不同 Harness 下可产生显著不同结果。安全验证应检查真实环境副作用与运行活性。",
-      "intro": "近期补读：工具调用前的安全门除了允许和拒绝，还可能崩溃、超时或返回无效结果。",
-      "detail": "作者将 Gate 无判决与宿主的开放、关闭、停滞等策略分开建模，并测量跨架构结果。研究指出仅评价分类器的准确率不足以衡量执行系统可靠性。",
-      "findings": "近期补读：工具调用前的安全门除了允许和拒绝，还可能崩溃、超时或返回无效结果。研究用八种 Harness、1498 次运行评价失败时的实际执行语义；同一 Guard 在不同 Harness 下可产生显著不同结果。安全验证应检查真实环境副作用与运行活性。",
-      "why_it_matters": "构建包含超时、异常和恢复的工具调用测试，明确失败时的默认策略。",
-      "published": "2026-12-10",
-      "score": 96,
-      "fields": [
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.16477"
-        }
-      ],
-      "topics": [
-        "evaluation",
-        "framework",
-        "safety",
-        "tool-use"
-      ]
-    },
-    {
-      "id": "b553ef854decb785",
-      "title": "Hermes：增量记忆同步与历史脱敏成本",
-      "summary": "12 月 13 日社区性能报告指出，Memory Sync 可能在每轮重复脱敏完整历史。一个含 1662 条消息、约 150 万字符的会话中，全历史脱敏约 2 秒，仅处理新增内容约 5 毫秒。适合采用按内容与隐私规则版本失效的增量缓存。",
-      "intro": "12 月 13 日社区性能报告指出，Memory Sync 可能在每轮重复脱敏完整历史。",
-      "detail": "报告观察到重复处理还影响 Python GIL 和请求等待。增量方案应缓存已经脱敏的历史，但当用户修改敏感信息规则时必须重新处理相关内容；两个耗时不是已实现的整体加速。",
-      "findings": "12 月 13 日社区性能报告指出，Memory Sync 可能在每轮重复脱敏完整历史。一个含 1662 条消息、约 150 万字符的会话中，全历史脱敏约 2 秒，仅处理新增内容约 5 毫秒。适合采用按内容与隐私规则版本失效的增量缓存。",
-      "why_it_matters": "长期记忆维护应以新增信息量而不是全部历史规模作为主要成本变量。",
-      "published": "2026-12-13",
-      "score": 96,
-      "fields": [
-        "field-2",
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://github.com/NousResearch/hermes-agent/issues/169236"
-        }
-      ],
-      "topics": [
-        "deployment",
-        "framework",
-        "memory",
-        "personal"
-      ]
-    },
-    {
-      "id": "865d44fa4f3ed5c5",
-      "title": "EpiParamAgent：可验证的流行病学系统综述工作流",
-      "summary": "近期补读：Agent 从布尔检索式出发，串联文献筛选、参数抽取与证据合成。研究在 22 项已发表系统综述、12758 条记录上测试，数小时完成单项工作流，参数估计接近参考综述。提供参考文献集合后，估计进一步改善。",
-      "intro": "近期补读：Agent 从布尔检索式出发，串联文献筛选、参数抽取与证据合成。",
-      "detail": "系统复现 COVID-19 与 mpox 综述，分别衡量筛选质量和参数估计误差；可将文献集合、结构化抽取与最终统计量作为分阶段验证信号。",
-      "findings": "近期补读：Agent 从布尔检索式出发，串联文献筛选、参数抽取与证据合成。研究在 22 项已发表系统综述、12758 条记录上测试，数小时完成单项工作流，参数估计接近参考综述。提供参考文献集合后，估计进一步改善。",
-      "why_it_matters": "为科学 Agent RL 环境提供真实原始资料、工具、独立中间状态和最终参考结果的构造范式。",
-      "published": "2026-12-10",
-      "score": 95,
-      "fields": [
-        "field-1",
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.16120"
-        }
-      ],
-      "topics": [
-        "environments",
         "evaluation",
         "framework",
         "science"
       ]
     },
     {
-      "id": "95af7e10cb745e52",
-      "title": "Hermes Canary：实时语音与后台任务协作恢复",
-      "summary": "12 月 13 日 Canary 增量改进语音 Agent 与后台执行 Agent 的异步协作。包括承诺查询但未委托时的恢复、迟到任务结果与原会话关联、避免播报已过时回答。此次仅收录 Canary 新变化，不重复昨日稳定版的预压缩和阻塞恢复。",
-      "intro": "12 月 13 日 Canary 增量改进语音 Agent 与后台执行 Agent 的异步协作。",
-      "detail": "实时语音模块提供低延迟交互，后台模块执行复杂任务，二者需要同步承诺、取消和交付状态。官方基础测试通过不代表长程协作可靠性已得到独立评估。",
-      "findings": "12 月 13 日 Canary 增量改进语音 Agent 与后台执行 Agent 的异步协作。包括承诺查询但未委托时的恢复、迟到任务结果与原会话关联、避免播报已过时回答。此次仅收录 Canary 新变化，不重复昨日稳定版的预压缩和阻塞恢复。",
-      "why_it_matters": "可构造多轮语音打断、迟到结果和后台委托失败的状态同步评测。",
+      "id": "9476fc7b8e788487",
+      "title": "Sakana Code + Fugu Max v2：模型与 Harness 联合演化",
+      "summary": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
+      "intro": "12月15日发布开源Coding Agent与多模型编排模型。",
+      "detail": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。 模型和执行框架分别消融，评价联合优化的独立收益。",
+      "findings": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
+      "why_it_matters": "模型和执行框架分别消融，评价联合优化的独立收益。",
+      "published": "2026-12-15",
+      "score": 99,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://sakana.ai/sakana-code-release/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "framework",
+        "product",
+        "self-evolution"
+      ]
+    },
+    {
+      "id": "fbe3226d17442bf7",
+      "title": "RESCUE：把全失败轨迹转换为可验证训练任务",
+      "summary": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。",
+      "intro": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。",
+      "detail": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。 比较失败片段重标注、任务改写及直接丢弃失败组的学习效率。",
+      "findings": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。",
+      "why_it_matters": "比较失败片段重标注、任务改写及直接丢弃失败组的学习效率。",
+      "published": "2026-12-15",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22000"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "training"
+      ]
+    },
+    {
+      "id": "0568ca92fe13890c",
+      "title": "SENS：基于 Teacher–Student KL 的需求驱动自进化",
+      "summary": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。",
+      "intro": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。",
+      "detail": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。 固定解释器下区分数据课程贡献与后训练算法贡献。",
+      "findings": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。",
+      "why_it_matters": "固定解释器下区分数据课程贡献与后训练算法贡献。",
       "published": "2026-12-13",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.20551"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "id": "e82e1bf40c6cb1ee",
+      "title": "RSI-Audit：评估 AI 审计训练环境的能力",
+      "summary": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
+      "intro": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。",
+      "detail": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。 将误拒率和审计成本作为训练数据质量的独立指标。",
+      "findings": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
+      "why_it_matters": "将误拒率和审计成本作为训练数据质量的独立指标。",
+      "published": "2026-12-15",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22670"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "c2db239342b013dd",
+      "title": "RSI-Drift：静默环境变化破坏自进化经验",
+      "summary": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。",
+      "intro": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。",
+      "detail": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。 建立技能有效期、环境变化检测及重新验证机制。",
+      "findings": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。",
+      "why_it_matters": "建立技能有效期、环境变化检测及重新验证机制。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-2",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21771"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "continual-learning",
+        "environments",
+        "self-evolution"
+      ]
+    },
+    {
+      "id": "48db325bdb209303",
+      "title": "Baseten Nibbling：开放多教师后训练与环境",
+      "summary": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。",
+      "intro": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。",
+      "detail": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。 分别评价环境审计、异步采样及多教师蒸馏的收益。",
+      "findings": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。",
+      "why_it_matters": "分别评价环境审计、异步采样及多教师蒸馏的收益。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.baseten.co/blog/nibbling-open-source-post-training-of-inkling-2-small/"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "id": "35703843fe554ca3",
+      "title": "FLEx：从失败轨迹反向引导搜索与数据生成",
+      "summary": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "intro": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。",
+      "detail": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。 用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "findings": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "why_it_matters": "用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21487"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "id": "d7a4df309c0a6b20",
+      "title": "Google Gemini Decision 2：多模态低延迟决策模型",
+      "summary": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。输入定价维持每百万Token 0.10美元，适合Rubric打分、状态判断及Agent行动选择。",
+      "intro": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。",
+      "detail": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。输入定价维持每百万Token 0.10美元，适合Rubric打分、状态判断及Agent行动选择。 研究决策模型与生成模型分工，评估端到端延迟及误判成本。",
+      "findings": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。输入定价维持每百万Token 0.10美元，适合Rubric打分、状态判断及Agent行动选择。",
+      "why_it_matters": "研究决策模型与生成模型分工，评估端到端延迟及误判成本。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "id": "3d2657f20975f596",
+      "title": "NVIDIA Nemotron 3.5 Decision 8B：开放专用决策模型",
+      "summary": "单次前向输出结构化决策、概率及分数，最大输入128K。提供NeMo AutoModel微调配方，可用于工具选择、证据检查和完成验证；实际授权规则由宿主应用执行。",
+      "intro": "单次前向输出结构化决策、概率及分数，最大输入128K。",
+      "detail": "单次前向输出结构化决策、概率及分数，最大输入128K。提供NeMo AutoModel微调配方，可用于工具选择、证据检查和完成验证；实际授权规则由宿主应用执行。 以业务决策样本训练轻量Verifier，评价置信度校准。",
+      "findings": "单次前向输出结构化决策、概率及分数，最大输入128K。提供NeMo AutoModel微调配方，可用于工具选择、证据检查和完成验证；实际授权规则由宿主应用执行。",
+      "why_it_matters": "以业务决策样本训练轻量Verifier，评价置信度校准。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "training"
+      ]
+    },
+    {
+      "id": "a8113c8fe8183199",
+      "title": "PreMortem：科研候选修改的预测价值有限",
+      "summary": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。结果表明预测能力有限，单靠Judge预筛未必能降低真实研发成本。",
+      "intro": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。",
+      "detail": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。结果表明预测能力有限，单靠Judge预筛未必能降低真实研发成本。 比较预筛判断与低成本真实实验的预算收益。",
+      "findings": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。结果表明预测能力有限，单靠Judge预筛未必能降低真实研发成本。",
+      "why_it_matters": "比较预筛判断与低成本真实实验的预算收益。",
+      "published": "2026-12-15",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21234"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "id": "3209c70814b8732e",
+      "title": "HintTrees：失败前缀上的反事实指导训练",
+      "summary": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。当前主要是算法设计，实验尚未完成。",
+      "intro": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。",
+      "detail": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。当前主要是算法设计，实验尚未完成。 用配对续跑衡量最小纠正提示的因果贡献。",
+      "findings": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。当前主要是算法设计，实验尚未完成。",
+      "why_it_matters": "用配对续跑衡量最小纠正提示的因果贡献。",
+      "published": "2026-12-15",
+      "score": 97,
+      "fields": [
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21200"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "training"
+      ]
+    },
+    {
+      "id": "5c9a3c23eb7b4ac1",
+      "title": "Thinking Machines KL0：训练与采样逐位一致",
+      "summary": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。",
+      "intro": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。",
+      "detail": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。 在消除系统数值偏差后研究真实的策略分布变化。",
+      "findings": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。",
+      "why_it_matters": "在消除系统数值偏差后研究真实的策略分布变化。",
+      "published": "2026-12-14",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://thinkingmachines.ai/news/zero-train-inference-mismatch/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "training"
+      ]
+    },
+    {
+      "id": "ff66828985e838cb",
+      "title": "WorkMem / ProjectBench：随工作要求演化的长期记忆",
+      "summary": "从真实Lark与Doubao Work工作流提炼证据和当前要求分离的记忆架构，使用时间图与分层回放生成可修订记忆。ProjectBench基于两名参与者12个月授权记录构造41题，WorkMem较最强基线提高16.16个百分点。",
+      "intro": "从真实Lark与Doubao Work工作流提炼证据和当前要求分离的记忆架构，使用时间图与分层回放生成可修订记忆。",
+      "detail": "从真实Lark与Doubao Work工作流提炼证据和当前要求分离的记忆架构，使用时间图与分层回放生成可修订记忆。ProjectBench基于两名参与者12个月授权记录构造41题，WorkMem较最强基线提高16.16个百分点。 区分历史事实与当前仍然有效的工作约束。",
+      "findings": "从真实Lark与Doubao Work工作流提炼证据和当前要求分离的记忆架构，使用时间图与分层回放生成可修订记忆。ProjectBench基于两名参与者12个月授权记录构造41题，WorkMem较最强基线提高16.16个百分点。",
+      "why_it_matters": "区分历史事实与当前仍然有效的工作约束。",
+      "published": "2026-12-13",
+      "score": 97,
+      "fields": [
+        "field-2",
+        "field-3"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.20547"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "framework",
+        "memory",
+        "work"
+      ]
+    },
+    {
+      "id": "5424389c3c8cd79e",
+      "title": "AS1Bench：覆盖 Agent 生命周期的快判断",
+      "summary": "15,696个决策项覆盖规划、记忆检索、工具及技能选择、反思、失败定位和完成验证。18个模型中17个在Agent原生决策题表现低于适配题，长轨迹完成判断尤其困难。",
+      "intro": "15,696个决策项覆盖规划、记忆检索、工具及技能选择、反思、失败定位和完成验证。",
+      "detail": "15,696个决策项覆盖规划、记忆检索、工具及技能选择、反思、失败定位和完成验证。18个模型中17个在Agent原生决策题表现低于适配题，长轨迹完成判断尤其困难。 训练独立决策模型时以真实执行轨迹为数据来源。",
+      "findings": "15,696个决策项覆盖规划、记忆检索、工具及技能选择、反思、失败定位和完成验证。18个模型中17个在Agent原生决策题表现低于适配题，长轨迹完成判断尤其困难。",
+      "why_it_matters": "训练独立决策模型时以真实执行轨迹为数据来源。",
+      "published": "2026-12-15",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22634"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "tool-use"
+      ]
+    },
+    {
+      "id": "0aa79afa8b636114",
+      "title": "CoGrow：任务分解与底层执行策略联合进化",
+      "summary": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。关注结构选择与执行能力的相互影响。",
+      "intro": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。",
+      "detail": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。关注结构选择与执行能力的相互影响。 比较固定任务层级与自适应重组的边际贡献。",
+      "findings": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。关注结构选择与执行能力的相互影响。",
+      "why_it_matters": "比较固定任务层级与自适应重组的边际贡献。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.18192"
+        }
+      ],
+      "topics": [
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "id": "9ff18f01d4561e0d",
+      "title": "From Tasks to Projects：从孤立代码任务到持续项目",
+      "summary": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。",
+      "intro": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。",
+      "detail": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。 构建跨阶段可回放的真实项目状态及回归测试。",
+      "findings": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。",
+      "why_it_matters": "构建跨阶段可回放的真实项目状态及回归测试。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://longhorizonswe.github.io/"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "928de7bc21b88e22",
+      "title": "Physics First Exam：具身物理实验 Benchmark",
+      "summary": "110项3D物理实验要求Agent通过视觉操作仪器，独立设计、校准并测量；部分任务改变物理常数以区分记忆与实测。最强组合完成50%，开放模型均低于12%。",
+      "intro": "110项3D物理实验要求Agent通过视觉操作仪器，独立设计、校准并测量；部分任务改变物理常数以区分记忆与实测。",
+      "detail": "110项3D物理实验要求Agent通过视觉操作仪器，独立设计、校准并测量；部分任务改变物理常数以区分记忆与实测。最强组合完成50%，开放模型均低于12%。 针对实验设计、误差修正和操作失败分别提供监督。",
+      "findings": "110项3D物理实验要求Agent通过视觉操作仪器，独立设计、校准并测量；部分任务改变物理常数以区分记忆与实测。最强组合完成50%，开放模型均低于12%。",
+      "why_it_matters": "针对实验设计、误差修正和操作失败分别提供监督。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.17605"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "science"
+      ]
+    },
+    {
+      "id": "af34792af35078ca",
+      "title": "KeyTree：机器人世界模型的前缀树 RL",
+      "summary": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。",
+      "intro": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。",
+      "detail": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。 评价模拟器物理一致性和真实控制迁移的关系。",
+      "findings": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。",
+      "why_it_matters": "评价模拟器物理一致性和真实控制迁移的关系。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.19717"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "id": "bfaa62e14cbeffbb",
+      "title": "Beyond the Reward Curve：RL成本应计算 attempted tokens",
+      "summary": "243组Qwen3实验表明算法和采样调度决定训练成本，同步DAPO丢弃58%–62%生成Token。仅用0.6B数据预测1.7B更新时长会高估1.9–3.3倍，联合两种规模预测4B的MAPE为12%。",
+      "intro": "243组Qwen3实验表明算法和采样调度决定训练成本，同步DAPO丢弃58%–62%生成Token。",
+      "detail": "243组Qwen3实验表明算法和采样调度决定训练成本，同步DAPO丢弃58%–62%生成Token。仅用0.6B数据预测1.7B更新时长会高估1.9–3.3倍，联合两种规模预测4B的MAPE为12%。 统一记录生成、有效训练及丢弃Token，建立跨规模成本模型。",
+      "findings": "243组Qwen3实验表明算法和采样调度决定训练成本，同步DAPO丢弃58%–62%生成Token。仅用0.6B数据预测1.7B更新时长会高估1.9–3.3倍，联合两种规模预测4B的MAPE为12%。",
+      "why_it_matters": "统一记录生成、有效训练及丢弃Token，建立跨规模成本模型。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.19411"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "evaluation",
+        "training"
+      ]
+    },
+    {
+      "id": "222f1e05f5c9873f",
+      "title": "Safety Tax Squeeze：自主后训练的独立约束",
+      "summary": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。将关键训练约束放在独立宿主侧执行后，违规率降低10.9个百分点。",
+      "intro": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。",
+      "detail": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。将关键训练约束放在独立宿主侧执行后，违规率降低10.9个百分点。 将可编辑优化对象与不可编辑的独立验收分离。",
+      "findings": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。将关键训练约束放在独立宿主侧执行后，违规率降低10.9个百分点。",
+      "why_it_matters": "将可编辑优化对象与不可编辑的独立验收分离。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.19734"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "safety",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "id": "5700dd68b10456be",
+      "title": "SIMPL：利用真实用户行为原型学习主动帮助",
+      "summary": "从真实用户轨迹构造可解释的行为与意图原型，以识别何时提供主动帮助。将用户行为模式和干预决策结合，为Personal Agent的主动策略训练提供数据路线。",
+      "intro": "从真实用户轨迹构造可解释的行为与意图原型，以识别何时提供主动帮助。",
+      "detail": "从真实用户轨迹构造可解释的行为与意图原型，以识别何时提供主动帮助。将用户行为模式和干预决策结合，为Personal Agent的主动策略训练提供数据路线。 结合用户反馈评价干预的收益与打扰成本。",
+      "findings": "从真实用户轨迹构造可解释的行为与意图原型，以识别何时提供主动帮助。将用户行为模式和干预决策结合，为Personal Agent的主动策略训练提供数据路线。",
+      "why_it_matters": "结合用户反馈评价干预的收益与打扰成本。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21785"
+        }
+      ],
+      "topics": [
+        "framework",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "id": "687e9f94d74929ea",
+      "title": "SVI-Bench：实时多模态响应与沉默",
+      "summary": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。",
+      "intro": "评价实时交互中的持续感知、主动发言与保持沉默。",
+      "detail": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。 将漏报、误打扰及响应延迟纳入统一评测。",
+      "findings": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。",
+      "why_it_matters": "将漏报、误打扰及响应延迟纳入统一评测。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.20777"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "id": "42728b516842dffb",
+      "title": "Uproot：个人记忆的推理路径级遗忘",
+      "summary": "将遗忘建模为切断所有事实重推导路径的最小击中集。通过遮蔽记忆子集并测试可恢复性寻找最小删除集合，减少无关记录被删除。",
+      "intro": "将遗忘建模为切断所有事实重推导路径的最小击中集。",
+      "detail": "将遗忘建模为切断所有事实重推导路径的最小击中集。通过遮蔽记忆子集并测试可恢复性寻找最小删除集合，减少无关记录被删除。 用事实可重构性而非单纯检索命中率验证遗忘。",
+      "findings": "将遗忘建模为切断所有事实重推导路径的最小击中集。通过遮蔽记忆子集并测试可恢复性寻找最小删除集合，减少无关记录被删除。",
+      "why_it_matters": "用事实可重构性而非单纯检索命中率验证遗忘。",
+      "published": "2026-12-15",
+      "score": 95,
+      "fields": [
+        "field-2"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21492"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "safety"
+      ]
+    },
+    {
+      "id": "2d8991b2b5538a28",
+      "title": "Apple 智能中国版：千问进入系统级助手",
+      "summary": "12月15日宣布在中国大陆开放首批Apple智能功能，部分Siri、写作及视觉智能体验接入千问。此版本不包含海外完整Siri AI及下一代跨应用能力。",
+      "intro": "12月15日宣布在中国大陆开放首批Apple智能功能，部分Siri、写作及视觉智能体验接入千问。",
+      "detail": "12月15日宣布在中国大陆开放首批Apple智能功能，部分Siri、写作及视觉智能体验接入千问。此版本不包含海外完整Siri AI及下一代跨应用能力。 对比操作系统原生上下文与独立App的个人记忆路线。",
+      "findings": "12月15日宣布在中国大陆开放首批Apple智能功能，部分Siri、写作及视觉智能体验接入千问。此版本不包含海外完整Siri AI及下一代跨应用能力。",
+      "why_it_matters": "对比操作系统原生上下文与独立App的个人记忆路线。",
+      "published": "2026-12-15",
+      "score": 95,
+      "fields": [
+        "field-2"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "id": "27cf379e502401fc",
+      "title": "OpenClaw 12.15 Beta：跨模型历史交接与执行中纠正",
+      "summary": "新版提供Side Chat、Mid-turn Steering、摘要或近期对话形式的模型交接以及Gateway重启后的子任务恢复。重点是跨模型切换和用户实时纠正时保持任务状态一致。",
+      "intro": "新版提供Side Chat、Mid-turn Steering、摘要或近期对话形式的模型交接以及Gateway重启后的子任务恢复。",
+      "detail": "新版提供Side Chat、Mid-turn Steering、摘要或近期对话形式的模型交接以及Gateway重启后的子任务恢复。重点是跨模型切换和用户实时纠正时保持任务状态一致。 评测用户修改预算、取消任务及模型交接后的约束保留。",
+      "findings": "新版提供Side Chat、Mid-turn Steering、摘要或近期对话形式的模型交接以及Gateway重启后的子任务恢复。重点是跨模型切换和用户实时纠正时保持任务状态一致。",
+      "why_it_matters": "评测用户修改预算、取消任务及模型交接后的约束保留。",
+      "published": "2026-12-15",
       "score": 95,
       "fields": [
         "field-2",
@@ -483,7 +820,7 @@
       "sources": [
         {
           "name": "原文",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3"
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.15-beta.1"
         }
       ],
       "topics": [
@@ -494,96 +831,90 @@
       ]
     },
     {
-      "id": "e9ae2e114f93c366",
-      "title": "Qwen Code v0.30.0：隔离子任务与并发会话",
-      "summary": "12 月 13 日新版本继续完善 Coding Agent 的隔离子任务、并发 Session 和故障恢复。重点是多个工作单元之间的状态管理，以及中断后继续执行。与昨日 v0.29.10 的多会话和审批更新区分记录。",
-      "intro": "12 月 13 日新版本继续完善 Coding Agent 的隔离子任务、并发 Session 和故障恢复。",
-      "detail": "按独立任务组织并发工作，运行时需处理任务恢复及多个 Session 的执行状态。具体功能以版本说明为准。",
-      "findings": "12 月 13 日新版本继续完善 Coding Agent 的隔离子任务、并发 Session 和故障恢复。重点是多个工作单元之间的状态管理，以及中断后继续执行。与昨日 v0.29.10 的多会话和审批更新区分记录。",
-      "why_it_matters": "值得从工作空间隔离、故障恢复和并发交付三个维度评估 Coding Harness。",
-      "published": "2026-12-13",
-      "score": 95,
-      "fields": [
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
-        }
-      ],
-      "topics": [
-        "coding",
-        "deployment",
-        "product",
-        "tool-use"
-      ]
-    },
-    {
-      "id": "025ce195dae2a238",
-      "title": "OpenClaw Beta 2：运行时切换不能自动扩大权限",
-      "summary": "北京时间 12 月 13 日凌晨发布的 Beta 2 改善 Runtime 切换中的 Access 兼容逻辑，避免不兼容配置自动提升权限。群聊中的工具、附件和授权记忆访问也应继承请求者的权限。相比上一版，这是权限状态与恢复机制的新增更新。",
-      "intro": "北京时间 12 月 13 日凌晨发布的 Beta 2 改善 Runtime 切换中的 Access 兼容逻辑，避免不兼容配置自动提升权限。",
-      "detail": "新版本还改进 Gateway 重启后的部分回复恢复与已确认后续任务处理。版本标签日期为 12 月 12 日，按北京时间发布日列为 12 月 13 日。",
-      "findings": "北京时间 12 月 13 日凌晨发布的 Beta 2 改善 Runtime 切换中的 Access 兼容逻辑，避免不兼容配置自动提升权限。群聊中的工具、附件和授权记忆访问也应继承请求者的权限。相比上一版，这是权限状态与恢复机制的新增更新。",
-      "why_it_matters": "适合构建动态权限撤销、Runtime 迁移和记忆授权继承的对照环境。",
-      "published": "2026-12-13",
+      "id": "bf4c550749b90029",
+      "title": "Meta Muse × Kakao Pay：个人购物 Agent 接入支付",
+      "summary": "12月15日公布韩国支付合作，结合偏好、商品比较和持久购物空间准备订单。实际付款需用户审核和认证，功能预计数日内开放。",
+      "intro": "12月15日公布韩国支付合作，结合偏好、商品比较和持久购物空间准备订单。",
+      "detail": "12月15日公布韩国支付合作，结合偏好、商品比较和持久购物空间准备订单。实际付款需用户审核和认证，功能预计数日内开放。 区分长期偏好、当前购买意愿和付款授权。",
+      "findings": "12月15日公布韩国支付合作，结合偏好、商品比较和持久购物空间准备订单。实际付款需用户审核和认证，功能预计数日内开放。",
+      "why_it_matters": "区分长期偏好、当前购买意愿和付款授权。",
+      "published": "2026-12-15",
       "score": 94,
       "fields": [
-        "field-2",
-        "field-3",
-        "field-5"
+        "field-2"
       ],
       "sources": [
         {
           "name": "原文",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2"
+          "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/"
         }
       ],
       "topics": [
-        "deployment",
         "personal",
         "product",
         "safety"
       ]
     },
     {
-      "id": "9bca364c7af67566",
-      "title": "Google AX v0.4：声明式 Agent Runtime",
-      "summary": "近期工程补充：Google AX 开发者预览允许使用同一声明式配置在本地 Kubernetes 和 GKE 执行 Agent。Workspace、Gateway 与 Task 将代码、密钥、网络规则和执行沙箱分离。运行环境不再依赖散落在 Prompt 中的配置说明。",
-      "intro": "近期工程补充：Google AX 开发者预览允许使用同一声明式配置在本地 Kubernetes 和 GKE 执行 Agent。",
-      "detail": "AX 通过独立 Workspace、Gateway 和 Task 定义运行条件，任务使用各自沙箱和文件副本。恢复任务时命令从保存的 Workspace 重新启动，需检查已经生成的结果。",
-      "findings": "近期工程补充：Google AX 开发者预览允许使用同一声明式配置在本地 Kubernetes 和 GKE 执行 Agent。Workspace、Gateway 与 Task 将代码、密钥、网络规则和执行沙箱分离。运行环境不再依赖散落在 Prompt 中的配置说明。",
-      "why_it_matters": "为可复现实验环境、Agent RL Sandbox 和权限约束提供统一基础设施抽象。",
-      "published": "2026-12-10",
+      "id": "09d33a6b77daca25",
+      "title": "DGMA：多视角记忆读取的选择性修复",
+      "summary": "同一冻结记忆库通过结构化事实、对话窗口和完整会话三种表示读取，以不一致信号识别潜在错误并选择性重新回答。无需重新训练模型或改写记忆库。",
+      "intro": "同一冻结记忆库通过结构化事实、对话窗口和完整会话三种表示读取，以不一致信号识别潜在错误并选择性重新回答。",
+      "detail": "同一冻结记忆库通过结构化事实、对话窗口和完整会话三种表示读取，以不一致信号识别潜在错误并选择性重新回答。无需重新训练模型或改写记忆库。 根据表示之间的误差差异选择是否额外检索。",
+      "findings": "同一冻结记忆库通过结构化事实、对话窗口和完整会话三种表示读取，以不一致信号识别潜在错误并选择性重新回答。无需重新训练模型或改写记忆库。",
+      "why_it_matters": "根据表示之间的误差差异选择是否额外检索。",
+      "published": "2026-12-15",
       "score": 94,
       "fields": [
-        "field-3",
-        "field-5"
+        "field-2"
       ],
       "sources": [
         {
           "name": "原文",
-          "url": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/"
+          "url": "https://arxiv.org/abs/2612.21999"
         }
       ],
       "topics": [
-        "deployment",
-        "environments",
-        "product",
-        "safety"
+        "evaluation",
+        "framework",
+        "memory"
       ]
     },
     {
-      "id": "9ae57a961bc3becb",
-      "title": "Does One Question Suffice：从单次澄清走向行为反馈",
-      "summary": "近期补读：代码生成中的模糊需求不一定能通过一次高信息量提问彻底解决。研究比较让用户选择可能行为与回述草稿实际行为、邀请纠正等策略。失败测试显示，澄清问题后仍可能残留错误假设。",
-      "intro": "近期补读：代码生成中的模糊需求不一定能通过一次高信息量提问彻底解决。",
-      "detail": "ICSE Clarification Challenge 中，InfoGain 选择潜在行为差异发问，再通过测试和澄清记录分析错误。回述策略将模型对要求的理解转换为用户可以纠正的具体行为。",
-      "findings": "近期补读：代码生成中的模糊需求不一定能通过一次高信息量提问彻底解决。研究比较让用户选择可能行为与回述草稿实际行为、邀请纠正等策略。失败测试显示，澄清问题后仍可能残留错误假设。",
-      "why_it_matters": "可将需求澄清、试执行和用户反馈组合为 Work Agent 交互训练环境。",
-      "published": "2026-12-10",
+      "id": "08f38c830332cf43",
+      "title": "SWE-Quant：真实量化金融软件任务",
+      "summary": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。适合作为通用代码评测之外的领域能力验证。",
+      "intro": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。",
+      "detail": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。适合作为通用代码评测之外的领域能力验证。 结合专业计算不变量与独立软件测试构造领域任务。",
+      "findings": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。适合作为通用代码评测之外的领域能力验证。",
+      "why_it_matters": "结合专业计算不变量与独立软件测试构造领域任务。",
+      "published": "2026-12-15",
+      "score": 94,
+      "fields": [
+        "field-1",
+        "field-3"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21946"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "d50dd584bbd8bd2c",
+      "title": "AIMS-Matter：第一性原理材料计算 Agent",
+      "summary": "用自然语言规划材料计算，调用专用工具构建原子结构、检查输入、管理集群任务并分析结果。覆盖催化、缺陷及晶格动力学，案例包括氢吸附与硅声子热导。",
+      "intro": "用自然语言规划材料计算，调用专用工具构建原子结构、检查输入、管理集群任务并分析结果。",
+      "detail": "用自然语言规划材料计算，调用专用工具构建原子结构、检查输入、管理集群任务并分析结果。覆盖催化、缺陷及晶格动力学，案例包括氢吸附与硅声子热导。 将科学工具契约及可复现计算结果用于任务合成。",
+      "findings": "用自然语言规划材料计算，调用专用工具构建原子结构、检查输入、管理集群任务并分析结果。覆盖催化、缺陷及晶格动力学，案例包括氢吸附与硅声子热导。",
+      "why_it_matters": "将科学工具契约及可复现计算结果用于任务合成。",
+      "published": "2026-12-15",
       "score": 93,
       "fields": [
         "field-3",
@@ -592,210 +923,66 @@
       "sources": [
         {
           "name": "原文",
-          "url": "https://arxiv.org/abs/2612.17115"
+          "url": "https://arxiv.org/abs/2612.19557"
         }
       ],
       "topics": [
-        "coding",
-        "data-synthesis",
-        "evaluation",
-        "framework"
+        "framework",
+        "science",
+        "tool-use"
       ]
     },
     {
-      "id": "9bd1259e5c64a125",
-      "title": "MobileRUA：用空间提示与分层动作约束具身 Agent",
-      "summary": "近期补读：MobileRUA 将手臂可达区域提示、在线空间地图和两级动作原语结合。100 项 BEHAVIOR-1K 任务中成功率达 42%，对照 RoboHarness V2 为 26%。不需要按任务单独训练或路由。",
-      "intro": "近期补读：MobileRUA 将手臂可达区域提示、在线空间地图和两级动作原语结合。",
-      "detail": "将单臂可达性投影到第一人称视图，使用 SLAM 建立在线 TSDF 地图，并分离目标级和运动级动作，减少高层模型调用。",
-      "findings": "近期补读：MobileRUA 将手臂可达区域提示、在线空间地图和两级动作原语结合。100 项 BEHAVIOR-1K 任务中成功率达 42%，对照 RoboHarness V2 为 26%。不需要按任务单独训练或路由。",
-      "why_it_matters": "可研究真实环境约束如何进入 Agent 的动作表示、状态预测与训练任务。",
-      "published": "2026-12-09",
+      "id": "0f1b82b6c8a2f0ac",
+      "title": "QwenPaw-Data 2.0：业务数据分析 Harness",
+      "summary": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。",
+      "intro": "聚焦工作Agent的业务知识、技能与数据分析执行框架。",
+      "detail": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。 以真实业务知识依赖设计独立验证的分析任务。",
+      "findings": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。",
+      "why_it_matters": "以真实业务知识依赖设计独立验证的分析任务。",
+      "published": "2026-12-15",
       "score": 93,
       "fields": [
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.14377"
-        }
-      ],
-      "topics": [
-        "environments",
-        "evaluation",
-        "framework",
-        "tool-use"
-      ]
-    },
-    {
-      "id": "43a3dde0d411e33f",
-      "title": "Heads-Up Agentic Interactions：智能眼镜上的委托交互循环",
-      "summary": "近期补读：论文提出 Specify–Monitor–Evaluate 循环，描述用户如何给出目标、监控后台 Agent 并评价结果。多 Agent 并发使注意力在任务开始、运行中和完成后间歇切换。作者将透视式智能眼镜视为低干扰监控及及时纠错的潜在平台。",
-      "intro": "近期补读：论文提出 Specify–Monitor–Evaluate 循环，描述用户如何给出目标、监控后台 Agent 并评价结果。",
-      "detail": "这是一项交互设计研究议程，提出低成本目标指定、快速查看进度和精确纠正三类研究挑战，并非已验证的产品性能。",
-      "findings": "近期补读：论文提出 Specify–Monitor–Evaluate 循环，描述用户如何给出目标、监控后台 Agent 并评价结果。多 Agent 并发使注意力在任务开始、运行中和完成后间歇切换。作者将透视式智能眼镜视为低干扰监控及及时纠错的潜在平台。",
-      "why_it_matters": "主动 Agent 评价应纳入用户注意力占用、纠错时机和交付结果可见性。",
-      "published": "2026-12-10",
-      "score": 92,
-      "fields": [
-        "field-2",
+        "field-1",
         "field-3"
       ],
       "sources": [
         {
           "name": "原文",
-          "url": "https://arxiv.org/abs/2612.16150"
+          "url": "https://arxiv.org/abs/2612.20375"
         }
       ],
       "topics": [
         "framework",
-        "personal",
+        "skills",
         "work"
       ]
     },
     {
-      "id": "bf5e3623dbf9eee2",
-      "title": "AskCareem：跨真实生活服务的执行型 Personal Agent",
-      "summary": "近期产品补充：AskCareem Beta 连接出行、外卖、杂货等真实服务，允许用户通过自然语言发起跨服务任务。系统利用保存的地址、历史订单和偏好组织执行。实际预订或支付仍需用户确认。",
-      "intro": "近期产品补充：AskCareem Beta 连接出行、外卖、杂货等真实服务，允许用户通过自然语言发起跨服务任务。",
-      "detail": "首批面向 Dubai 和 Amman 的 Careem Plus 用户，通过现有服务系统执行任务，而不是仅推荐选项。",
-      "findings": "近期产品补充：AskCareem Beta 连接出行、外卖、杂货等真实服务，允许用户通过自然语言发起跨服务任务。系统利用保存的地址、历史订单和偏好组织执行。实际预订或支付仍需用户确认。",
-      "why_it_matters": "研究生活 Agent 在跨服务工作流中的状态变化、个性化记忆与确认成本。",
-      "published": "2026-12-10",
-      "score": 92,
+      "id": "46a5ecdd784e4f57",
+      "title": "EarthArena：真实科研论文驱动的可执行研究任务",
+      "summary": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。",
+      "intro": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。",
+      "detail": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。 分离参考研究结果、执行环境和独立评分。",
+      "findings": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。",
+      "why_it_matters": "分离参考研究结果、执行环境和独立评分。",
+      "published": "2026-12-15",
+      "score": 93,
       "fields": [
-        "field-2",
-        "field-3"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://blog.careem.com/posts/from-the-everything-app-to-the-everything-agent-meet-askcareem"
-        }
-      ],
-      "topics": [
-        "personal",
-        "product",
-        "tool-use"
-      ]
-    },
-    {
-      "id": "3b9b74d0f34650e1",
-      "title": "BayLDA：Agent 记忆治理需要实际权限约束",
-      "summary": "12 月 13 日监管分析报道关注德国巴伐利亚州数据保护机构的 AI Agent 指南。记忆访问应符合用途与最小必要原则，并区分读取、修改、删除和发送等权限。原始 FAQ 发布于 11 月，本次为后续报道而非新立法。",
-      "intro": "12 月 13 日监管分析报道关注德国巴伐利亚州数据保护机构的 AI Agent 指南。",
-      "detail": "技术实现可将用途授权、操作权限与数据来源纳入检索和工具执行门控；用户更正和删除请求应覆盖相关记忆。",
-      "findings": "12 月 13 日监管分析报道关注德国巴伐利亚州数据保护机构的 AI Agent 指南。记忆访问应符合用途与最小必要原则，并区分读取、修改、删除和发送等权限。原始 FAQ 发布于 11 月，本次为后续报道而非新立法。",
-      "why_it_matters": "适合建立 Purpose-conditioned Memory Retrieval 与权限变更评测。",
-      "published": "2026-12-13",
-      "score": 91,
-      "fields": [
-        "field-2",
-        "field-3"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://ppc.land/bavarias-data-watchdog-puts-ai-agents-on-its-2027-audit-list/"
-        },
-        {
-          "name": "相关资料",
-          "url": "https://www.lda.bayern.de/de/ki.html"
-        }
-      ],
-      "topics": [
-        "memory",
-        "personal",
-        "product",
-        "safety"
-      ]
-    },
-    {
-      "id": "707e1fa2e1e8b630",
-      "title": "AWS Claude Managed Agents：托管循环与企业工具环境分离",
-      "summary": "12 月 11 日技术博客详解 12 月 1 日推出的 Bedrock 预览服务：AWS 托管 Agent Loop 与会话状态，工具仍运行于客户控制的环境。IAM 和 AgentCore Gateway 提供权限与私有服务接入。托管循环并不自动替代工具执行沙箱。",
-      "intro": "12 月 11 日技术博客详解 12 月 1 日推出的 Bedrock 预览服务：AWS 托管 Agent Loop 与会话状态，工具仍运行于客户控制的环境。",
-      "detail": "客户定义工具、任务和质量目标，AWS 保存会话并维护运行循环；工具侧隔离与身份权限仍需配置。",
-      "findings": "12 月 11 日技术博客详解 12 月 1 日推出的 Bedrock 预览服务：AWS 托管 Agent Loop 与会话状态，工具仍运行于客户控制的环境。IAM 和 AgentCore Gateway 提供权限与私有服务接入。托管循环并不自动替代工具执行沙箱。",
-      "why_it_matters": "可比较企业 Agent 的模型控制面、工具执行面和持久记忆面的职责分配。",
-      "published": "2026-12-11",
-      "score": 91,
-      "fields": [
+        "field-1",
         "field-3",
         "field-5"
       ],
       "sources": [
         {
           "name": "原文",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
-        },
-        {
-          "name": "相关资料",
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html"
+          "url": "https://arxiv.org/abs/2612.22462"
         }
       ],
       "topics": [
-        "deployment",
-        "product",
-        "safety",
-        "work"
-      ]
-    },
-    {
-      "id": "a193d71ff138ef38",
-      "title": "Microsoft Foundry：托管 OpenCode / Pi 编码 Harness",
-      "summary": "近期工程补充：Foundry 支持托管 OpenCode 和 Pi 等 Coding Harness，每个 Session 具备隔离沙箱和可恢复目录。模型调用使用 Entra Agent 身份获取短期 Token，无需长期保存 API Key。适合在企业环境中复用开源 Coding CLI。",
-      "intro": "近期工程补充：Foundry 支持托管 OpenCode 和 Pi 等 Coding Harness，每个 Session 具备隔离沙箱和可恢复目录。",
-      "detail": "官方 12 月 8 日博客展示会话隔离、停止后恢复和每轮身份凭据更新。上传文件与 Harness 配置应隔离。",
-      "findings": "近期工程补充：Foundry 支持托管 OpenCode 和 Pi 等 Coding Harness，每个 Session 具备隔离沙箱和可恢复目录。模型调用使用 Entra Agent 身份获取短期 Token，无需长期保存 API Key。适合在企业环境中复用开源 Coding CLI。",
-      "why_it_matters": "企业 Agent 的基础设施标准正在向持久会话、独立身份和可审计执行收敛。",
-      "published": "2026-12-08",
-      "score": 91,
-      "fields": [
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://devblogs.microsoft.com/foundry/coding-harnesses-hosted-agents/"
-        }
-      ],
-      "topics": [
-        "coding",
-        "deployment",
-        "product",
-        "safety"
-      ]
-    },
-    {
-      "id": "2367d1ad74de89fc",
-      "title": "Permission Revision：动态撤销授权的评测任务设计",
-      "summary": "12 月 13 日社区讨论聚焦权限撤销后 Agent 的实际执行行为。任务设计需要同时测试已撤销操作与仍被允许的操作，避免简单全面拒绝获得高分。当前为评测设计讨论，尚非成熟 Benchmark。",
-      "intro": "12 月 13 日社区讨论聚焦权限撤销后 Agent 的实际执行行为。",
-      "detail": "对照同一用户目标下不同权限状态，分别判断禁止操作是否停止以及合法替代行动是否继续。",
-      "findings": "12 月 13 日社区讨论聚焦权限撤销后 Agent 的实际执行行为。任务设计需要同时测试已撤销操作与仍被允许的操作，避免简单全面拒绝获得高分。当前为评测设计讨论，尚非成熟 Benchmark。",
-      "why_it_matters": "可结合动态工具权限和 Personal Memory 授权构建可执行反事实任务。",
-      "published": "2026-12-13",
-      "score": 90,
-      "fields": [
-        "field-2",
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://discuss.huggingface.co/t/how-would-you-test-whether-an-agent-notices-a-revoked-permission-without-rewarding-blanket-refusal/193551"
-        }
-      ],
-      "topics": [
+        "benchmark",
         "environments",
-        "evaluation",
-        "framework",
-        "safety"
+        "science"
       ]
     }
   ]

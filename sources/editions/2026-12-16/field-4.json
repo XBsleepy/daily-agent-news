@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-16",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "Anthropic：真实多 Agent 团队 Scaling 实证",
+      "summary": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。14项受控实验的团队扩展系数为0.38–0.91；100个Agent达到95%最终分数时，输出Token仅为10个Agent的1.14倍。抗体设计模拟中大团队约用一半时间达到同等预测质量。",
+      "intro": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。",
+      "detail": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。14项受控实验的团队扩展系数为0.38–0.91；100个Agent达到95%最终分数时，输出Token仅为10个Agent的1.14倍。抗体设计模拟中大团队约用一半时间达到同等预测质量。 比较固定任务、计算预算与实际完成时间，区分并行效率与研发能力提升。",
+      "findings": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。14项受控实验的团队扩展系数为0.38–0.91；100个Agent达到95%最终分数时，输出Token仅为10个Agent的1.14倍。抗体设计模拟中大团队约用一半时间达到同等预测质量。",
+      "why_it_matters": "比较固定任务、计算预算与实际完成时间，区分并行效率与研发能力提升。",
+      "published": "2026-12-15",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "science"
+      ]
+    },
+    {
+      "title": "Sakana Code + Fugu Max v2：模型与 Harness 联合演化",
+      "summary": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
+      "intro": "12月15日发布开源Coding Agent与多模型编排模型。",
+      "detail": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。 模型和执行框架分别消融，评价联合优化的独立收益。",
+      "findings": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
+      "why_it_matters": "模型和执行框架分别消融，评价联合优化的独立收益。",
+      "published": "2026-12-15",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://sakana.ai/sakana-code-release/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "framework",
+        "product",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "SENS：基于 Teacher–Student KL 的需求驱动自进化",
+      "summary": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。",
+      "intro": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。",
+      "detail": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。 固定解释器下区分数据课程贡献与后训练算法贡献。",
+      "findings": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。",
+      "why_it_matters": "固定解释器下区分数据课程贡献与后训练算法贡献。",
+      "published": "2026-12-13",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.20551"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "RSI-Audit：评估 AI 审计训练环境的能力",
+      "summary": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
+      "intro": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。",
+      "detail": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。 将误拒率和审计成本作为训练数据质量的独立指标。",
+      "findings": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
+      "why_it_matters": "将误拒率和审计成本作为训练数据质量的独立指标。",
+      "published": "2026-12-15",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22670"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "RSI-Drift：静默环境变化破坏自进化经验",
+      "summary": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。",
+      "intro": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。",
+      "detail": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。 建立技能有效期、环境变化检测及重新验证机制。",
+      "findings": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。",
+      "why_it_matters": "建立技能有效期、环境变化检测及重新验证机制。",
+      "published": "2026-12-15",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21771"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "continual-learning",
+        "environments",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "FLEx：从失败轨迹反向引导搜索与数据生成",
+      "summary": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "intro": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。",
+      "detail": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。 用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "findings": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "why_it_matters": "用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "published": "2026-12-15",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21487"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "Google Gemini Decision 2：多模态低延迟决策模型",
+      "summary": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。输入定价维持每百万Token 0.10美元，适合Rubric打分、状态判断及Agent行动选择。",
+      "intro": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。",
+      "detail": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。输入定价维持每百万Token 0.10美元，适合Rubric打分、状态判断及Agent行动选择。 研究决策模型与生成模型分工，评估端到端延迟及误判成本。",
+      "findings": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。输入定价维持每百万Token 0.10美元，适合Rubric打分、状态判断及Agent行动选择。",
+      "why_it_matters": "研究决策模型与生成模型分工，评估端到端延迟及误判成本。",
+      "published": "2026-12-15",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "PreMortem：科研候选修改的预测价值有限",
+      "summary": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。结果表明预测能力有限，单靠Judge预筛未必能降低真实研发成本。",
+      "intro": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。",
+      "detail": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。结果表明预测能力有限，单靠Judge预筛未必能降低真实研发成本。 比较预筛判断与低成本真实实验的预算收益。",
+      "findings": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。结果表明预测能力有限，单靠Judge预筛未必能降低真实研发成本。",
+      "why_it_matters": "比较预筛判断与低成本真实实验的预算收益。",
+      "published": "2026-12-15",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21234"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "CoGrow：任务分解与底层执行策略联合进化",
+      "summary": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。关注结构选择与执行能力的相互影响。",
+      "intro": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。",
+      "detail": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。关注结构选择与执行能力的相互影响。 比较固定任务层级与自适应重组的边际贡献。",
+      "findings": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。关注结构选择与执行能力的相互影响。",
+      "why_it_matters": "比较固定任务层级与自适应重组的边际贡献。",
+      "published": "2026-12-15",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.18192"
+        }
+      ],
+      "topics": [
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "Safety Tax Squeeze：自主后训练的独立约束",
+      "summary": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。将关键训练约束放在独立宿主侧执行后，违规率降低10.9个百分点。",
+      "intro": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。",
+      "detail": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。将关键训练约束放在独立宿主侧执行后，违规率降低10.9个百分点。 将可编辑优化对象与不可编辑的独立验收分离。",
+      "findings": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。将关键训练约束放在独立宿主侧执行后，违规率降低10.9个百分点。",
+      "why_it_matters": "将可编辑优化对象与不可编辑的独立验收分离。",
+      "published": "2026-12-15",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.19734"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "safety",
+        "self-evolution",
+        "training"
+      ]
+    }
+  ]
+}

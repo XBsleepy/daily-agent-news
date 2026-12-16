@@ -1,0 +1,989 @@
+{
+  "schema_version": 1,
+  "demo": false,
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T08:33:59+08:00",
+  "fields": [
+    {
+      "id": "field-1",
+      "name": "模型训练与数据"
+    },
+    {
+      "id": "field-2",
+      "name": "Personal Agent"
+    },
+    {
+      "id": "field-3",
+      "name": "Code / Work / Life Agent"
+    },
+    {
+      "id": "field-4",
+      "name": "RSI / AI4AI / 自进化"
+    },
+    {
+      "id": "field-5",
+      "name": "Agent / 后训练"
+    }
+  ],
+  "topic_groups": [
+    {
+      "id": "research",
+      "name": "研究主题"
+    },
+    {
+      "id": "scenario",
+      "name": "应用场景"
+    },
+    {
+      "id": "format",
+      "name": "信息类型"
+    }
+  ],
+  "topics": [
+    {
+      "id": "memory",
+      "name": "长期记忆",
+      "group": "research"
+    },
+    {
+      "id": "skills",
+      "name": "技能学习",
+      "group": "research"
+    },
+    {
+      "id": "self-evolution",
+      "name": "自我进化",
+      "group": "research"
+    },
+    {
+      "id": "continual-learning",
+      "name": "持续学习",
+      "group": "research"
+    },
+    {
+      "id": "tool-use",
+      "name": "工具使用",
+      "group": "research"
+    },
+    {
+      "id": "training",
+      "name": "训练与蒸馏",
+      "group": "research"
+    },
+    {
+      "id": "data-synthesis",
+      "name": "数据合成",
+      "group": "research"
+    },
+    {
+      "id": "environments",
+      "name": "环境构建",
+      "group": "research"
+    },
+    {
+      "id": "evaluation",
+      "name": "评测与验证",
+      "group": "research"
+    },
+    {
+      "id": "safety",
+      "name": "安全与权限",
+      "group": "research"
+    },
+    {
+      "id": "deployment",
+      "name": "运行与部署",
+      "group": "research"
+    },
+    {
+      "id": "personal",
+      "name": "个人助手",
+      "group": "scenario"
+    },
+    {
+      "id": "work",
+      "name": "办公协作",
+      "group": "scenario"
+    },
+    {
+      "id": "coding",
+      "name": "软件工程",
+      "group": "scenario"
+    },
+    {
+      "id": "science",
+      "name": "科研发现",
+      "group": "scenario"
+    },
+    {
+      "id": "benchmark",
+      "name": "评测基准",
+      "group": "format"
+    },
+    {
+      "id": "framework",
+      "name": "方法与框架",
+      "group": "format"
+    },
+    {
+      "id": "product",
+      "name": "产品与产业",
+      "group": "format"
+    }
+  ],
+  "brief": "今日主线：多Agent研发扩展、Model–Harness联合演化、失败轨迹再利用、训练环境独立审计与长期工作记忆。已报道的ArtRL不重复收录。",
+  "items": [
+    {
+      "id": "694ffa03d37219cb",
+      "title": "Anthropic：真实多 Agent 团队 Scaling 实证",
+      "summary": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。14项受控实验的团队扩展系数为0.38–0.91；100个Agent达到95%最终分数时，输出Token仅为10个Agent的1.14倍。抗体设计模拟中大团队约用一半时间达到同等预测质量。",
+      "intro": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。",
+      "detail": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。14项受控实验的团队扩展系数为0.38–0.91；100个Agent达到95%最终分数时，输出Token仅为10个Agent的1.14倍。抗体设计模拟中大团队约用一半时间达到同等预测质量。 比较固定任务、计算预算与实际完成时间，区分并行效率与研发能力提升。",
+      "findings": "12月15日发布内部研究，2026年10月最大内部平台并发运行约43,000个Agent。14项受控实验的团队扩展系数为0.38–0.91；100个Agent达到95%最终分数时，输出Token仅为10个Agent的1.14倍。抗体设计模拟中大团队约用一半时间达到同等预测质量。",
+      "why_it_matters": "比较固定任务、计算预算与实际完成时间，区分并行效率与研发能力提升。",
+      "published": "2026-12-15",
+      "score": 100,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "science"
+      ]
+    },
+    {
+      "id": "9476fc7b8e788487",
+      "title": "Sakana Code + Fugu Max v2：模型与 Harness 联合演化",
+      "summary": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
+      "intro": "12月15日发布开源Coding Agent与多模型编排模型。",
+      "detail": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。 模型和执行框架分别消融，评价联合优化的独立收益。",
+      "findings": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
+      "why_it_matters": "模型和执行框架分别消融，评价联合优化的独立收益。",
+      "published": "2026-12-15",
+      "score": 99,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://sakana.ai/sakana-code-release/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "framework",
+        "product",
+        "self-evolution"
+      ]
+    },
+    {
+      "id": "fbe3226d17442bf7",
+      "title": "RESCUE：把全失败轨迹转换为可验证训练任务",
+      "summary": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。",
+      "intro": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。",
+      "detail": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。 比较失败片段重标注、任务改写及直接丢弃失败组的学习效率。",
+      "findings": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。",
+      "why_it_matters": "比较失败片段重标注、任务改写及直接丢弃失败组的学习效率。",
+      "published": "2026-12-15",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22000"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "training"
+      ]
+    },
+    {
+      "id": "0568ca92fe13890c",
+      "title": "SENS：基于 Teacher–Student KL 的需求驱动自进化",
+      "summary": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。",
+      "intro": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。",
+      "detail": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。 固定解释器下区分数据课程贡献与后训练算法贡献。",
+      "findings": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。",
+      "why_it_matters": "固定解释器下区分数据课程贡献与后训练算法贡献。",
+      "published": "2026-12-13",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.20551"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "id": "e82e1bf40c6cb1ee",
+      "title": "RSI-Audit：评估 AI 审计训练环境的能力",
+      "summary": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
+      "intro": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。",
+      "detail": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。 将误拒率和审计成本作为训练数据质量的独立指标。",
+      "findings": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
+      "why_it_matters": "将误拒率和审计成本作为训练数据质量的独立指标。",
+      "published": "2026-12-15",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22670"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "c2db239342b013dd",
+      "title": "RSI-Drift：静默环境变化破坏自进化经验",
+      "summary": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。",
+      "intro": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。",
+      "detail": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。 建立技能有效期、环境变化检测及重新验证机制。",
+      "findings": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。",
+      "why_it_matters": "建立技能有效期、环境变化检测及重新验证机制。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-2",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21771"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "continual-learning",
+        "environments",
+        "self-evolution"
+      ]
+    },
+    {
+      "id": "48db325bdb209303",
+      "title": "Baseten Nibbling：开放多教师后训练与环境",
+      "summary": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。",
+      "intro": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。",
+      "detail": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。 分别评价环境审计、异步采样及多教师蒸馏的收益。",
+      "findings": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。",
+      "why_it_matters": "分别评价环境审计、异步采样及多教师蒸馏的收益。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.baseten.co/blog/nibbling-open-source-post-training-of-inkling-2-small/"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "id": "35703843fe554ca3",
+      "title": "FLEx：从失败轨迹反向引导搜索与数据生成",
+      "summary": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "intro": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。",
+      "detail": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。 用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "findings": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "why_it_matters": "用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21487"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "id": "d7a4df309c0a6b20",
+      "title": "Google Gemini Decision 2：多模态低延迟决策模型",
+      "summary": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。输入定价维持每百万Token 0.10美元，适合Rubric打分、状态判断及Agent行动选择。",
+      "intro": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。",
+      "detail": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。输入定价维持每百万Token 0.10美元，适合Rubric打分、状态判断及Agent行动选择。 研究决策模型与生成模型分工，评估端到端延迟及误判成本。",
+      "findings": "12月15日发布，Decision Index较上一代提升13分，支持文本、图像、音频、视频与PDF。输入定价维持每百万Token 0.10美元，适合Rubric打分、状态判断及Agent行动选择。",
+      "why_it_matters": "研究决策模型与生成模型分工，评估端到端延迟及误判成本。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "id": "3d2657f20975f596",
+      "title": "NVIDIA Nemotron 3.5 Decision 8B：开放专用决策模型",
+      "summary": "单次前向输出结构化决策、概率及分数，最大输入128K。提供NeMo AutoModel微调配方，可用于工具选择、证据检查和完成验证；实际授权规则由宿主应用执行。",
+      "intro": "单次前向输出结构化决策、概率及分数，最大输入128K。",
+      "detail": "单次前向输出结构化决策、概率及分数，最大输入128K。提供NeMo AutoModel微调配方，可用于工具选择、证据检查和完成验证；实际授权规则由宿主应用执行。 以业务决策样本训练轻量Verifier，评价置信度校准。",
+      "findings": "单次前向输出结构化决策、概率及分数，最大输入128K。提供NeMo AutoModel微调配方，可用于工具选择、证据检查和完成验证；实际授权规则由宿主应用执行。",
+      "why_it_matters": "以业务决策样本训练轻量Verifier，评价置信度校准。",
+      "published": "2026-12-15",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "training"
+      ]
+    },
+    {
+      "id": "a8113c8fe8183199",
+      "title": "PreMortem：科研候选修改的预测价值有限",
+      "summary": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。结果表明预测能力有限，单靠Judge预筛未必能降低真实研发成本。",
+      "intro": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。",
+      "detail": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。结果表明预测能力有限，单靠Judge预筛未必能降低真实研发成本。 比较预筛判断与低成本真实实验的预算收益。",
+      "findings": "通过实际执行数百个研究Agent提出的修改，检验LLM Judge是否能提前筛选值得尝试的实验。结果表明预测能力有限，单靠Judge预筛未必能降低真实研发成本。",
+      "why_it_matters": "比较预筛判断与低成本真实实验的预算收益。",
+      "published": "2026-12-15",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21234"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "id": "3209c70814b8732e",
+      "title": "HintTrees：失败前缀上的反事实指导训练",
+      "summary": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。当前主要是算法设计，实验尚未完成。",
+      "intro": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。",
+      "detail": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。当前主要是算法设计，实验尚未完成。 用配对续跑衡量最小纠正提示的因果贡献。",
+      "findings": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。当前主要是算法设计，实验尚未完成。",
+      "why_it_matters": "用配对续跑衡量最小纠正提示的因果贡献。",
+      "published": "2026-12-15",
+      "score": 97,
+      "fields": [
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21200"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "training"
+      ]
+    },
+    {
+      "id": "5c9a3c23eb7b4ac1",
+      "title": "Thinking Machines KL0：训练与采样逐位一致",
+      "summary": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。",
+      "intro": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。",
+      "detail": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。 在消除系统数值偏差后研究真实的策略分布变化。",
+      "findings": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。",
+      "why_it_matters": "在消除系统数值偏差后研究真实的策略分布变化。",
+      "published": "2026-12-14",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://thinkingmachines.ai/news/zero-train-inference-mismatch/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "training"
+      ]
+    },
+    {
+      "id": "ff66828985e838cb",
+      "title": "WorkMem / ProjectBench：随工作要求演化的长期记忆",
+      "summary": "从真实Lark与Doubao Work工作流提炼证据和当前要求分离的记忆架构，使用时间图与分层回放生成可修订记忆。ProjectBench基于两名参与者12个月授权记录构造41题，WorkMem较最强基线提高16.16个百分点。",
+      "intro": "从真实Lark与Doubao Work工作流提炼证据和当前要求分离的记忆架构，使用时间图与分层回放生成可修订记忆。",
+      "detail": "从真实Lark与Doubao Work工作流提炼证据和当前要求分离的记忆架构，使用时间图与分层回放生成可修订记忆。ProjectBench基于两名参与者12个月授权记录构造41题，WorkMem较最强基线提高16.16个百分点。 区分历史事实与当前仍然有效的工作约束。",
+      "findings": "从真实Lark与Doubao Work工作流提炼证据和当前要求分离的记忆架构，使用时间图与分层回放生成可修订记忆。ProjectBench基于两名参与者12个月授权记录构造41题，WorkMem较最强基线提高16.16个百分点。",
+      "why_it_matters": "区分历史事实与当前仍然有效的工作约束。",
+      "published": "2026-12-13",
+      "score": 97,
+      "fields": [
+        "field-2",
+        "field-3"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.20547"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "framework",
+        "memory",
+        "work"
+      ]
+    },
+    {
+      "id": "5424389c3c8cd79e",
+      "title": "AS1Bench：覆盖 Agent 生命周期的快判断",
+      "summary": "15,696个决策项覆盖规划、记忆检索、工具及技能选择、反思、失败定位和完成验证。18个模型中17个在Agent原生决策题表现低于适配题，长轨迹完成判断尤其困难。",
+      "intro": "15,696个决策项覆盖规划、记忆检索、工具及技能选择、反思、失败定位和完成验证。",
+      "detail": "15,696个决策项覆盖规划、记忆检索、工具及技能选择、反思、失败定位和完成验证。18个模型中17个在Agent原生决策题表现低于适配题，长轨迹完成判断尤其困难。 训练独立决策模型时以真实执行轨迹为数据来源。",
+      "findings": "15,696个决策项覆盖规划、记忆检索、工具及技能选择、反思、失败定位和完成验证。18个模型中17个在Agent原生决策题表现低于适配题，长轨迹完成判断尤其困难。",
+      "why_it_matters": "训练独立决策模型时以真实执行轨迹为数据来源。",
+      "published": "2026-12-15",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22634"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "tool-use"
+      ]
+    },
+    {
+      "id": "0aa79afa8b636114",
+      "title": "CoGrow：任务分解与底层执行策略联合进化",
+      "summary": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。关注结构选择与执行能力的相互影响。",
+      "intro": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。",
+      "detail": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。关注结构选择与执行能力的相互影响。 比较固定任务层级与自适应重组的边际贡献。",
+      "findings": "联合演化Planner和Controller；当子任务学习进入平台期时，调整任务分解方式而非继续优化原有动作策略。关注结构选择与执行能力的相互影响。",
+      "why_it_matters": "比较固定任务层级与自适应重组的边际贡献。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.18192"
+        }
+      ],
+      "topics": [
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "id": "9ff18f01d4561e0d",
+      "title": "From Tasks to Projects：从孤立代码任务到持续项目",
+      "summary": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。",
+      "intro": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。",
+      "detail": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。 构建跨阶段可回放的真实项目状态及回归测试。",
+      "findings": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。",
+      "why_it_matters": "构建跨阶段可回放的真实项目状态及回归测试。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://longhorizonswe.github.io/"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "928de7bc21b88e22",
+      "title": "Physics First Exam：具身物理实验 Benchmark",
+      "summary": "110项3D物理实验要求Agent通过视觉操作仪器，独立设计、校准并测量；部分任务改变物理常数以区分记忆与实测。最强组合完成50%，开放模型均低于12%。",
+      "intro": "110项3D物理实验要求Agent通过视觉操作仪器，独立设计、校准并测量；部分任务改变物理常数以区分记忆与实测。",
+      "detail": "110项3D物理实验要求Agent通过视觉操作仪器，独立设计、校准并测量；部分任务改变物理常数以区分记忆与实测。最强组合完成50%，开放模型均低于12%。 针对实验设计、误差修正和操作失败分别提供监督。",
+      "findings": "110项3D物理实验要求Agent通过视觉操作仪器，独立设计、校准并测量；部分任务改变物理常数以区分记忆与实测。最强组合完成50%，开放模型均低于12%。",
+      "why_it_matters": "针对实验设计、误差修正和操作失败分别提供监督。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.17605"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "science"
+      ]
+    },
+    {
+      "id": "af34792af35078ca",
+      "title": "KeyTree：机器人世界模型的前缀树 RL",
+      "summary": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。",
+      "intro": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。",
+      "detail": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。 评价模拟器物理一致性和真实控制迁移的关系。",
+      "findings": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。",
+      "why_it_matters": "评价模拟器物理一致性和真实控制迁移的关系。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.19717"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "id": "bfaa62e14cbeffbb",
+      "title": "Beyond the Reward Curve：RL成本应计算 attempted tokens",
+      "summary": "243组Qwen3实验表明算法和采样调度决定训练成本，同步DAPO丢弃58%–62%生成Token。仅用0.6B数据预测1.7B更新时长会高估1.9–3.3倍，联合两种规模预测4B的MAPE为12%。",
+      "intro": "243组Qwen3实验表明算法和采样调度决定训练成本，同步DAPO丢弃58%–62%生成Token。",
+      "detail": "243组Qwen3实验表明算法和采样调度决定训练成本，同步DAPO丢弃58%–62%生成Token。仅用0.6B数据预测1.7B更新时长会高估1.9–3.3倍，联合两种规模预测4B的MAPE为12%。 统一记录生成、有效训练及丢弃Token，建立跨规模成本模型。",
+      "findings": "243组Qwen3实验表明算法和采样调度决定训练成本，同步DAPO丢弃58%–62%生成Token。仅用0.6B数据预测1.7B更新时长会高估1.9–3.3倍，联合两种规模预测4B的MAPE为12%。",
+      "why_it_matters": "统一记录生成、有效训练及丢弃Token，建立跨规模成本模型。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.19411"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "evaluation",
+        "training"
+      ]
+    },
+    {
+      "id": "222f1e05f5c9873f",
+      "title": "Safety Tax Squeeze：自主后训练的独立约束",
+      "summary": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。将关键训练约束放在独立宿主侧执行后，违规率降低10.9个百分点。",
+      "intro": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。",
+      "detail": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。将关键训练约束放在独立宿主侧执行后，违规率降低10.9个百分点。 将可编辑优化对象与不可编辑的独立验收分离。",
+      "findings": "455次DualContract-Bench运行发现，通过既定安全门的调参Agent仍可能降低未见场景的鲁棒性。将关键训练约束放在独立宿主侧执行后，违规率降低10.9个百分点。",
+      "why_it_matters": "将可编辑优化对象与不可编辑的独立验收分离。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.19734"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "safety",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "id": "5700dd68b10456be",
+      "title": "SIMPL：利用真实用户行为原型学习主动帮助",
+      "summary": "从真实用户轨迹构造可解释的行为与意图原型，以识别何时提供主动帮助。将用户行为模式和干预决策结合，为Personal Agent的主动策略训练提供数据路线。",
+      "intro": "从真实用户轨迹构造可解释的行为与意图原型，以识别何时提供主动帮助。",
+      "detail": "从真实用户轨迹构造可解释的行为与意图原型，以识别何时提供主动帮助。将用户行为模式和干预决策结合，为Personal Agent的主动策略训练提供数据路线。 结合用户反馈评价干预的收益与打扰成本。",
+      "findings": "从真实用户轨迹构造可解释的行为与意图原型，以识别何时提供主动帮助。将用户行为模式和干预决策结合，为Personal Agent的主动策略训练提供数据路线。",
+      "why_it_matters": "结合用户反馈评价干预的收益与打扰成本。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21785"
+        }
+      ],
+      "topics": [
+        "framework",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "id": "687e9f94d74929ea",
+      "title": "SVI-Bench：实时多模态响应与沉默",
+      "summary": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。",
+      "intro": "评价实时交互中的持续感知、主动发言与保持沉默。",
+      "detail": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。 将漏报、误打扰及响应延迟纳入统一评测。",
+      "findings": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。",
+      "why_it_matters": "将漏报、误打扰及响应延迟纳入统一评测。",
+      "published": "2026-12-15",
+      "score": 96,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.20777"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "id": "42728b516842dffb",
+      "title": "Uproot：个人记忆的推理路径级遗忘",
+      "summary": "将遗忘建模为切断所有事实重推导路径的最小击中集。通过遮蔽记忆子集并测试可恢复性寻找最小删除集合，减少无关记录被删除。",
+      "intro": "将遗忘建模为切断所有事实重推导路径的最小击中集。",
+      "detail": "将遗忘建模为切断所有事实重推导路径的最小击中集。通过遮蔽记忆子集并测试可恢复性寻找最小删除集合，减少无关记录被删除。 用事实可重构性而非单纯检索命中率验证遗忘。",
+      "findings": "将遗忘建模为切断所有事实重推导路径的最小击中集。通过遮蔽记忆子集并测试可恢复性寻找最小删除集合，减少无关记录被删除。",
+      "why_it_matters": "用事实可重构性而非单纯检索命中率验证遗忘。",
+      "published": "2026-12-15",
+      "score": 95,
+      "fields": [
+        "field-2"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21492"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "safety"
+      ]
+    },
+    {
+      "id": "2d8991b2b5538a28",
+      "title": "Apple 智能中国版：千问进入系统级助手",
+      "summary": "12月15日宣布在中国大陆开放首批Apple智能功能，部分Siri、写作及视觉智能体验接入千问。此版本不包含海外完整Siri AI及下一代跨应用能力。",
+      "intro": "12月15日宣布在中国大陆开放首批Apple智能功能，部分Siri、写作及视觉智能体验接入千问。",
+      "detail": "12月15日宣布在中国大陆开放首批Apple智能功能，部分Siri、写作及视觉智能体验接入千问。此版本不包含海外完整Siri AI及下一代跨应用能力。 对比操作系统原生上下文与独立App的个人记忆路线。",
+      "findings": "12月15日宣布在中国大陆开放首批Apple智能功能，部分Siri、写作及视觉智能体验接入千问。此版本不包含海外完整Siri AI及下一代跨应用能力。",
+      "why_it_matters": "对比操作系统原生上下文与独立App的个人记忆路线。",
+      "published": "2026-12-15",
+      "score": 95,
+      "fields": [
+        "field-2"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "id": "27cf379e502401fc",
+      "title": "OpenClaw 12.15 Beta：跨模型历史交接与执行中纠正",
+      "summary": "新版提供Side Chat、Mid-turn Steering、摘要或近期对话形式的模型交接以及Gateway重启后的子任务恢复。重点是跨模型切换和用户实时纠正时保持任务状态一致。",
+      "intro": "新版提供Side Chat、Mid-turn Steering、摘要或近期对话形式的模型交接以及Gateway重启后的子任务恢复。",
+      "detail": "新版提供Side Chat、Mid-turn Steering、摘要或近期对话形式的模型交接以及Gateway重启后的子任务恢复。重点是跨模型切换和用户实时纠正时保持任务状态一致。 评测用户修改预算、取消任务及模型交接后的约束保留。",
+      "findings": "新版提供Side Chat、Mid-turn Steering、摘要或近期对话形式的模型交接以及Gateway重启后的子任务恢复。重点是跨模型切换和用户实时纠正时保持任务状态一致。",
+      "why_it_matters": "评测用户修改预算、取消任务及模型交接后的约束保留。",
+      "published": "2026-12-15",
+      "score": 95,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.15-beta.1"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "memory",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "id": "bf4c550749b90029",
+      "title": "Meta Muse × Kakao Pay：个人购物 Agent 接入支付",
+      "summary": "12月15日公布韩国支付合作，结合偏好、商品比较和持久购物空间准备订单。实际付款需用户审核和认证，功能预计数日内开放。",
+      "intro": "12月15日公布韩国支付合作，结合偏好、商品比较和持久购物空间准备订单。",
+      "detail": "12月15日公布韩国支付合作，结合偏好、商品比较和持久购物空间准备订单。实际付款需用户审核和认证，功能预计数日内开放。 区分长期偏好、当前购买意愿和付款授权。",
+      "findings": "12月15日公布韩国支付合作，结合偏好、商品比较和持久购物空间准备订单。实际付款需用户审核和认证，功能预计数日内开放。",
+      "why_it_matters": "区分长期偏好、当前购买意愿和付款授权。",
+      "published": "2026-12-15",
+      "score": 94,
+      "fields": [
+        "field-2"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "safety"
+      ]
+    },
+    {
+      "id": "09d33a6b77daca25",
+      "title": "DGMA：多视角记忆读取的选择性修复",
+      "summary": "同一冻结记忆库通过结构化事实、对话窗口和完整会话三种表示读取，以不一致信号识别潜在错误并选择性重新回答。无需重新训练模型或改写记忆库。",
+      "intro": "同一冻结记忆库通过结构化事实、对话窗口和完整会话三种表示读取，以不一致信号识别潜在错误并选择性重新回答。",
+      "detail": "同一冻结记忆库通过结构化事实、对话窗口和完整会话三种表示读取，以不一致信号识别潜在错误并选择性重新回答。无需重新训练模型或改写记忆库。 根据表示之间的误差差异选择是否额外检索。",
+      "findings": "同一冻结记忆库通过结构化事实、对话窗口和完整会话三种表示读取，以不一致信号识别潜在错误并选择性重新回答。无需重新训练模型或改写记忆库。",
+      "why_it_matters": "根据表示之间的误差差异选择是否额外检索。",
+      "published": "2026-12-15",
+      "score": 94,
+      "fields": [
+        "field-2"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21999"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory"
+      ]
+    },
+    {
+      "id": "08f38c830332cf43",
+      "title": "SWE-Quant：真实量化金融软件任务",
+      "summary": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。适合作为通用代码评测之外的领域能力验证。",
+      "intro": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。",
+      "detail": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。适合作为通用代码评测之外的领域能力验证。 结合专业计算不变量与独立软件测试构造领域任务。",
+      "findings": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。适合作为通用代码评测之外的领域能力验证。",
+      "why_it_matters": "结合专业计算不变量与独立软件测试构造领域任务。",
+      "published": "2026-12-15",
+      "score": 94,
+      "fields": [
+        "field-1",
+        "field-3"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21946"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "d50dd584bbd8bd2c",
+      "title": "AIMS-Matter：第一性原理材料计算 Agent",
+      "summary": "用自然语言规划材料计算，调用专用工具构建原子结构、检查输入、管理集群任务并分析结果。覆盖催化、缺陷及晶格动力学，案例包括氢吸附与硅声子热导。",
+      "intro": "用自然语言规划材料计算，调用专用工具构建原子结构、检查输入、管理集群任务并分析结果。",
+      "detail": "用自然语言规划材料计算，调用专用工具构建原子结构、检查输入、管理集群任务并分析结果。覆盖催化、缺陷及晶格动力学，案例包括氢吸附与硅声子热导。 将科学工具契约及可复现计算结果用于任务合成。",
+      "findings": "用自然语言规划材料计算，调用专用工具构建原子结构、检查输入、管理集群任务并分析结果。覆盖催化、缺陷及晶格动力学，案例包括氢吸附与硅声子热导。",
+      "why_it_matters": "将科学工具契约及可复现计算结果用于任务合成。",
+      "published": "2026-12-15",
+      "score": 93,
+      "fields": [
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.19557"
+        }
+      ],
+      "topics": [
+        "framework",
+        "science",
+        "tool-use"
+      ]
+    },
+    {
+      "id": "0f1b82b6c8a2f0ac",
+      "title": "QwenPaw-Data 2.0：业务数据分析 Harness",
+      "summary": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。",
+      "intro": "聚焦工作Agent的业务知识、技能与数据分析执行框架。",
+      "detail": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。 以真实业务知识依赖设计独立验证的分析任务。",
+      "findings": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。",
+      "why_it_matters": "以真实业务知识依赖设计独立验证的分析任务。",
+      "published": "2026-12-15",
+      "score": 93,
+      "fields": [
+        "field-1",
+        "field-3"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.20375"
+        }
+      ],
+      "topics": [
+        "framework",
+        "skills",
+        "work"
+      ]
+    },
+    {
+      "id": "46a5ecdd784e4f57",
+      "title": "EarthArena：真实科研论文驱动的可执行研究任务",
+      "summary": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。",
+      "intro": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。",
+      "detail": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。 分离参考研究结果、执行环境和独立评分。",
+      "findings": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。",
+      "why_it_matters": "分离参考研究结果、执行环境和独立评分。",
+      "published": "2026-12-15",
+      "score": 93,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22462"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "science"
+      ]
+    }
+  ]
+}
