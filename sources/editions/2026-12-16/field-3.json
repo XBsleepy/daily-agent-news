@@ -3,6 +3,28 @@
   "field": "field-3",
   "items": [
     {
+      "title": "RSI-Audit：评估 AI 审计训练环境的能力",
+      "summary": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
+      "intro": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。",
+      "detail": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。 将误拒率和审计成本作为训练数据质量的独立指标。",
+      "findings": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
+      "why_it_matters": "将误拒率和审计成本作为训练数据质量的独立指标。",
+      "published": "2026-12-14",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22670"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
       "title": "Sakana Code + Fugu Max v2：模型与 Harness 联合演化",
       "summary": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
       "intro": "12月15日发布开源Coding Agent与多模型编排模型。",
@@ -47,25 +69,24 @@
       ]
     },
     {
-      "title": "RSI-Audit：评估 AI 审计训练环境的能力",
-      "summary": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
-      "intro": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。",
-      "detail": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。 将误拒率和审计成本作为训练数据质量的独立指标。",
-      "findings": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
-      "why_it_matters": "将误拒率和审计成本作为训练数据质量的独立指标。",
+      "title": "All Purpose：融资1.8亿美元建设多 Agent 集体智能",
+      "summary": "12月15日公司宣布累计早期融资1.8亿美元，由NEA领投。其技术路线联合优化模型、Harness、记忆、工具、通信协议、角色分工与人类监督，利用经过验证的跨任务经验改善未来协作。",
+      "intro": "12月15日公司宣布累计早期融资1.8亿美元，由NEA领投。",
+      "detail": "12月15日公司宣布累计早期融资1.8亿美元，由NEA领投。其技术路线联合优化模型、Harness、记忆、工具、通信协议、角色分工与人类监督，利用经过验证的跨任务经验改善未来协作。 把多Agent组织结构、计算效率和持续学习作为独立优化对象。",
+      "findings": "12月15日公司宣布累计早期融资1.8亿美元，由NEA领投。其技术路线联合优化模型、Harness、记忆、工具、通信协议、角色分工与人类监督，利用经过验证的跨任务经验改善未来协作。",
+      "why_it_matters": "把多Agent组织结构、计算效率和持续学习作为独立优化对象。",
       "published": "2026-12-15",
-      "score": 99,
+      "score": 98,
       "sources": [
         {
           "name": "原文",
-          "url": "https://arxiv.org/abs/2612.22670"
+          "url": "https://www.globenewswire.com/news-release/2026/12/15/3421527/0/en/all-purpose-debuts-with-180-million-to-build-safe-capable-and-efficient-collective-intelligence.html"
         }
       ],
       "topics": [
-        "benchmark",
-        "coding",
-        "environments",
-        "evaluation"
+        "product",
+        "self-evolution",
+        "work"
       ]
     },
     {
@@ -117,7 +138,7 @@
       "detail": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。当前主要是算法设计，实验尚未完成。 用配对续跑衡量最小纠正提示的因果贡献。",
       "findings": "从真实失败前缀恢复环境，构造有无Hint的配对续跑，为指导生成与任务执行提供信用分配。当前主要是算法设计，实验尚未完成。",
       "why_it_matters": "用配对续跑衡量最小纠正提示的因果贡献。",
-      "published": "2026-12-15",
+      "published": "2026-12-14",
       "score": 97,
       "sources": [
         {
@@ -175,24 +196,24 @@
       ]
     },
     {
-      "title": "From Tasks to Projects：从孤立代码任务到持续项目",
-      "summary": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。",
-      "intro": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。",
-      "detail": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。 构建跨阶段可回放的真实项目状态及回归测试。",
-      "findings": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。",
-      "why_it_matters": "构建跨阶段可回放的真实项目状态及回归测试。",
+      "title": "SVI-Bench：实时多模态响应与沉默",
+      "summary": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。",
+      "intro": "评价实时交互中的持续感知、主动发言与保持沉默。",
+      "detail": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。 将漏报、误打扰及响应延迟纳入统一评测。",
+      "findings": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。",
+      "why_it_matters": "将漏报、误打扰及响应延迟纳入统一评测。",
       "published": "2026-12-15",
       "score": 96,
       "sources": [
         {
           "name": "原文",
-          "url": "https://longhorizonswe.github.io/"
+          "url": "https://arxiv.org/abs/2612.20777"
         }
       ],
       "topics": [
         "benchmark",
-        "coding",
-        "evaluation"
+        "evaluation",
+        "personal"
       ]
     },
     {
@@ -238,24 +259,24 @@
       ]
     },
     {
-      "title": "SVI-Bench：实时多模态响应与沉默",
-      "summary": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。",
-      "intro": "评价实时交互中的持续感知、主动发言与保持沉默。",
-      "detail": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。 将漏报、误打扰及响应延迟纳入统一评测。",
-      "findings": "评价实时交互中的持续感知、主动发言与保持沉默。与只考察问答的基准不同，该工作关注介入时机是否符合用户意图。",
-      "why_it_matters": "将漏报、误打扰及响应延迟纳入统一评测。",
+      "title": "From Tasks to Projects：从孤立代码任务到持续项目",
+      "summary": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。",
+      "intro": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。",
+      "detail": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。 构建跨阶段可回放的真实项目状态及回归测试。",
+      "findings": "研究独立Coding Task成功率为何无法代表完整软件项目的持续开发能力。将Agent先前生成的工件与长期功能保持纳入评价，关注跨阶段错误传播。",
+      "why_it_matters": "构建跨阶段可回放的真实项目状态及回归测试。",
       "published": "2026-12-15",
       "score": 96,
       "sources": [
         {
           "name": "原文",
-          "url": "https://arxiv.org/abs/2612.20777"
+          "url": "https://longhorizonswe.github.io/"
         }
       ],
       "topics": [
         "benchmark",
-        "evaluation",
-        "personal"
+        "coding",
+        "evaluation"
       ]
     },
     {
@@ -281,6 +302,28 @@
       ]
     },
     {
+      "title": "GitHub Noodles：人类与 Coding Agent 的共享决策工作区",
+      "summary": "12月15日进入邀请制技术预览，支持共享Markdown、HTML原型、白板、决策与任务清单。决策记录保留责任人、期限和理由，本地Agent通过MCP与技能读取上下文及汇报进度。",
+      "intro": "12月15日进入邀请制技术预览，支持共享Markdown、HTML原型、白板、决策与任务清单。",
+      "detail": "12月15日进入邀请制技术预览，支持共享Markdown、HTML原型、白板、决策与任务清单。决策记录保留责任人、期限和理由，本地Agent通过MCP与技能读取上下文及汇报进度。 以持久化决策记录降低长项目的上下文交接成本。",
+      "findings": "12月15日进入邀请制技术预览，支持共享Markdown、HTML原型、白板、决策与任务清单。决策记录保留责任人、期限和理由，本地Agent通过MCP与技能读取上下文及汇报进度。",
+      "why_it_matters": "以持久化决策记录降低长项目的上下文交接成本。",
+      "published": "2026-12-15",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.blog/changelog/2026-12-15-github-noodles-in-technical-preview/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "memory",
+        "product",
+        "work"
+      ]
+    },
+    {
       "title": "SWE-Quant：真实量化金融软件任务",
       "summary": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。适合作为通用代码评测之外的领域能力验证。",
       "intro": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。",
@@ -299,6 +342,27 @@
         "benchmark",
         "coding",
         "evaluation"
+      ]
+    },
+    {
+      "title": "EarthArena：真实科研论文驱动的可执行研究任务",
+      "summary": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。",
+      "intro": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。",
+      "detail": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。 分离参考研究结果、执行环境和独立评分。",
+      "findings": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。",
+      "why_it_matters": "分离参考研究结果、执行环境和独立评分。",
+      "published": "2026-12-15",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22462"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "science"
       ]
     },
     {
@@ -341,27 +405,6 @@
         "framework",
         "skills",
         "work"
-      ]
-    },
-    {
-      "title": "EarthArena：真实科研论文驱动的可执行研究任务",
-      "summary": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。",
-      "intro": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。",
-      "detail": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。 分离参考研究结果、执行环境和独立评分。",
-      "findings": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。",
-      "why_it_matters": "分离参考研究结果、执行环境和独立评分。",
-      "published": "2026-12-15",
-      "score": 93,
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.22462"
-        }
-      ],
-      "topics": [
-        "benchmark",
-        "environments",
-        "science"
       ]
     }
   ]

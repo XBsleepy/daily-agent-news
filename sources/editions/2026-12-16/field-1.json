@@ -24,28 +24,6 @@
       ]
     },
     {
-      "title": "RESCUE：把全失败轨迹转换为可验证训练任务",
-      "summary": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。",
-      "intro": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。",
-      "detail": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。 比较失败片段重标注、任务改写及直接丢弃失败组的学习效率。",
-      "findings": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。",
-      "why_it_matters": "比较失败片段重标注、任务改写及直接丢弃失败组的学习效率。",
-      "published": "2026-12-15",
-      "score": 99,
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.22000"
-        }
-      ],
-      "topics": [
-        "coding",
-        "data-synthesis",
-        "environments",
-        "training"
-      ]
-    },
-    {
       "title": "SENS：基于 Teacher–Student KL 的需求驱动自进化",
       "summary": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。",
       "intro": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。",
@@ -73,7 +51,7 @@
       "detail": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。 将误拒率和审计成本作为训练数据质量的独立指标。",
       "findings": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
       "why_it_matters": "将误拒率和审计成本作为训练数据质量的独立指标。",
-      "published": "2026-12-15",
+      "published": "2026-12-14",
       "score": 99,
       "sources": [
         {
@@ -89,44 +67,45 @@
       ]
     },
     {
-      "title": "Baseten Nibbling：开放多教师后训练与环境",
-      "summary": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。",
-      "intro": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。",
-      "detail": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。 分别评价环境审计、异步采样及多教师蒸馏的收益。",
-      "findings": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。",
-      "why_it_matters": "分别评价环境审计、异步采样及多教师蒸馏的收益。",
+      "title": "IBM RAD-TFM：针对模型相对能力缺口的合成数据",
+      "summary": "12月15日公布针对Kumo的新增实验，以其他模型能够解决但当前Student表现不佳的任务为生成目标。仅用15,000个合成表格数据集，特定数值依赖缺失场景对TabPFN-3.5的胜率从12%升至92%，206个真实数据集的标准评测未出现整体退化。",
+      "intro": "12月15日公布针对Kumo的新增实验，以其他模型能够解决但当前Student表现不佳的任务为生成目标。",
+      "detail": "12月15日公布针对Kumo的新增实验，以其他模型能够解决但当前Student表现不佳的任务为生成目标。仅用15,000个合成表格数据集，特定数值依赖缺失场景对TabPFN-3.5的胜率从12%升至92%，206个真实数据集的标准评测未出现整体退化。 使用相对能力差而非单纯高Loss指导训练数据生产，并独立测量迁移收益。",
+      "findings": "12月15日公布针对Kumo的新增实验，以其他模型能够解决但当前Student表现不佳的任务为生成目标。仅用15,000个合成表格数据集，特定数值依赖缺失场景对TabPFN-3.5的胜率从12%升至92%，206个真实数据集的标准评测未出现整体退化。",
+      "why_it_matters": "使用相对能力差而非单纯高Loss指导训练数据生产，并独立测量迁移收益。",
       "published": "2026-12-15",
-      "score": 98,
+      "score": 99,
       "sources": [
         {
           "name": "原文",
-          "url": "https://www.baseten.co/blog/nibbling-open-source-post-training-of-inkling-2-small/"
-        }
-      ],
-      "topics": [
-        "environments",
-        "framework",
-        "training"
-      ]
-    },
-    {
-      "title": "FLEx：从失败轨迹反向引导搜索与数据生成",
-      "summary": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
-      "intro": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。",
-      "detail": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。 用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
-      "findings": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
-      "why_it_matters": "用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
-      "published": "2026-12-15",
-      "score": 98,
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.21487"
+          "url": "https://huggingface.co/blog/ibm-research/rad-tfm"
         }
       ],
       "topics": [
         "data-synthesis",
-        "self-evolution",
+        "evaluation",
+        "training"
+      ]
+    },
+    {
+      "title": "RESCUE：把全失败轨迹转换为可验证训练任务",
+      "summary": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。",
+      "intro": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。",
+      "detail": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。 比较失败片段重标注、任务改写及直接丢弃失败组的学习效率。",
+      "findings": "从失败轨迹中识别已经正确完成的部分能力，为其重新生成有独立测试证据的任务。恢复23.5%原本没有有效区分监督的全失败组；7B模型在SWE-bench Verified子集从14.1%提高至18.2%。与ArtRL的在线环境改写形成互补。",
+      "why_it_matters": "比较失败片段重标注、任务改写及直接丢弃失败组的学习效率。",
+      "published": "2026-12-15",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.22000"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
         "training"
       ]
     },
@@ -152,6 +131,27 @@
       ]
     },
     {
+      "title": "Baseten Nibbling：开放多教师后训练与环境",
+      "summary": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。",
+      "intro": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。",
+      "detail": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。 分别评价环境审计、异步采样及多教师蒸馏的收益。",
+      "findings": "分别训练软件工程、知识工作、科学与视觉推理教师，再以多教师在策略蒸馏合并。训练、采样与环境执行分池，长短Episode分池使过时Rollout浪费Token由34%–48%降至0.2%–1.1%。",
+      "why_it_matters": "分别评价环境审计、异步采样及多教师蒸馏的收益。",
+      "published": "2026-12-15",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.baseten.co/blog/nibbling-open-source-post-training-of-inkling-2-small/"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "training"
+      ]
+    },
+    {
       "title": "NVIDIA Nemotron 3.5 Decision 8B：开放专用决策模型",
       "summary": "单次前向输出结构化决策、概率及分数，最大输入128K。提供NeMo AutoModel微调配方，可用于工具选择、证据检查和完成验证；实际授权规则由宿主应用执行。",
       "intro": "单次前向输出结构化决策、概率及分数，最大输入128K。",
@@ -169,6 +169,47 @@
       "topics": [
         "evaluation",
         "product",
+        "training"
+      ]
+    },
+    {
+      "title": "FLEx：从失败轨迹反向引导搜索与数据生成",
+      "summary": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "intro": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。",
+      "detail": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。 用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "findings": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "why_it_matters": "用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "published": "2026-12-15",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21487"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "Thinking Machines KL0：训练与采样逐位一致",
+      "summary": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。",
+      "intro": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。",
+      "detail": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。 在消除系统数值偏差后研究真实的策略分布变化。",
+      "findings": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。",
+      "why_it_matters": "在消除系统数值偏差后研究真实的策略分布变化。",
+      "published": "2026-12-14",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://thinkingmachines.ai/news/zero-train-inference-mismatch/"
+        }
+      ],
+      "topics": [
+        "deployment",
         "training"
       ]
     },
@@ -191,26 +232,6 @@
         "evaluation",
         "science",
         "self-evolution"
-      ]
-    },
-    {
-      "title": "Thinking Machines KL0：训练与采样逐位一致",
-      "summary": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。",
-      "intro": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。",
-      "detail": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。 在消除系统数值偏差后研究真实的策略分布变化。",
-      "findings": "12月14日发布Tinker零训练推理失配机制，训练器与采样器对每个Token产生相同Logprob，吞吐影响很小。支持Inkling、Kimi、GLM、Qwen与Nemotron等多种模型。",
-      "why_it_matters": "在消除系统数值偏差后研究真实的策略分布变化。",
-      "published": "2026-12-14",
-      "score": 97,
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://thinkingmachines.ai/news/zero-train-inference-mismatch/"
-        }
-      ],
-      "topics": [
-        "deployment",
-        "training"
       ]
     },
     {
@@ -252,27 +273,6 @@
       "topics": [
         "framework",
         "self-evolution",
-        "training"
-      ]
-    },
-    {
-      "title": "KeyTree：机器人世界模型的前缀树 RL",
-      "summary": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。",
-      "intro": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。",
-      "detail": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。 评价模拟器物理一致性和真实控制迁移的关系。",
-      "findings": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。",
-      "why_it_matters": "评价模拟器物理一致性和真实控制迁移的关系。",
-      "published": "2026-12-15",
-      "score": 96,
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.19717"
-        }
-      ],
-      "topics": [
-        "environments",
-        "framework",
         "training"
       ]
     },
@@ -320,6 +320,27 @@
       ]
     },
     {
+      "title": "KeyTree：机器人世界模型的前缀树 RL",
+      "summary": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。",
+      "intro": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。",
+      "detail": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。 评价模拟器物理一致性和真实控制迁移的关系。",
+      "findings": "共享物理关键时刻的Rollout前缀及KV Cache，在可能产生不同物理结果的位置扩展。1B世界模型单步更新最高加速9倍；用后训练模拟器训练的策略真机成功率65%，原模拟器为40%。",
+      "why_it_matters": "评价模拟器物理一致性和真实控制迁移的关系。",
+      "published": "2026-12-15",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.19717"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "training"
+      ]
+    },
+    {
       "title": "SWE-Quant：真实量化金融软件任务",
       "summary": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。适合作为通用代码评测之外的领域能力验证。",
       "intro": "将量化金融软件中的实际工程问题组织为Coding Agent Benchmark，强调专业知识和软件交付的结合。",
@@ -341,27 +362,6 @@
       ]
     },
     {
-      "title": "QwenPaw-Data 2.0：业务数据分析 Harness",
-      "summary": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。",
-      "intro": "聚焦工作Agent的业务知识、技能与数据分析执行框架。",
-      "detail": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。 以真实业务知识依赖设计独立验证的分析任务。",
-      "findings": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。",
-      "why_it_matters": "以真实业务知识依赖设计独立验证的分析任务。",
-      "published": "2026-12-15",
-      "score": 93,
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.20375"
-        }
-      ],
-      "topics": [
-        "framework",
-        "skills",
-        "work"
-      ]
-    },
-    {
       "title": "EarthArena：真实科研论文驱动的可执行研究任务",
       "summary": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。适合研究论文中的科学问题、数据与执行验证如何转化为环境。",
       "intro": "从真实科研论文构建可执行研究任务，面向Research Agent而非仅做知识问答。",
@@ -380,6 +380,27 @@
         "benchmark",
         "environments",
         "science"
+      ]
+    },
+    {
+      "title": "QwenPaw-Data 2.0：业务数据分析 Harness",
+      "summary": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。",
+      "intro": "聚焦工作Agent的业务知识、技能与数据分析执行框架。",
+      "detail": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。 以真实业务知识依赖设计独立验证的分析任务。",
+      "findings": "聚焦工作Agent的业务知识、技能与数据分析执行框架。将专业上下文与工具执行结合，适合研究业务数据任务的可执行性。",
+      "why_it_matters": "以真实业务知识依赖设计独立验证的分析任务。",
+      "published": "2026-12-15",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.20375"
+        }
+      ],
+      "topics": [
+        "framework",
+        "skills",
+        "work"
       ]
     }
   ]

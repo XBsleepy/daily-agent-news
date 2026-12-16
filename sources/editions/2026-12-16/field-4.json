@@ -24,28 +24,6 @@
       ]
     },
     {
-      "title": "Sakana Code + Fugu Max v2：模型与 Harness 联合演化",
-      "summary": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
-      "intro": "12月15日发布开源Coding Agent与多模型编排模型。",
-      "detail": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。 模型和执行框架分别消融，评价联合优化的独立收益。",
-      "findings": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
-      "why_it_matters": "模型和执行框架分别消融，评价联合优化的独立收益。",
-      "published": "2026-12-15",
-      "score": 99,
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://sakana.ai/sakana-code-release/"
-        }
-      ],
-      "topics": [
-        "coding",
-        "framework",
-        "product",
-        "self-evolution"
-      ]
-    },
-    {
       "title": "SENS：基于 Teacher–Student KL 的需求驱动自进化",
       "summary": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。Qwen3-4B九轮自生成训练后，六项数学平均成绩提升24.28个百分点至68.05%。",
       "intro": "从1024道外部数学题冷启动，用训练前后模型的Token级KL定位能力缺口，再自主合成问题、在策略蒸馏及GRPO。",
@@ -73,7 +51,7 @@
       "detail": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。 将误拒率和审计成本作为训练数据质量的独立指标。",
       "findings": "40项长程软件工程环境要求找出误拒合法替代解的测试，所有标签由具体可执行反例支持。26种模型与Harness组合中最高Pass@1仅57.5%，单次成本约111美元。",
       "why_it_matters": "将误拒率和审计成本作为训练数据质量的独立指标。",
-      "published": "2026-12-15",
+      "published": "2026-12-14",
       "score": 99,
       "sources": [
         {
@@ -89,13 +67,56 @@
       ]
     },
     {
+      "title": "Sakana Code + Fugu Max v2：模型与 Harness 联合演化",
+      "summary": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
+      "intro": "12月15日发布开源Coding Agent与多模型编排模型。",
+      "detail": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。 模型和执行框架分别消融，评价联合优化的独立收益。",
+      "findings": "12月15日发布开源Coding Agent与多模型编排模型。控制循环、工具、中间件和界面支持插件替换；官方五项Coding Benchmark平均成绩为75.4%，同模型搭配Pi为73.4%。产品路线强调真实执行信号推动模型与Harness双向改善。",
+      "why_it_matters": "模型和执行框架分别消融，评价联合优化的独立收益。",
+      "published": "2026-12-15",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://sakana.ai/sakana-code-release/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "framework",
+        "product",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "All Purpose：融资1.8亿美元建设多 Agent 集体智能",
+      "summary": "12月15日公司宣布累计早期融资1.8亿美元，由NEA领投。其技术路线联合优化模型、Harness、记忆、工具、通信协议、角色分工与人类监督，利用经过验证的跨任务经验改善未来协作。",
+      "intro": "12月15日公司宣布累计早期融资1.8亿美元，由NEA领投。",
+      "detail": "12月15日公司宣布累计早期融资1.8亿美元，由NEA领投。其技术路线联合优化模型、Harness、记忆、工具、通信协议、角色分工与人类监督，利用经过验证的跨任务经验改善未来协作。 把多Agent组织结构、计算效率和持续学习作为独立优化对象。",
+      "findings": "12月15日公司宣布累计早期融资1.8亿美元，由NEA领投。其技术路线联合优化模型、Harness、记忆、工具、通信协议、角色分工与人类监督，利用经过验证的跨任务经验改善未来协作。",
+      "why_it_matters": "把多Agent组织结构、计算效率和持续学习作为独立优化对象。",
+      "published": "2026-12-15",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.globenewswire.com/news-release/2026/12/15/3421527/0/en/all-purpose-debuts-with-180-million-to-build-safe-capable-and-efficient-collective-intelligence.html"
+        }
+      ],
+      "topics": [
+        "product",
+        "self-evolution",
+        "work"
+      ]
+    },
+    {
       "title": "RSI-Drift：静默环境变化破坏自进化经验",
       "summary": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。",
       "intro": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。",
       "detail": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。 建立技能有效期、环境变化检测及重新验证机制。",
       "findings": "165项跨电商、部署及机器学习流程的多轮任务，基于真实API变更构造静默漂移。闭源模型准确率由稳定时91%–100%降至41%–60%，超过83%的错误结果被报告为完成。允许修改改进流程仍不能完全恢复。",
       "why_it_matters": "建立技能有效期、环境变化检测及重新验证机制。",
-      "published": "2026-12-15",
+      "published": "2026-12-14",
       "score": 98,
       "sources": [
         {
@@ -108,27 +129,6 @@
         "continual-learning",
         "environments",
         "self-evolution"
-      ]
-    },
-    {
-      "title": "FLEx：从失败轨迹反向引导搜索与数据生成",
-      "summary": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
-      "intro": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。",
-      "detail": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。 用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
-      "findings": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
-      "why_it_matters": "用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
-      "published": "2026-12-15",
-      "score": 98,
-      "sources": [
-        {
-          "name": "原文",
-          "url": "https://arxiv.org/abs/2612.21487"
-        }
-      ],
-      "topics": [
-        "data-synthesis",
-        "self-evolution",
-        "training"
       ]
     },
     {
@@ -150,6 +150,27 @@
         "evaluation",
         "product",
         "tool-use"
+      ]
+    },
+    {
+      "title": "FLEx：从失败轨迹反向引导搜索与数据生成",
+      "summary": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "intro": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。",
+      "detail": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。 用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "findings": "利用同一模型在干净上下文与失败反馈上下文的Logit差异，外推避开错误预测偏移。数学、代码及指令任务平均solve@8比独立采样高3.3个百分点；相同训练Token下，采集轨迹的OOD pass@8高8.7个百分点。",
+      "why_it_matters": "用失败轨迹生成有区分度的探索数据，而非只做顺序反思。",
+      "published": "2026-12-15",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21487"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "self-evolution",
+        "training"
       ]
     },
     {
