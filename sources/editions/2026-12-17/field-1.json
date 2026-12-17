@@ -1,0 +1,394 @@
+{
+  "date": "2026-12-17",
+  "field": "field-1",
+  "items": [
+    {
+      "title": "Scale AI FEAL：真实实验记录驱动的科学 Agent 评测",
+      "summary": "覆盖九个领域、90类实验和2317个实例，通过真实仪器记录与物理模拟构建交互环境。最强模型单实例通过率75%–80%，完整通过同类实验全部变体的最高比例仅16.7%。已分类失败中50.1%涉及测量误读、伪信号或证据不足。",
+      "intro": "覆盖九个领域、90类实验和2317个实例，通过真实仪器记录与物理模拟构建交互环境。",
+      "detail": "实验环境保存仪器设置、样本、时间预算和连续测量状态，由原实验科学家检查模拟与评分。公开展示资源为10类，其余80类暂不公开；展示数据并非可直接用于训练的开放数据。",
+      "findings": "覆盖九个领域、90类实验和2317个实例，通过真实仪器记录与物理模拟构建交互环境。最强模型单实例通过率75%–80%，完整通过同类实验全部变体的最高比例仅16.7%。已分类失败中50.1%涉及测量误读、伪信号或证据不足。",
+      "why_it_matters": "研究跨仪器迁移的实验判断力、主动测量、异常识别和停止策略。",
+      "published": "2026-12-16",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://labs.scale.com/blog/feal-the-first-exam-for-agentic-laboratories"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://labs.scale.com/papers/feal-the-first-exam-for-agentic-laboratories"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "science"
+      ]
+    },
+    {
+      "title": "TraceGym：从真实失败抽象 Failure Contract 并重构环境",
+      "summary": "从真实失败中提炼错误决策、正确替代、前置条件和不变量，在独立任务池中最小化修改环境，保留任务目标及原始验证器。225个环境训练后，Qwen3.6-27B在Terminal-Bench 2.1从48.8%升至56.2%，同任务池RL为50.3%。目标错误类别匹配率52.7%，新增干预文件仅在28.7%的Rollout中被读取。",
+      "intro": "从真实失败中提炼错误决策、正确替代、前置条件和不变量，在独立任务池中最小化修改环境，保留任务目标及原始验证器。",
+      "detail": "从89项评测任务收集280条成功和120条失败轨迹，筛出10种重复失败机制；环境种子来自TMax-15K。新增信息工件而不重写评分器，再用自生成成功轨迹RFT及七轮课程GRPO。",
+      "findings": "从真实失败中提炼错误决策、正确替代、前置条件和不变量，在独立任务池中最小化修改环境，保留任务目标及原始验证器。225个环境训练后，Qwen3.6-27B在Terminal-Bench 2.1从48.8%升至56.2%，同任务池RL为50.3%。目标错误类别匹配率52.7%，新增干预文件仅在28.7%的Rollout中被读取。",
+      "why_it_matters": "应配对测试干预是否被观察、是否触发指定决策、是否造成结果变化；将提供失败种子的任务与完全独立任务分开评价。",
+      "published": "2026-12-15",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23755"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://bbsngg.github.io/tracegym/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "PACE：学习进度驱动的失败前缀课程",
+      "summary": "将真实执行中的错误前缀按任务类型和失败类别分组，优先训练近期错误率下降更快的类别。组内根据策略漂移、复用次数与预测熵选择中间状态，联合完整及部分Rollout训练。ALFWorld、WebShop和搜索问答实验验证了方法。",
+      "intro": "将真实执行中的错误前缀按任务类型和失败类别分组，优先训练近期错误率下降更快的类别。",
+      "detail": "完整Rollout持续更新错误统计并维持从初始状态学习的能力，局部Rollout结合结果优势与技能条件自蒸馏的Token优势。",
+      "findings": "将真实执行中的错误前缀按任务类型和失败类别分组，优先训练近期错误率下降更快的类别。组内根据策略漂移、复用次数与预测熵选择中间状态，联合完整及部分Rollout训练。ALFWorld、WebShop和搜索问答实验验证了方法。",
+      "why_it_matters": "比较错误率、学习进度与相对能力差，研究哪些历史失败仍适合当前Student。",
+      "published": "2026-12-14",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23090"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "Sage Evolve 1.0：模型与独立动态评测共同进化",
+      "summary": "上海AI Lab将能力诊断、数据生成和后训练与独立黑盒动态评测分为两个循环。开放Sage-Evolve-35B及后训练框架，MRCR 256K从39.32升至95.84，LiveCodeBench Pro从49.15升至81.16。训练侧只接收受控反馈，不直接接触评测题及评分细节。",
+      "intro": "上海AI Lab将能力诊断、数据生成和后训练与独立黑盒动态评测分为两个循环。",
+      "detail": "Sage Atlas以动态能力矩阵维护评价任务，Experiment Tree Memory保存实验假设、模型谱系、失败原因及验证经验。模型主要针对长上下文进行后训练。",
+      "findings": "上海AI Lab将能力诊断、数据生成和后训练与独立黑盒动态评测分为两个循环。开放Sage-Evolve-35B及后训练框架，MRCR 256K从39.32升至95.84，LiveCodeBench Pro从49.15升至81.16。训练侧只接收受控反馈，不直接接触评测题及评分细节。",
+      "why_it_matters": "研究动态评测的代际可比性、训练信息隔离和长期未公开锚点。",
+      "published": "2026-12-15",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.24800"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://github.com/InternLM/Sage-Evolve"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://huggingface.co/internlm/Sage-Evolve-35B"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "SAFER：在策略自蒸馏的监督饱和与 Token 价值",
+      "summary": "材料科学诊断中，Teacher高置信且同意Student的位置占94.1%，强制续写收益仅0.1个百分点；明确纠正的位置占3.2%，收益6.1个百分点。SAFER在回答和Token两级重新分配监督权重，同时保持总体损失系数规模。多领域实验报告改善峰值与最终检查点。",
+      "intro": "材料科学诊断中，Teacher高置信且同意Student的位置占94.1%，强制续写收益仅0.1个百分点；明确纠正的位置占3.2%，收益6.1个百分点。",
+      "detail": "诊断通过强制续写比较位置类型；Teacher不确定位置占2.7%，干预收益3.3个百分点。这些是干预效果而非逐Token梯度贡献。",
+      "findings": "材料科学诊断中，Teacher高置信且同意Student的位置占94.1%，强制续写收益仅0.1个百分点；明确纠正的位置占3.2%，收益6.1个百分点。SAFER在回答和Token两级重新分配监督权重，同时保持总体损失系数规模。多领域实验报告改善峰值与最终检查点。",
+      "why_it_matters": "将训练数据质量从样本级推进到决策位置级，比较KL、纠正位置、置信度与因果续写收益。",
+      "published": "2026-12-15",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23791"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "Hinge：利用上下文压缩边界分配长程 RL 信用",
+      "summary": "从共享的压缩前历史分叉多个续跑，将前缀贡献与后续决策贡献区分。Qwen3.5-9B在SWE-bench Verified达到52.4%，超过CompactionRL和GRPO。共同解决的任务上，环境动作减少30.7%–39.1%，生成Token减少7.6%–21.7%。",
+      "intro": "从共享的压缩前历史分叉多个续跑，将前缀贡献与后续决策贡献区分。",
+      "detail": "使用已有真实软件环境及上下文压缩位置，而非重新合成环境；优先为具有中间成功率和较早压缩点的任务分配分叉预算。",
+      "findings": "从共享的压缩前历史分叉多个续跑，将前缀贡献与后续决策贡献区分。Qwen3.5-9B在SWE-bench Verified达到52.4%，超过CompactionRL和GRPO。共同解决的任务上，环境动作减少30.7%–39.1%，生成Token减少7.6%–21.7%。",
+      "why_it_matters": "将失败前缀、摘要质量与执行决策分别归因，设计更精确的局部训练。",
+      "published": "2026-12-15",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23859"
+        }
+      ],
+      "topics": [
+        "coding",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "Theta：直接学习神经网络权重的基础模型",
+      "summary": "Weight Space Labs使用约5万个模型、170B Weight Tokens训练权重自编码器，在可微潜空间进行权重优化。小型CNN达到指定准确率的优化步数从7934降到2822，但单步耗时仍高于Adam。12月8日已发布项目，本期新增完整论文。",
+      "intro": "Weight Space Labs使用约5万个模型、170B Weight Tokens训练权重自编码器，在可微潜空间进行权重优化。",
+      "detail": "每个Weight Token包含256个原始参数值，提供200M、1B和3B规模。六个视觉网络的原始平均准确率77.7%，Theta-3B重建后55.0%，十步修复后65.3%。",
+      "findings": "Weight Space Labs使用约5万个模型、170B Weight Tokens训练权重自编码器，在可微潜空间进行权重优化。小型CNN达到指定准确率的优化步数从7934降到2822，但单步耗时仍高于Adam。12月8日已发布项目，本期新增完整论文。",
+      "why_it_matters": "将权重重建质量、实际功能保持、优化步数和墙钟成本分别评价。",
+      "published": "2026-12-16",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.25075"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://weightspacelabs.ai/theta/"
+        }
+      ],
+      "topics": [
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "RSI-Index：统一长程 AI 研发评价基础设施",
+      "summary": "首版整合13个Benchmark、104项长程任务，使用统一难度加权分数，覆盖七个模型的728次运行。CPU/GPU任务通过可组合运行时执行，冻结提交在独立容器评分。增加推理或时间预算的平均收益有限，不同Benchmark间仍存在明显能力差异。",
+      "intro": "首版整合13个Benchmark、104项长程任务，使用统一难度加权分数，覆盖七个模型的728次运行。",
+      "detail": "Novix-Infra将异构研究环境、预算和评分封装，并保留研究轨迹以比较方法差异。",
+      "findings": "首版整合13个Benchmark、104项长程任务，使用统一难度加权分数，覆盖七个模型的728次运行。CPU/GPU任务通过可组合运行时执行，冻结提交在独立容器评分。增加推理或时间预算的平均收益有限，不同Benchmark间仍存在明显能力差异。",
+      "why_it_matters": "统一评测接口与隔离验证，但避免将一阶研发成绩直接当作二阶递归改进证据。",
+      "published": "2026-12-15",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23623"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://rsi-index.sh/"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "science"
+      ]
+    },
+    {
+      "title": "SWE-sweep-GUI：让 Coding Agent 自主发现真实软件 Bug",
+      "summary": "覆盖110个真实Linux桌面应用和2312个历史Bug，Agent仅获得软件及手册，在六小时内自主设计测试。21种配置中最佳只发现13.06%的参考Bug，多数不足5%。告知具体触发场景后发现率升至92%。",
+      "intro": "覆盖110个真实Linux桌面应用和2312个历史Bug，Agent仅获得软件及手册，在六小时内自主设计测试。",
+      "detail": "与已知问题修复不同，任务不预先提供具体错误目标。只告知功能区域，发现率仍仅约25%。",
+      "findings": "覆盖110个真实Linux桌面应用和2312个历史Bug，Agent仅获得软件及手册，在六小时内自主设计测试。21种配置中最佳只发现13.06%的参考Bug，多数不足5%。告知具体触发场景后发现率升至92%。",
+      "why_it_matters": "从真实历史缺陷构建测试设计训练环境，分别衡量场景探索与GUI操作能力。",
+      "published": "2026-12-15",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23840"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "FalseLead：从真实科研记录发现错误结论",
+      "summary": "以真实语言模型训练项目的实验记录构造33项审计任务，要求找到误导性结论并提供当时已有的证据。最佳系统单次平均召回38.9%，合并六个系统18次运行提高到84.6%。历史研究记忆中错误积累可能破坏后续自进化。",
+      "intro": "以真实语言模型训练项目的实验记录构造33项审计任务，要求找到误导性结论并提供当时已有的证据。",
+      "detail": "保留各时间点可见的研究记录，专家标注随后纠正且此前已有证据的错误，独立审计需区分推测与证据。",
+      "findings": "以真实语言模型训练项目的实验记录构造33项审计任务，要求找到误导性结论并提供当时已有的证据。最佳系统单次平均召回38.9%，合并六个系统18次运行提高到84.6%。历史研究记忆中错误积累可能破坏后续自进化。",
+      "why_it_matters": "可将互补审计结果用于训练独立研究记忆审计器。",
+      "published": "2026-12-14",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23467"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "science"
+      ]
+    },
+    {
+      "title": "More Agents, More Echo：更多 Agent 可能放大共享错误",
+      "summary": "当共享信息支持错误结论，而正确信息分散在不同成员时，增加Agent会重复放大共同证据。通过交换短事实指纹，只发送接收者缺少的信息，Gemma准确率从30.0%升至93.8%。17个Agent时改进方法仍超过91%，默认协议仅10.2%。",
+      "intro": "当共享信息支持错误结论，而正确信息分散在不同成员时，增加Agent会重复放大共同证据。",
+      "detail": "利用接收者的信息持有状态去重，而非仅从发送者角度选择消息，无需额外训练。",
+      "findings": "当共享信息支持错误结论，而正确信息分散在不同成员时，增加Agent会重复放大共同证据。通过交换短事实指纹，只发送接收者缺少的信息，Gemma准确率从30.0%升至93.8%。17个Agent时改进方法仍超过91%，默认协议仅10.2%。",
+      "why_it_matters": "与多Agent扩展律结合，区分计算并行收益、信息多样性和通信相关性。",
+      "published": "2026-12-15",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.24280"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "work"
+      ]
+    },
+    {
+      "title": "Audited Discovery：将科学探索与独立统计报告分离",
+      "summary": "五个科研Agent在已知真值环境中报告的错误发现率为18%–66%。让Agent在探索数据上登记候选结论，再用未暴露数据进行独立审计和FDR控制，可将观察到的错误发现率降至不超过1.3%。真实神经科学数据上的盲审也显示可信度改善。",
+      "intro": "五个科研Agent在已知真值环境中报告的错误发现率为18%–66%。",
+      "detail": "独立审计并不保证发现数量总是提高；相比未控制的原始报告，一个系统真实发现增加63%，其余四个减少5.5%–35%。",
+      "findings": "五个科研Agent在已知真值环境中报告的错误发现率为18%–66%。让Agent在探索数据上登记候选结论，再用未暴露数据进行独立审计和FDR控制，可将观察到的错误发现率降至不超过1.3%。真实神经科学数据上的盲审也显示可信度改善。",
+      "why_it_matters": "将探索预算和最终证据质量分离优化，避免重复使用验证集导致虚假发现。",
+      "published": "2026-12-15",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23740"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "science"
+      ]
+    },
+    {
+      "title": "LLM-as-a-Judge：评分器误差需要进入置信区间",
+      "summary": "常见Benchmark把LLM评分器当作无误差测量，可能导致通过率偏差及置信区间过窄。论文给出基于分类误差校准的估计方法，示例中区间扩大近六倍。七项已发表评价中多数缺少复现校正所需的分类误差率。",
+      "intro": "常见Benchmark把LLM评分器当作无误差测量，可能导致通过率偏差及置信区间过窄。",
+      "detail": "需要估计评分器的假阳性与假阴性，并传播有限校准样本的不确定性。",
+      "findings": "常见Benchmark把LLM评分器当作无误差测量，可能导致通过率偏差及置信区间过窄。论文给出基于分类误差校准的估计方法，示例中区间扩大近六倍。七项已发表评价中多数缺少复现校正所需的分类误差率。",
+      "why_it_matters": "将Verifier误差、人工校准成本和模型真实能力估计纳入统一评测。",
+      "published": "2026-12-15",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.25066"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "NVIDIA NeMo Safe Synthesizer：结构化事件与文本联合合成",
+      "summary": "面向含敏感信息的企业序列数据，联合建模数值、类别和自由文本字段，并保持实体内事件顺序。支持在客户管理环境中训练和生成。论文通过两个公开数据集提供可复现的技术示例。",
+      "intro": "面向含敏感信息的企业序列数据，联合建模数值、类别和自由文本字段，并保持实体内事件顺序。",
+      "detail": "适用于工单、日志与业务生命周期等结构化及自然语言混合序列；客户私有数据结果未公开。",
+      "findings": "面向含敏感信息的企业序列数据，联合建模数值、类别和自由文本字段，并保持实体内事件顺序。支持在客户管理环境中训练和生成。论文通过两个公开数据集提供可复现的技术示例。",
+      "why_it_matters": "用于构造符合时间与实体依赖的企业Agent环境种子。",
+      "published": "2026-12-14",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23422"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "training",
+        "work"
+      ]
+    },
+    {
+      "title": "Reverse-Verify-then-Forward：从最终交付物反向生成中间监督",
+      "summary": "针对增量文档生成缺少中间真值的问题，从完整文档反向构造每个对话阶段的部分状态。比较正向与反向生成及不同模型审核组合，再筛选数据用于小模型训练。为长程交付物构造中间监督提供参考。",
+      "intro": "针对增量文档生成缺少中间真值的问题，从完整文档反向构造每个对话阶段的部分状态。",
+      "detail": "将最终文档作为种子，先拆分并验证中间状态与当时可见的证据一致性，再用于正向学习。",
+      "findings": "针对增量文档生成缺少中间真值的问题，从完整文档反向构造每个对话阶段的部分状态。比较正向与反向生成及不同模型审核组合，再筛选数据用于小模型训练。为长程交付物构造中间监督提供参考。",
+      "why_it_matters": "可迁移到软件、办公及科学任务的黄金中间状态生成。",
+      "published": "2026-12-15",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.24101"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "Google Gemini Titanium：面向专业软件防御的模型",
+      "summary": "Google DeepMind发布专业软件安全模型Gemini Titanium，利用模拟安全环境加强专业判断及防御修复能力。通过Fairwind Beacon向经过审核的合作伙伴开放。展示了专项训练环境与企业防御工作流结合的方向。",
+      "intro": "Google DeepMind发布专业软件安全模型Gemini Titanium，利用模拟安全环境加强专业判断及防御修复能力。",
+      "detail": "公开产品定位强调防御用途和受控合作伙伴访问。",
+      "findings": "Google DeepMind发布专业软件安全模型Gemini Titanium，利用模拟安全环境加强专业判断及防御修复能力。通过Fairwind Beacon向经过审核的合作伙伴开放。展示了专项训练环境与企业防御工作流结合的方向。",
+      "why_it_matters": "比较专业环境生成、独立验证与真实修复质量之间的关系。",
+      "published": "2026-12-16",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "product",
+        "safety",
+        "training"
+      ]
+    },
+    {
+      "title": "Meta Muse Video 2 / Image 2：多模态生成与连续编辑",
+      "summary": "Meta发布新图像和视频生成模型，可生成最长30秒同步音视频，并接受图像、视频或音频参考。支持多镜头延展、关键帧编辑及API接入。对多模态反事实数据合成具有潜在价值。",
+      "intro": "Meta发布新图像和视频生成模型，可生成最长30秒同步音视频，并接受图像、视频或音频参考。",
+      "detail": "可保持角色及素材的连续编辑工作流，但生成质量并不自动等同于物理正确性或训练价值。",
+      "findings": "Meta发布新图像和视频生成模型，可生成最长30秒同步音视频，并接受图像、视频或音频参考。支持多镜头延展、关键帧编辑及API接入。对多模态反事实数据合成具有潜在价值。",
+      "why_it_matters": "以独立评测研究合成视频的状态一致性及下游学习收益。",
+      "published": "2026-12-16",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}

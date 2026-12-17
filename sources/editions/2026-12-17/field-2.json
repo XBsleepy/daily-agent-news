@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-17",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "Google Gemini Live Duplex 1 与 LiveAV-Bench：全双工主动交互",
+      "summary": "Google发布实时语音模型Live 1和全双工音视频模型Duplex 1，后者可同时看、听、说并主动插话。Duplex在Full-Duplex-Bench v1.5平均88.4%，Live 1多语言语音任务完成率88%。同期发布LiveAV-Bench评估实时视觉、响应时机与双向打断。",
+      "intro": "Google发布实时语音模型Live 1和全双工音视频模型Duplex 1，后者可同时看、听、说并主动插话。",
+      "detail": "Duplex主要针对英语优化；三个流并行使模型回答时仍能观察新画面。LiveAV-Bench把主动视觉响应、沉默及交互时延纳入评估；与此前Live 1预告不同，本条聚焦正式发布的新全双工模型与新评测。",
+      "findings": "Google发布实时语音模型Live 1和全双工音视频模型Duplex 1，后者可同时看、听、说并主动插话。Duplex在Full-Duplex-Bench v1.5平均88.4%，Live 1多语言语音任务完成率88%。同期发布LiveAV-Bench评估实时视觉、响应时机与双向打断。",
+      "why_it_matters": "将主动Agent从离散轮次扩展到连续时间决策，比较响应时机、打扰成本与任务收益。",
+      "published": "2026-12-16",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        },
+        {
+          "name": "相关资料",
+          "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "personal",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "CertMem：基于不一致数据库理论的长期记忆",
+      "summary": "将事实保存为带来源、有效时间、依赖规则和删除记录的多个版本，而非强制选择最新答案。只有结论在所有优先修复版本中均成立时才返回确定值，否则说明不确定性。三个Benchmark实验显示其能减少依赖变化和部分有序证据导致的错误。",
+      "intro": "将事实保存为带来源、有效时间、依赖规则和删除记录的多个版本，而非强制选择最新答案。",
+      "detail": "基于来源可信度和有效时间形成偏序，对于根路径查询可以多项式时间计算确定答案。",
+      "findings": "将事实保存为带来源、有效时间、依赖规则和删除记录的多个版本，而非强制选择最新答案。只有结论在所有优先修复版本中均成立时才返回确定值，否则说明不确定性。三个Benchmark实验显示其能减少依赖变化和部分有序证据导致的错误。",
+      "why_it_matters": "将记忆冲突解决从生成式猜测转化为可解释的证据与依赖管理。",
+      "published": "2026-12-15",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.24625"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "BoRSI：类脑经验抽象与反向落地的自进化",
+      "summary": "将记忆划分为情景、长期和工作记忆，从历史轨迹抽象具有角色、关系及适用边界的经验锚点。新任务中再绑定当前实体，重建任务特定行动，并用独立验证更新经验。报告DeepSWE留出任务83.93%和AppWorld任务94.64%。",
+      "intro": "将记忆划分为情景、长期和工作记忆，从历史轨迹抽象具有角色、关系及适用边界的经验锚点。",
+      "detail": "抽象过程保留个体证据并巩固共同关系，反向落地避免直接照搬旧任务动作。",
+      "findings": "将记忆划分为情景、长期和工作记忆，从历史轨迹抽象具有角色、关系及适用边界的经验锚点。新任务中再绑定当前实体，重建任务特定行动，并用独立验证更新经验。报告DeepSWE留出任务83.93%和AppWorld任务94.64%。",
+      "why_it_matters": "测量经验在变化环境中的适用性、跨任务迁移和验证后更新。",
+      "published": "2026-12-15",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.24958"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "self-evolution",
+        "skills"
+      ]
+    },
+    {
+      "title": "CapabilityBench：持续数天演化的家庭世界",
+      "summary": "LivingGrid模拟家庭环境在任务前、任务中和任务后持续变化，包括其他人物日常活动。23个场景覆盖操作、跨时间记忆、动态适应和时间事件条件执行。评价Agent能否在正确时机利用历史与当前环境状态。",
+      "intro": "LivingGrid模拟家庭环境在任务前、任务中和任务后持续变化，包括其他人物日常活动。",
+      "detail": "持续世界与静态单次任务不同，Agent必须处理延迟目标和其他主体引起的变化。",
+      "findings": "LivingGrid模拟家庭环境在任务前、任务中和任务后持续变化，包括其他人物日常活动。23个场景覆盖操作、跨时间记忆、动态适应和时间事件条件执行。评价Agent能否在正确时机利用历史与当前环境状态。",
+      "why_it_matters": "用于研究长期Life Agent任务合成、主动干预和跨Episode状态。",
+      "published": "2026-12-14",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23203"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "title": "DiME：生物医学科研中的可验证记忆进化",
+      "summary": "固定基础模型，将研究经验保存至外部可追踪记忆。将轨迹拆为证据条目，可靠条目保留、不确定条目隔离，再抽象为可复用原则。适用于反馈延迟且科研结论需独立验证的连续研究。",
+      "intro": "固定基础模型，将研究经验保存至外部可追踪记忆。",
+      "detail": "每个记忆条目保留来源，原则可以检查、修订或删除，模型权重保持不变。",
+      "findings": "固定基础模型，将研究经验保存至外部可追踪记忆。将轨迹拆为证据条目，可靠条目保留、不确定条目隔离，再抽象为可复用原则。适用于反馈延迟且科研结论需独立验证的连续研究。",
+      "why_it_matters": "将经验可靠性和泛化性分开验证，研究无即时标签条件下的持续学习。",
+      "published": "2026-12-15",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.24873"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "memory",
+        "science"
+      ]
+    },
+    {
+      "title": "Naver Bird：正式上线周期性需求预测 Life Agent",
+      "summary": "12月16日正式发布Bird移动应用，连接购物、预约、地图、邮件和日历。可学习周期性生活规律，在需求临近时主动建议并准备执行。采用邀请制逐步开放，预约确认与支付仍需用户批准。",
+      "intro": "12月16日正式发布Bird移动应用，连接购物、预约、地图、邮件和日历。",
+      "detail": "此前12月13日报道的是预告，此次为正式上线。原生服务API与用户级密钥隔离支持生活服务执行及记忆存储。",
+      "findings": "12月16日正式发布Bird移动应用，连接购物、预约、地图、邮件和日历。可学习周期性生活规律，在需求临近时主动建议并准备执行。采用邀请制逐步开放，预约确认与支付仍需用户批准。",
+      "why_it_matters": "研究周期行为记忆、未来需求预测与主动帮助的实际用户效用。",
+      "published": "2026-12-16",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.navercorp.com/media/pressReleasesDetail?seq=10035002"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "MemForage：通过 RL 学习主动记忆搜索",
+      "summary": "将长期对话问答中的记忆检索建模为多轮证据探索过程。Agent在结构化情景记忆中自主选择搜索动作、继续探索或停止。通过强化学习优化最终问答和搜索策略。",
+      "intro": "将长期对话问答中的记忆检索建模为多轮证据探索过程。",
+      "detail": "区别于一次向量检索，模型可以根据已获得的证据决定下一次查询方向。",
+      "findings": "将长期对话问答中的记忆检索建模为多轮证据探索过程。Agent在结构化情景记忆中自主选择搜索动作、继续探索或停止。通过强化学习优化最终问答和搜索策略。",
+      "why_it_matters": "比较主动检索与固定Top-K在准确率、搜索成本和长期证据覆盖上的差异。",
+      "published": "2026-12-14",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23512"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "Meta Muse Video 2 / Image 2：多模态生成与连续编辑",
+      "summary": "Meta发布新图像和视频生成模型，可生成最长30秒同步音视频，并接受图像、视频或音频参考。支持多镜头延展、关键帧编辑及API接入。对多模态反事实数据合成具有潜在价值。",
+      "intro": "Meta发布新图像和视频生成模型，可生成最长30秒同步音视频，并接受图像、视频或音频参考。",
+      "detail": "可保持角色及素材的连续编辑工作流，但生成质量并不自动等同于物理正确性或训练价值。",
+      "findings": "Meta发布新图像和视频生成模型，可生成最长30秒同步音视频，并接受图像、视频或音频参考。支持多镜头延展、关键帧编辑及API接入。对多模态反事实数据合成具有潜在价值。",
+      "why_it_matters": "以独立评测研究合成视频的状态一致性及下游学习收益。",
+      "published": "2026-12-16",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://research.meta.ai/blog/muse-video2-and-image2"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}

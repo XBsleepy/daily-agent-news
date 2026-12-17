@@ -1,0 +1,1 @@
+今日主线：失败机制保持的环境合成、动态独立评测、科学仪器操作、局部信用分配与全双工Personal Agent。已报道的ArtRL、RESCUE及Nemotron Decision不再重复；Bird正式上线、Duplex新模型和Theta论文公开属于新增内容。
