@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-18",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "Anthropic Claude Conjectures：大规模科研 Agent 发现与验证闭环",
+      "summary": "数千 Claude Agent 分析公开科学数据，产生数万候选生物学发现，精选数百条进入公开目录。四项已获得初步实验支持，Anthropic 提供最高1亿美元科研资助。",
+      "intro": "数千 Claude Agent 分析公开科学数据，产生数万候选生物学发现，精选数百条进入公开目录。",
+      "detail": "科研团队将自动提出、交叉审查与人类实验验证分开；开放目录让研究者查看证据、研究价值与后续研究建议。",
+      "findings": "数千 Claude Agent 分析公开科学数据，产生数万候选生物学发现，精选数百条进入公开目录。四项已获得初步实验支持，Anthropic 提供最高1亿美元科研资助。",
+      "why_it_matters": "这是组织化科研 Agent 的真实应用，值得研究候选假设质量、验证资源分配与实际科研产出。",
+      "published": "2026-12-17",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.anthropic.com/conjectures"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "science"
+      ]
+    },
+    {
+      "title": "SmolSwarm：通过自蒸馏学习多 Agent 协作",
+      "summary": "HF 使用4119条成功协作轨迹微调Qwen3.5-9B。四个训练后Agent在AoPS达到76.0%，16个基础Agent为74.6%，输出Token减少约4.8倍。单人解题SFT反而降低团队表现。",
+      "intro": "HF 使用4119条成功协作轨迹微调Qwen3.5-9B。",
+      "detail": "数据按正确性、轨迹质量和真实消息互动过滤，损失仅计算当前Agent自己的输出，不训练其队友消息；公开模型、数据、训练和评测代码。",
+      "findings": "HF 使用4119条成功协作轨迹微调Qwen3.5-9B。四个训练后Agent在AoPS达到76.0%，16个基础Agent为74.6%，输出Token减少约4.8倍。单人解题SFT反而降低团队表现。",
+      "why_it_matters": "独立训练通信行为，比较相同总预算下的个体与集体收益，并研究组织规模迁移。",
+      "published": "2026-12-17",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://huggingface.co/blog/smolswarm"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "VideoFoundry：目标模型反馈驱动的视频数据工厂",
+      "summary": "Collector依据验证反馈改写视频搜索查询，Annotator依据目标模型学习结果更新标注策略。两个骨干、六项基准实验优于固定数据管线；作者报告相较人工标注约10.3倍成本优势、6.9倍速度优势。",
+      "intro": "Collector依据验证反馈改写视频搜索查询，Annotator依据目标模型学习结果更新标注策略。",
+      "detail": "系统从任务描述开始收集视频，迭代调整采集与标注，不把固定视频池作为前提；目标模型训练后的表现反馈给数据策略。",
+      "findings": "Collector依据验证反馈改写视频搜索查询，Annotator依据目标模型学习结果更新标注策略。两个骨干、六项基准实验优于固定数据管线；作者报告相较人工标注约10.3倍成本优势、6.9倍速度优势。",
+      "why_it_matters": "可将训练收益作为数据生产控制信号，分别消融检索、标注和验证器对最终学习效果的贡献。",
+      "published": "2026-12-16",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.26190"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "NavRSI：多目标 Pareto 前沿驱动 Harness 自进化",
+      "summary": "同时优化任务效用、安全、Token和工具调用成本，依据当前Pareto前沿动态选择搜索方向。NavSkill记录不同目标的成功与失败修改；四个Benchmark、五种模型验证了方法。",
+      "intro": "同时优化任务效用、安全、Token和工具调用成本，依据当前Pareto前沿动态选择搜索方向。",
+      "detail": "在固定骨干与工具的条件下，优化器选择欠优化目标或探索稀疏权衡区域，先小规模筛选候选，再完整评测。",
+      "findings": "同时优化任务效用、安全、Token和工具调用成本，依据当前Pareto前沿动态选择搜索方向。NavSkill记录不同目标的成功与失败修改；四个Benchmark、五种模型验证了方法。",
+      "why_it_matters": "将RSI从单一分数最大化转为多目标搜索，测量每次修改的边际效用与代价。",
+      "published": "2026-12-16",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.25663"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "AI Science Navigator：系统化选择值得AI研究的科学问题",
+      "summary": "从24个领域的24349条研究问题记录中筛选AI适用机会，并用文献证据辅助生成研究计划。针对四个候选问题的研究取得可测量性能增益。",
+      "intro": "从24个领域的24349条研究问题记录中筛选AI适用机会，并用文献证据辅助生成研究计划。",
+      "detail": "研究将任务选择视为科学发现的独立阶段，筛出满足AI readiness标准且AI进展有限的候选问题；证据改善了研究计划评价。",
+      "findings": "从24个领域的24349条研究问题记录中筛选AI适用机会，并用文献证据辅助生成研究计划。针对四个候选问题的研究取得可测量性能增益。",
+      "why_it_matters": "可构建科学任务发现、可学习性估计和真实验证之间的上游数据生产闭环。",
+      "published": "2026-12-15",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23625"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "science"
+      ]
+    }
+  ]
+}

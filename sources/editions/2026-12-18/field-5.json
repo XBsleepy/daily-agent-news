@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-18",
+  "field": "field-5",
+  "items": [
+    {
+      "title": "Anthropic Claude Conjectures：大规模科研 Agent 发现与验证闭环",
+      "summary": "数千 Claude Agent 分析公开科学数据，产生数万候选生物学发现，精选数百条进入公开目录。四项已获得初步实验支持，Anthropic 提供最高1亿美元科研资助。",
+      "intro": "数千 Claude Agent 分析公开科学数据，产生数万候选生物学发现，精选数百条进入公开目录。",
+      "detail": "科研团队将自动提出、交叉审查与人类实验验证分开；开放目录让研究者查看证据、研究价值与后续研究建议。",
+      "findings": "数千 Claude Agent 分析公开科学数据，产生数万候选生物学发现，精选数百条进入公开目录。四项已获得初步实验支持，Anthropic 提供最高1亿美元科研资助。",
+      "why_it_matters": "这是组织化科研 Agent 的真实应用，值得研究候选假设质量、验证资源分配与实际科研产出。",
+      "published": "2026-12-17",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.anthropic.com/conjectures"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "science"
+      ]
+    },
+    {
+      "title": "SmolSwarm：通过自蒸馏学习多 Agent 协作",
+      "summary": "HF 使用4119条成功协作轨迹微调Qwen3.5-9B。四个训练后Agent在AoPS达到76.0%，16个基础Agent为74.6%，输出Token减少约4.8倍。单人解题SFT反而降低团队表现。",
+      "intro": "HF 使用4119条成功协作轨迹微调Qwen3.5-9B。",
+      "detail": "数据按正确性、轨迹质量和真实消息互动过滤，损失仅计算当前Agent自己的输出，不训练其队友消息；公开模型、数据、训练和评测代码。",
+      "findings": "HF 使用4119条成功协作轨迹微调Qwen3.5-9B。四个训练后Agent在AoPS达到76.0%，16个基础Agent为74.6%，输出Token减少约4.8倍。单人解题SFT反而降低团队表现。",
+      "why_it_matters": "独立训练通信行为，比较相同总预算下的个体与集体收益，并研究组织规模迁移。",
+      "published": "2026-12-17",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://huggingface.co/blog/smolswarm"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "VideoFoundry：目标模型反馈驱动的视频数据工厂",
+      "summary": "Collector依据验证反馈改写视频搜索查询，Annotator依据目标模型学习结果更新标注策略。两个骨干、六项基准实验优于固定数据管线；作者报告相较人工标注约10.3倍成本优势、6.9倍速度优势。",
+      "intro": "Collector依据验证反馈改写视频搜索查询，Annotator依据目标模型学习结果更新标注策略。",
+      "detail": "系统从任务描述开始收集视频，迭代调整采集与标注，不把固定视频池作为前提；目标模型训练后的表现反馈给数据策略。",
+      "findings": "Collector依据验证反馈改写视频搜索查询，Annotator依据目标模型学习结果更新标注策略。两个骨干、六项基准实验优于固定数据管线；作者报告相较人工标注约10.3倍成本优势、6.9倍速度优势。",
+      "why_it_matters": "可将训练收益作为数据生产控制信号，分别消融检索、标注和验证器对最终学习效果的贡献。",
+      "published": "2026-12-16",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.26190"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "Mistral 5 Nano / Flash：开放权重 Agent 模型与真实工程评测",
+      "summary": "Nano 为95B总参数/7B激活，Flash 为422B/24B，均为MoE。联合NVIDIA预训练后由Mistral后训练；Flash 在200项内部真实PR任务上自评pass@1达77%。另构建301项多轮工作任务。",
+      "intro": "Nano 为95B总参数/7B激活，Flash 为422B/24B，均为MoE。",
+      "detail": "两款模型处于预览阶段，采用修改版开放权重许可。内部任务由未进入训练的已合并PR转化，工作评测关注虚报测试、遗漏约束与工具循环。",
+      "findings": "Nano 为95B总参数/7B激活，Flash 为422B/24B，均为MoE。联合NVIDIA预训练后由Mistral后训练；Flash 在200项内部真实PR任务上自评pass@1达77%。另构建301项多轮工作任务。",
+      "why_it_matters": "真实PR和多轮工作流可作为可验证训练环境；模型大小、执行成本和真实交付能力应联合比较。",
+      "published": "2026-12-17",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://mistral.ai/news/mistral-5/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "product",
+        "training"
+      ]
+    },
+    {
+      "title": "NavRSI：多目标 Pareto 前沿驱动 Harness 自进化",
+      "summary": "同时优化任务效用、安全、Token和工具调用成本，依据当前Pareto前沿动态选择搜索方向。NavSkill记录不同目标的成功与失败修改；四个Benchmark、五种模型验证了方法。",
+      "intro": "同时优化任务效用、安全、Token和工具调用成本，依据当前Pareto前沿动态选择搜索方向。",
+      "detail": "在固定骨干与工具的条件下，优化器选择欠优化目标或探索稀疏权衡区域，先小规模筛选候选，再完整评测。",
+      "findings": "同时优化任务效用、安全、Token和工具调用成本，依据当前Pareto前沿动态选择搜索方向。NavSkill记录不同目标的成功与失败修改；四个Benchmark、五种模型验证了方法。",
+      "why_it_matters": "将RSI从单一分数最大化转为多目标搜索，测量每次修改的边际效用与代价。",
+      "published": "2026-12-16",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.25663"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "ProSeek-Bench：主动帮助的需求、时机与证据联合评测",
+      "summary": "373个可回放手机场景，评估何时搜索、等待或提出帮助。13个多模态模型中最佳需求识别F1为61.0%，证据支持F1仅42.6%。移除持久状态后长程Evidence F1相对下降63.9%–78.2%。",
+      "intro": "373个可回放手机场景，评估何时搜索、等待或提出帮助。",
+      "detail": "场景分GUI-only、Active和Long-Term，区分环境中存在的信息与Agent真正获取的证据；按Need–Time–Evidence逐层评分。",
+      "findings": "373个可回放手机场景，评估何时搜索、等待或提出帮助。13个多模态模型中最佳需求识别F1为61.0%，证据支持F1仅42.6%。移除持久状态后长程Evidence F1相对下降63.9%–78.2%。",
+      "why_it_matters": "可直接用于研究主动干预策略、最小充分检索和长期任务状态。",
+      "published": "2026-12-16",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.26541"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "LifeArcBench：中国生活服务中的长期任务委托",
+      "summary": "10个虚拟用户、8座城市、600个连续任务，覆盖825天模拟生活。12个模型最佳成功率78%；提供关键原始记录可将四个代表模型的长程任务成绩从13.3%–35.0%提高到61.7%–86.7%。",
+      "intro": "10个虚拟用户、8座城市、600个连续任务，覆盖825天模拟生活。",
+      "detail": "环境含交易账本、七个只读连接器与家庭长期记忆；确定性代码验证硬约束，微调4B评分模型判断语义。每个用户的历史由9.2K增长至166.8K Token。",
+      "findings": "10个虚拟用户、8座城市、600个连续任务，覆盖825天模拟生活。12个模型最佳成功率78%；提供关键原始记录可将四个代表模型的长程任务成绩从13.3%–35.0%提高到61.7%–86.7%。",
+      "why_it_matters": "长期个人助手的主要瓶颈之一是跨领域主动检索规划，而非单纯增加记忆容量。",
+      "published": "2026-12-16",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.26010"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "MolmoWeb2：开放真实网页 Agent RL 训练链路",
+      "summary": "开放2B、4B、9B、27B模型及数据、检查点、代码。27B在Online-Mind2Web达到75.3%，Odysseys完整成功率46.0%；真实网页RL收益最大，异步训练单步约加速3倍。",
+      "intro": "开放2B、4B、9B、27B模型及数据、检查点、代码。",
+      "detail": "训练配方包含SFT、Harness、实时网页RL与安全数据；RL后出现更频繁的错误恢复，DeepShop给出最终答案比例由64.7%升至84.2%。此条为12月17日公开的技术报告增量。",
+      "findings": "开放2B、4B、9B、27B模型及数据、检查点、代码。27B在Online-Mind2Web达到75.3%，Odysseys完整成功率46.0%；真实网页RL收益最大，异步训练单步约加速3倍。",
+      "why_it_matters": "可复现对比真实网页与模拟环境、轨迹质量、奖励设计和训练采样效率。",
+      "published": "2026-12-16",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.27067"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "tool-use",
+        "training"
+      ]
+    },
+    {
+      "title": "Toy Challenge：视觉 Agent 的主动探索与归纳瓶颈",
+      "summary": "107项交互式模拟玩具任务区分感知、控制、探索和归纳。GPT-6.2 Astra由感知100%降至归纳60.5%，10个模型中6个归纳低于15%。增加推理预算更有助于利用已知信息，而非发现隐藏状态。",
+      "intro": "107项交互式模拟玩具任务区分感知、控制、探索和归纳。",
+      "detail": "模型仅获得视觉反馈，不能依赖文本状态或奖励提示；同一归纳任务重复执行仍存在可靠性问题。",
+      "findings": "107项交互式模拟玩具任务区分感知、控制、探索和归纳。GPT-6.2 Astra由感知100%降至归纳60.5%，10个模型中6个归纳低于15%。增加推理预算更有助于利用已知信息，而非发现隐藏状态。",
+      "why_it_matters": "可分离视觉理解、主动信息获取、环境规律学习和完成验证等不同能力。",
+      "published": "2026-12-16",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.26079"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "InnovatorVL-v2：失败引导合成与视觉Token信用分配",
+      "summary": "基于Qwen3.5-9B组合数据筛选、失败引导指令合成、混合比例优化和VEC-RL。22项基准中科学理解均分较基座提高17.70分，21项超过基座。",
+      "intro": "基于Qwen3.5-9B组合数据筛选、失败引导指令合成、混合比例优化和VEC-RL。",
+      "detail": "继续预训练阶段搜索数据保留范围，SFT基于开发集错误生成证据支持的指令，RL将序列优势重新分配到视觉证据相关Token。",
+      "findings": "基于Qwen3.5-9B组合数据筛选、失败引导指令合成、混合比例优化和VEC-RL。22项基准中科学理解均分较基座提高17.70分，21项超过基座。",
+      "why_it_matters": "将数据选择、失败任务生成和模态特定信用分配纳入统一后训练研究。",
+      "published": "2026-12-14",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.21257"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "StreamingWAS：无需训练的持续观察与选择性响应",
+      "summary": "使用冻结视觉语言模型、分层记忆与轻量门控，选择保留视觉信息并在证据充足时回答。提出PAS联合评估正确性和响应时机；多项实验减少冗余解码及视觉输入。",
+      "intro": "使用冻结视觉语言模型、分层记忆与轻量门控，选择保留视觉信息并在证据充足时回答。",
+      "detail": "响应过早会缺少证据，过晚会损失主动性，持续重复回答则增加计算成本；方法在记忆和解码之间增加显式提交决策。",
+      "findings": "使用冻结视觉语言模型、分层记忆与轻量门控，选择保留视觉信息并在证据充足时回答。提出PAS联合评估正确性和响应时机；多项实验减少冗余解码及视觉输入。",
+      "why_it_matters": "适合全双工视觉Agent的低成本主动感知、证据判断与干预时机研究。",
+      "published": "2026-12-16",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.25971"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "FWEM：以快速权重实现外部神经记忆",
+      "summary": "为预训练语言模型增加可编程快速权重外部记忆。固定上下文窗口的模型可跨长历史召回已被移出的信息，推理时不需要梯度更新。公开代码和权重。",
+      "intro": "为预训练语言模型增加可编程快速权重外部记忆。",
+      "detail": "外部神经记忆与主模型参数分离，实验考查长上下文中的历史信息恢复；并非传统向量检索库。",
+      "findings": "为预训练语言模型增加可编程快速权重外部记忆。固定上下文窗口的模型可跨长历史召回已被移出的信息，推理时不需要梯度更新。公开代码和权重。",
+      "why_it_matters": "值得对比神经记忆、结构化事实记忆和文本检索在可编辑性、时效性与成本上的差异。",
+      "published": "2026-12-16",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.27029"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "memory"
+      ]
+    },
+    {
+      "title": "AI Science Navigator：系统化选择值得AI研究的科学问题",
+      "summary": "从24个领域的24349条研究问题记录中筛选AI适用机会，并用文献证据辅助生成研究计划。针对四个候选问题的研究取得可测量性能增益。",
+      "intro": "从24个领域的24349条研究问题记录中筛选AI适用机会，并用文献证据辅助生成研究计划。",
+      "detail": "研究将任务选择视为科学发现的独立阶段，筛出满足AI readiness标准且AI进展有限的候选问题；证据改善了研究计划评价。",
+      "findings": "从24个领域的24349条研究问题记录中筛选AI适用机会，并用文献证据辅助生成研究计划。针对四个候选问题的研究取得可测量性能增益。",
+      "why_it_matters": "可构建科学任务发现、可学习性估计和真实验证之间的上游数据生产闭环。",
+      "published": "2026-12-15",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23625"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "science"
+      ]
+    },
+    {
+      "title": "PARRY：多轮对抗自博弈安全后训练",
+      "summary": "在多轮交互中联合训练防御者与对手，通过逐轮奖励避免早期不当让步，并约束过度拒绝。作者在X-Teaming上报告攻击成功率下降31–47个百分点。",
+      "intro": "在多轮交互中联合训练防御者与对手，通过逐轮奖励避免早期不当让步，并约束过度拒绝。",
+      "detail": "在线训练持续产生面向当前模型的多轮交互，评价同时考虑正常任务回答率及安全表现。",
+      "findings": "在多轮交互中联合训练防御者与对手，通过逐轮奖励避免早期不当让步，并约束过度拒绝。作者在X-Teaming上报告攻击成功率下降31–47个百分点。",
+      "why_it_matters": "可研究动态训练环境、长程行为信用分配与正常能力保持。",
+      "published": "2026-12-15",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.23707"
+        }
+      ],
+      "topics": [
+        "framework",
+        "safety",
+        "training"
+      ]
+    },
+    {
+      "title": "Agent Plugins 1.1：跨六类 Agent 客户端的可移植Hooks",
+      "summary": "统一插件格式新增可执行Hooks，可在兼容客户端的工作节点提供上下文、执行检查或控制工具调用。首批覆盖ChatGPT、Codex、Copilot、Antigravity、Grok Build和Kiro。",
+      "intro": "统一插件格式新增可执行Hooks，可在兼容客户端的工作节点提供上下文、执行检查或控制工具调用。",
+      "detail": "Hooks与技能、MCP配置一起打包，让相同的自动化检查跨Harness复用。",
+      "findings": "统一插件格式新增可执行Hooks，可在兼容客户端的工作节点提供上下文、执行检查或控制工具调用。首批覆盖ChatGPT、Codex、Copilot、Antigravity、Grok Build和Kiro。",
+      "why_it_matters": "有利于比较固定控制逻辑与模型自主决策，并建立跨Runtime可复现的验证层。",
+      "published": "2026-12-16",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents"
+        }
+      ],
+      "topics": [
+        "coding",
+        "deployment",
+        "product",
+        "tool-use"
+      ]
+    }
+  ]
+}

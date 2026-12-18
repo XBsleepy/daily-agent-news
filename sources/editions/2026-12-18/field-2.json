@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-18",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "ProSeek-Bench：主动帮助的需求、时机与证据联合评测",
+      "summary": "373个可回放手机场景，评估何时搜索、等待或提出帮助。13个多模态模型中最佳需求识别F1为61.0%，证据支持F1仅42.6%。移除持久状态后长程Evidence F1相对下降63.9%–78.2%。",
+      "intro": "373个可回放手机场景，评估何时搜索、等待或提出帮助。",
+      "detail": "场景分GUI-only、Active和Long-Term，区分环境中存在的信息与Agent真正获取的证据；按Need–Time–Evidence逐层评分。",
+      "findings": "373个可回放手机场景，评估何时搜索、等待或提出帮助。13个多模态模型中最佳需求识别F1为61.0%，证据支持F1仅42.6%。移除持久状态后长程Evidence F1相对下降63.9%–78.2%。",
+      "why_it_matters": "可直接用于研究主动干预策略、最小充分检索和长期任务状态。",
+      "published": "2026-12-16",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.26541"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "LifeArcBench：中国生活服务中的长期任务委托",
+      "summary": "10个虚拟用户、8座城市、600个连续任务，覆盖825天模拟生活。12个模型最佳成功率78%；提供关键原始记录可将四个代表模型的长程任务成绩从13.3%–35.0%提高到61.7%–86.7%。",
+      "intro": "10个虚拟用户、8座城市、600个连续任务，覆盖825天模拟生活。",
+      "detail": "环境含交易账本、七个只读连接器与家庭长期记忆；确定性代码验证硬约束，微调4B评分模型判断语义。每个用户的历史由9.2K增长至166.8K Token。",
+      "findings": "10个虚拟用户、8座城市、600个连续任务，覆盖825天模拟生活。12个模型最佳成功率78%；提供关键原始记录可将四个代表模型的长程任务成绩从13.3%–35.0%提高到61.7%–86.7%。",
+      "why_it_matters": "长期个人助手的主要瓶颈之一是跨领域主动检索规划，而非单纯增加记忆容量。",
+      "published": "2026-12-16",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.26010"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "My Mom Is Not Your Mom：多用户长期记忆的实体误合并",
+      "summary": "120组配对双人历史比较相对称谓和明确身份表达。Graphiti在相对表达下39组出现写入错误，明确表达下仅3组；Cognee、Mem0也出现同类问题。",
+      "intro": "120组配对双人历史比较相对称谓和明确身份表达。",
+      "detail": "测试将相同关系词绑定到不同说话者，分别评价存储层错误和最终回答；明确表达同时增加名字，因此不能单独归因于代词。",
+      "findings": "120组配对双人历史比较相对称谓和明确身份表达。Graphiti在相对表达下39组出现写入错误，明确表达下仅3组；Cognee、Mem0也出现同类问题。",
+      "why_it_matters": "记忆应绑定说话者、关系对象与命名空间，跨用户检索时必须保留身份来源。",
+      "published": "2026-12-16",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.25673"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "StreamingWAS：无需训练的持续观察与选择性响应",
+      "summary": "使用冻结视觉语言模型、分层记忆与轻量门控，选择保留视觉信息并在证据充足时回答。提出PAS联合评估正确性和响应时机；多项实验减少冗余解码及视觉输入。",
+      "intro": "使用冻结视觉语言模型、分层记忆与轻量门控，选择保留视觉信息并在证据充足时回答。",
+      "detail": "响应过早会缺少证据，过晚会损失主动性，持续重复回答则增加计算成本；方法在记忆和解码之间增加显式提交决策。",
+      "findings": "使用冻结视觉语言模型、分层记忆与轻量门控，选择保留视觉信息并在证据充足时回答。提出PAS联合评估正确性和响应时机；多项实验减少冗余解码及视觉输入。",
+      "why_it_matters": "适合全双工视觉Agent的低成本主动感知、证据判断与干预时机研究。",
+      "published": "2026-12-16",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.25971"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "FWEM：以快速权重实现外部神经记忆",
+      "summary": "为预训练语言模型增加可编程快速权重外部记忆。固定上下文窗口的模型可跨长历史召回已被移出的信息，推理时不需要梯度更新。公开代码和权重。",
+      "intro": "为预训练语言模型增加可编程快速权重外部记忆。",
+      "detail": "外部神经记忆与主模型参数分离，实验考查长上下文中的历史信息恢复；并非传统向量检索库。",
+      "findings": "为预训练语言模型增加可编程快速权重外部记忆。固定上下文窗口的模型可跨长历史召回已被移出的信息，推理时不需要梯度更新。公开代码和权重。",
+      "why_it_matters": "值得对比神经记忆、结构化事实记忆和文本检索在可编辑性、时效性与成本上的差异。",
+      "published": "2026-12-16",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://arxiv.org/abs/2612.27029"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "memory"
+      ]
+    },
+    {
+      "title": "OpenClaw Beta 3：主动监控的重复触发与Runtime状态一致性",
+      "summary": "修复Watcher执行过程中修改计划可能重复触发的问题，模型切换时保留原会话Runtime。还改进Gateway预热、会话隔离与移动端草稿恢复。",
+      "intro": "修复Watcher执行过程中修改计划可能重复触发的问题，模型切换时保留原会话Runtime。",
+      "detail": "版本v2026.12.15-beta.3于12月17日发布。持续任务应区分旧计划、当前状态和更新后的触发条件。",
+      "findings": "修复Watcher执行过程中修改计划可能重复触发的问题，模型切换时保留原会话Runtime。还改进Gateway预热、会话隔离与移动端草稿恢复。",
+      "why_it_matters": "可构造重复执行、过期执行、取消生效及跨Runtime状态一致性的测试。",
+      "published": "2026-12-17",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.15-beta.3"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "safety"
+      ]
+    },
+    {
+      "title": "Meta Muse for Enterprise：媒体披露企业版计划",
+      "summary": "Reuters 12月17日援引内部备忘录报道，Meta计划于2027年上半年推出面向大型企业的Muse。该计划尚未正式发布。",
+      "intro": "Reuters 12月17日援引内部备忘录报道，Meta计划于2027年上半年推出面向大型企业的Muse。",
+      "detail": "报道指出Meta拟拓展企业销售及咨询服务合作，并将消费级Agent能力向组织工作场景延伸。",
+      "findings": "Reuters 12月17日援引内部备忘录报道，Meta计划于2027年上半年推出面向大型企业的Muse。该计划尚未正式发布。",
+      "why_it_matters": "个人、职业、团队和组织记忆需要不同的访问授权和隔离机制。",
+      "published": "2026-12-17",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://www.reuters.com/business/meta-plans-enterprise-version-muse-ai-assistant-first-half-2027-information-2026-12-17/"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "Claude Sheets / Whiteboards：共享工作产物正式开放",
+      "summary": "12月17日Sheets与Whiteboards结束Beta，支持用户、团队及Claude共同编辑。Motion和Claude Data部分功能也正式可用。",
+      "intro": "12月17日Sheets与Whiteboards结束Beta，支持用户、团队及Claude共同编辑。",
+      "detail": "相较纯聊天历史，可编辑工作产物为持续目标提供外部状态；此次属于正式开放而非首次发布。",
+      "findings": "12月17日Sheets与Whiteboards结束Beta，支持用户、团队及Claude共同编辑。Motion和Claude Data部分功能也正式可用。",
+      "why_it_matters": "研究用户直接修改产物后，Agent如何同步任务状态、目标记忆与后续行动。",
+      "published": "2026-12-17",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://claude.com/changelog"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "Hermes Mobile：跨设备 Agent 入口正式上线",
+      "summary": "12月16日Nous Research发布iOS、iPadOS和Android应用，与Desktop和Webapp协作。云端基础设施支持多供应商VM调度和保留用户文件的更新。",
+      "intro": "12月16日Nous Research发布iOS、iPadOS和Android应用，与Desktop和Webapp协作。",
+      "detail": "移动端是跨设备统一入口；底层Agent可以位于不同机器或托管云环境。",
+      "findings": "12月16日Nous Research发布iOS、iPadOS和Android应用，与Desktop和Webapp协作。云端基础设施支持多供应商VM调度和保留用户文件的更新。",
+      "why_it_matters": "适合研究长期任务跨设备恢复、Agent身份与记忆一致性。",
+      "published": "2026-12-16",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原文",
+          "url": "https://hermesagent.com/mobile"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}
