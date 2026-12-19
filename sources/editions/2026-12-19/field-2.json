@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-19",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "Google Gemini Helium：面向并行子Agent的高效率模型",
+      "summary": "12月18日发布，默认推理档位较Hydrogen减少逾40%的输出Token。AutomationBench v1.5得分52.0%，Agent Arena高推理档中位耗时下降43%。支持100万Token上下文及API调用。",
+      "intro": "12月18日发布，默认推理档位较Hydrogen减少逾40%的输出Token。",
+      "detail": "Helium面向高频代码编辑、检索及工作流执行，可由更强模型负责规划、多个Helium负责并行子任务。API输入、输出价格分别为每百万Token 1.50和7.50美元，并重新提供minimal推理档。",
+      "findings": "Google内部中档Coding测试估计成本减少20%–30%，高档执行可达两倍速度；官方披露的Agent Arena中位每任务成本下降17%。",
+      "why_it_matters": "Agent组织的成本和延迟取决于任务分配及子模型能力，可研究分层模型路由和并行工具调用。",
+      "published": "2026-12-18",
+      "score": 98,
+      "sources": [
+        {
+          "name": "官方公告",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "deployment",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "ESPA：消费级设备本地运行超大Personal Agent",
+      "summary": "通过分层专家缓存、增量上下文缓存和融合检索降低数据搬运。论文在24GB GPU笔记本运行1.6T模型，在12GB内存手机运行748B模型；后续首Token延迟从3秒降至0.1秒以下。",
+      "intro": "通过分层专家缓存、增量上下文缓存和融合检索降低数据搬运。",
+      "detail": "LUMI将模型权重分布到内存层级，Log-Structured Context复用增量上下文，FusedSearch把多轮搜索压缩为有界操作，并以沙箱限制私人数据访问。",
+      "findings": "作者报告最高15倍解码加速（对比oMLX），返给模型的检索文本量减少6.3倍。模型能运行不代表所有端侧场景都具有相同吞吐。",
+      "why_it_matters": "为个人助手的数据本地化、持续上下文和低延迟推理提供系统设计参考。",
+      "published": "2026-12-17",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文原文",
+          "url": "https://arxiv.org/abs/2612.29160"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "OpenAI GPT-Live-1.2：原生全双工视频交互",
+      "summary": "12月18日发布，可在讲话时持续处理视觉与音频，并根据场景变化调整回答。ChatGPT移动端支持实时视频和屏幕共享，API亦支持在实时会话中传入视频。Quip版本为纯音频。",
+      "intro": "12月18日发布，可在讲话时持续处理视觉与音频，并根据场景变化调整回答。",
+      "detail": "实时模型将连续感知、理解和语音输出结合，支持自然的双向对话，不再局限于静态图像问答。API支持视频WebRTC输入及语音响应时机配置。",
+      "findings": "新版同时改善智能、多语言与指令遵循能力；视频和屏幕共享面向符合条件的付费用户逐步开放。",
+      "why_it_matters": "适合研究Personal Agent持续观察、主动干预时机以及实时模型与后台执行Agent之间的协作。",
+      "published": "2026-12-18",
+      "score": 97,
+      "sources": [
+        {
+          "name": "官方公告",
+          "url": "https://openai.com/zh-Hans-CN/index/introducing-gpt-live-1-2/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "SubtleLens：双人互动中的非语言感知Harness自进化",
+      "summary": "将非语言变化识别建模为连续多模态证据调查，使用DyadKit工具和SubtleLens测试床。编辑器共同进化简洁指导与Python工具，改善变化发现和归因，并可零样本迁移到其他模型家族。",
+      "intro": "将非语言变化识别建模为连续多模态证据调查，使用DyadKit工具和SubtleLens测试床。",
+      "detail": "与短片固定标签分类不同，Agent在完整对话流中主动查询视觉、动作及语音信号。控制实验比较无指导、多信号直接暴露及经过进化的工具工作流。",
+      "findings": "无指导Agent之间一致性高于与人类的一致性；简单增加模态信号未提高归因。广泛变化发现与有限预算下的重要性排序仍是难点。",
+      "why_it_matters": "为持续感知型个人助手提供可训练的观察策略，但非语言信号不能直接当作用户真实意图。",
+      "published": "2026-12-17",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文原文",
+          "url": "https://arxiv.org/abs/2612.29005"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "personal",
+        "self-evolution"
+      ]
+    }
+  ]
+}
