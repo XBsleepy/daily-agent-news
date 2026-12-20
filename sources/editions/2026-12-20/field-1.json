@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-20",
+  "field": "field-1",
+  "items": [
+    {
+      "title": "Thinking Machines TinkerBench：自主模型微调的端到端评测",
+      "summary": "20项任务要求Agent自主选基座、处理原始数据、构建评测并完成微调，其中10项公开。250美元训练预算下，GPT-6.3 Astra的Pareto lift为31.4/100，报告性能增益28.2、推理成本降低29倍。",
+      "intro": "从实际应用需求出发，测量模型训练Agent的完整交付能力，而非单独测代码生成。",
+      "detail": "以固定Tinker额度限制训练，允许Agent自主确定数据处理、评测与训练方案，最终交付模型检查点。独立隐藏集联合评价性能与推理成本；评测环境不联网。",
+      "findings": "三次独立运行的平均Pareto lift用于排行榜。GPT-6.3 Astra、Fable 5.2、Opus 5.5分别为31.4、28.7、26.9；训练所得专用模型可以用更低的推理成本接近闭源前沿模型的特定任务表现。",
+      "why_it_matters": "可将数据质量、训练策略和评测设计纳入同一AI4AI可执行环境，并研究固定预算下的训练投资回报。",
+      "published": "2026-12-18",
+      "score": 100,
+      "sources": [
+        {
+          "name": "官方报告",
+          "url": "https://thinkingmachines.ai/news/tinkerbench/"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "Anthropic：下一代Opus将限制LLM预训练研究",
+      "summary": "12月18日宣布下一代Opus将限制预训练数据、分词器、架构、优化器及Scaling研究。大部分RL和Kernel工作在该版本仍不受此项限制，触发限制时可回退至较早模型。公开模型与内部研究模型将采用不同的能力约束。",
+      "intro": "AI研发自动化的增长促使模型厂调整对外研发能力的发布策略。",
+      "detail": "下一代Opus会实施可见的请求限制，同时通过训练调整放慢公开模型在特定LLM研发领域的能力增长。非LLM机器学习并非限制目标；未来版本的范围可能扩大。",
+      "findings": "这是新的公开模型研发政策，并非所有Claude模型已经执行新限制。官方还重申至少延后六周的大型预训练安排及正在试验的14天内部能力研究等待期。",
+      "why_it_matters": "对使用闭源API的AI4AI研究而言，需要关注模型版本、研究任务覆盖范围及可复现的替代实验环境。",
+      "published": "2026-12-18",
+      "score": 98,
+      "sources": [
+        {
+          "name": "官方政策",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        }
+      ],
+      "topics": [
+        "product",
+        "safety",
+        "training"
+      ]
+    },
+    {
+      "title": "Meta Muse Glimmer 1.5：端侧30B多模态Agent模型",
+      "summary": "12月18日发布约30B参数的开放权重模型，延续上一代架构并提升编程和多步工具执行能力。支持百万Token以上上下文与图像、视频输入，提供全精度、量化版本及DFlash-2草稿模型。采用Apache 2.0许可。",
+      "intro": "本地Personal Agent需要同时兼顾复杂工具操作、长历史与推理效率。",
+      "detail": "模型卡描述约29.6B参数的稠密Transformer和专用视觉编码器；使用长上下文训练、量化感知蒸馏与推测解码改善运行效率，并提供本地推理软件包。",
+      "findings": "模型原生接收文本、图像和视频并输出文本；官方提供不同精度检查点，支持多种推理框架。实际长上下文运行资源取决于硬件和配置。",
+      "why_it_matters": "适合研究端侧个人助手、端云路由、低成本长程轨迹采集与本地隐私。",
+      "published": "2026-12-18",
+      "score": 97,
+      "sources": [
+        {
+          "name": "Meta公告",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+        },
+        {
+          "name": "模型卡",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "training"
+      ]
+    },
+    {
+      "title": "Pelican-Sim 2.0：开放世界具身交互的统一世界模型",
+      "summary": "将全局移动与局部操作表示为可组合的视觉动作，以三流扩散Transformer预测联合后果。加入关键帧记忆召回早期场景；WorldOracle五项设置中超越所列最佳基线5.53–10.53分。论文12月17日提交，18日获HF收录。",
+      "intro": "具身训练需要规模化交互，同时保持跨时间场景状态和动作控制。",
+      "detail": "三阶段训练逐步适配通用与具身视频、学习跨任务分解控制，再使用联合标注的移动操作轨迹建模耦合效果。关键帧记忆为超出近期观察窗口的生成提供相关场景信息。",
+      "findings": "作者报告TriWorldBench三视角一致性87.68、任务对齐87.65；代码与权重计划公开，不代表已经发布。",
+      "why_it_matters": "可用于研究动作条件反事实数据、长程场景记忆和模拟器作为训练环境的有效性。",
+      "published": "2026-12-17",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.28983"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "memory",
+        "training"
+      ]
+    }
+  ]
+}

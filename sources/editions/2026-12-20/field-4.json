@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-20",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "Thinking Machines TinkerBench：自主模型微调的端到端评测",
+      "summary": "20项任务要求Agent自主选基座、处理原始数据、构建评测并完成微调，其中10项公开。250美元训练预算下，GPT-6.3 Astra的Pareto lift为31.4/100，报告性能增益28.2、推理成本降低29倍。",
+      "intro": "从实际应用需求出发，测量模型训练Agent的完整交付能力，而非单独测代码生成。",
+      "detail": "以固定Tinker额度限制训练，允许Agent自主确定数据处理、评测与训练方案，最终交付模型检查点。独立隐藏集联合评价性能与推理成本；评测环境不联网。",
+      "findings": "三次独立运行的平均Pareto lift用于排行榜。GPT-6.3 Astra、Fable 5.2、Opus 5.5分别为31.4、28.7、26.9；训练所得专用模型可以用更低的推理成本接近闭源前沿模型的特定任务表现。",
+      "why_it_matters": "可将数据质量、训练策略和评测设计纳入同一AI4AI可执行环境，并研究固定预算下的训练投资回报。",
+      "published": "2026-12-18",
+      "score": 100,
+      "sources": [
+        {
+          "name": "官方报告",
+          "url": "https://thinkingmachines.ai/news/tinkerbench/"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "OpenAI：科研Agent决策增长与人类理解之间的差距",
+      "summary": "4月至11月，Codex参与的研究设计决策增加16倍，超过同期8倍的使用量增长。94名研究者回答540个理解问题；对本人评为最重要且尝试作答的决策，正确识别率仅51%。",
+      "intro": "研究代理逐渐从执行实验走向决定实验设计。",
+      "detail": "分析15万内部上下文窗口，将研究决策划分为参数判断、方法选择、实验设计、研究问题及方向五级。另向研究人员提问其近期会话中的实际决策，并调查其对基础设施的理解。",
+      "findings": "总体尝试作答的问题准确率为45%；最高重要性决策中，Codex仅披露约60%。研究者对系统熟悉程度随任职时间增长，但自评理解程度未能明显预测问答表现。",
+      "why_it_matters": "可研究关键决策自动记录、反事实实验设计审计及高信息量的人机检查点，而非仅要求长篇执行报告。",
+      "published": "2026-12-18",
+      "score": 99,
+      "sources": [
+        {
+          "name": "官方研究",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "safety",
+        "science"
+      ]
+    },
+    {
+      "title": "Anthropic：下一代Opus将限制LLM预训练研究",
+      "summary": "12月18日宣布下一代Opus将限制预训练数据、分词器、架构、优化器及Scaling研究。大部分RL和Kernel工作在该版本仍不受此项限制，触发限制时可回退至较早模型。公开模型与内部研究模型将采用不同的能力约束。",
+      "intro": "AI研发自动化的增长促使模型厂调整对外研发能力的发布策略。",
+      "detail": "下一代Opus会实施可见的请求限制，同时通过训练调整放慢公开模型在特定LLM研发领域的能力增长。非LLM机器学习并非限制目标；未来版本的范围可能扩大。",
+      "findings": "这是新的公开模型研发政策，并非所有Claude模型已经执行新限制。官方还重申至少延后六周的大型预训练安排及正在试验的14天内部能力研究等待期。",
+      "why_it_matters": "对使用闭源API的AI4AI研究而言，需要关注模型版本、研究任务覆盖范围及可复现的替代实验环境。",
+      "published": "2026-12-18",
+      "score": 98,
+      "sources": [
+        {
+          "name": "官方政策",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        }
+      ],
+      "topics": [
+        "product",
+        "safety",
+        "training"
+      ]
+    }
+  ]
+}

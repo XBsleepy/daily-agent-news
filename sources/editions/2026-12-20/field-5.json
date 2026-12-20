@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-20",
+  "field": "field-5",
+  "items": [
+    {
+      "title": "Thinking Machines TinkerBench：自主模型微调的端到端评测",
+      "summary": "20项任务要求Agent自主选基座、处理原始数据、构建评测并完成微调，其中10项公开。250美元训练预算下，GPT-6.3 Astra的Pareto lift为31.4/100，报告性能增益28.2、推理成本降低29倍。",
+      "intro": "从实际应用需求出发，测量模型训练Agent的完整交付能力，而非单独测代码生成。",
+      "detail": "以固定Tinker额度限制训练，允许Agent自主确定数据处理、评测与训练方案，最终交付模型检查点。独立隐藏集联合评价性能与推理成本；评测环境不联网。",
+      "findings": "三次独立运行的平均Pareto lift用于排行榜。GPT-6.3 Astra、Fable 5.2、Opus 5.5分别为31.4、28.7、26.9；训练所得专用模型可以用更低的推理成本接近闭源前沿模型的特定任务表现。",
+      "why_it_matters": "可将数据质量、训练策略和评测设计纳入同一AI4AI可执行环境，并研究固定预算下的训练投资回报。",
+      "published": "2026-12-18",
+      "score": 100,
+      "sources": [
+        {
+          "name": "官方报告",
+          "url": "https://thinkingmachines.ai/news/tinkerbench/"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "OpenAI：科研Agent决策增长与人类理解之间的差距",
+      "summary": "4月至11月，Codex参与的研究设计决策增加16倍，超过同期8倍的使用量增长。94名研究者回答540个理解问题；对本人评为最重要且尝试作答的决策，正确识别率仅51%。",
+      "intro": "研究代理逐渐从执行实验走向决定实验设计。",
+      "detail": "分析15万内部上下文窗口，将研究决策划分为参数判断、方法选择、实验设计、研究问题及方向五级。另向研究人员提问其近期会话中的实际决策，并调查其对基础设施的理解。",
+      "findings": "总体尝试作答的问题准确率为45%；最高重要性决策中，Codex仅披露约60%。研究者对系统熟悉程度随任职时间增长，但自评理解程度未能明显预测问答表现。",
+      "why_it_matters": "可研究关键决策自动记录、反事实实验设计审计及高信息量的人机检查点，而非仅要求长篇执行报告。",
+      "published": "2026-12-18",
+      "score": 99,
+      "sources": [
+        {
+          "name": "官方研究",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "safety",
+        "science"
+      ]
+    },
+    {
+      "title": "Scale × Hark PSI Bench：跨天长期个人助手评测",
+      "summary": "85项长期任务分布在拥有多年历史记录的模拟数字生活中，覆盖十余种应用。统一Harness下最强模型单次通过率51.8%，三次均通过仅29.4%。评测同时检查最终状态和过程行为。",
+      "intro": "个人Agent需要面对用户偏好变化、第三方响应、计划变更及长期任务等待。",
+      "detail": "模拟时钟推进世界，用户和第三方可按自身时间表响应；Agent可设置唤醒时间。两个评分器分别检查最终结果及执行过程，全部强制条件满足才算通过。",
+      "findings": "GPT-6.3 Astra、Fable 5.2、Gemini 4 Neon的单次通过率分别为51.8%、45.1%、39.6%。当前评测为私有，满意度分数由AI评分器提供而非真实用户直接评分。",
+      "why_it_matters": "可用于研究长期用户效用、主动干预、任务持续状态和完成声明的可靠性。不同于此前Meta PSIVal，本项是Scale和Hark的独立基准。",
+      "published": "2026-12-17",
+      "score": 99,
+      "sources": [
+        {
+          "name": "官方评测",
+          "url": "https://labs.scale.com/psi-bench"
+        },
+        {
+          "name": "发布博客",
+          "url": "https://labs.scale.com/blog/psi-bench"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "title": "Anthropic：下一代Opus将限制LLM预训练研究",
+      "summary": "12月18日宣布下一代Opus将限制预训练数据、分词器、架构、优化器及Scaling研究。大部分RL和Kernel工作在该版本仍不受此项限制，触发限制时可回退至较早模型。公开模型与内部研究模型将采用不同的能力约束。",
+      "intro": "AI研发自动化的增长促使模型厂调整对外研发能力的发布策略。",
+      "detail": "下一代Opus会实施可见的请求限制，同时通过训练调整放慢公开模型在特定LLM研发领域的能力增长。非LLM机器学习并非限制目标；未来版本的范围可能扩大。",
+      "findings": "这是新的公开模型研发政策，并非所有Claude模型已经执行新限制。官方还重申至少延后六周的大型预训练安排及正在试验的14天内部能力研究等待期。",
+      "why_it_matters": "对使用闭源API的AI4AI研究而言，需要关注模型版本、研究任务覆盖范围及可复现的替代实验环境。",
+      "published": "2026-12-18",
+      "score": 98,
+      "sources": [
+        {
+          "name": "官方政策",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        }
+      ],
+      "topics": [
+        "product",
+        "safety",
+        "training"
+      ]
+    },
+    {
+      "title": "Meta Muse Glimmer 1.5：端侧30B多模态Agent模型",
+      "summary": "12月18日发布约30B参数的开放权重模型，延续上一代架构并提升编程和多步工具执行能力。支持百万Token以上上下文与图像、视频输入，提供全精度、量化版本及DFlash-2草稿模型。采用Apache 2.0许可。",
+      "intro": "本地Personal Agent需要同时兼顾复杂工具操作、长历史与推理效率。",
+      "detail": "模型卡描述约29.6B参数的稠密Transformer和专用视觉编码器；使用长上下文训练、量化感知蒸馏与推测解码改善运行效率，并提供本地推理软件包。",
+      "findings": "模型原生接收文本、图像和视频并输出文本；官方提供不同精度检查点，支持多种推理框架。实际长上下文运行资源取决于硬件和配置。",
+      "why_it_matters": "适合研究端侧个人助手、端云路由、低成本长程轨迹采集与本地隐私。",
+      "published": "2026-12-18",
+      "score": 97,
+      "sources": [
+        {
+          "name": "Meta公告",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+        },
+        {
+          "name": "模型卡",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "training"
+      ]
+    },
+    {
+      "title": "NVIDIA NOCA：将电脑操作权限和完成验证置于模型外",
+      "summary": "开源研究框架将桌面、浏览器和终端操作放在隔离目标机器上。模型提出行动，确定性Runtime负责状态校验、具体授权、重复操作防止及证据化完成判定。可更换规划和执行模型以比较不同Harness。",
+      "intro": "电脑操作的长期可靠性不仅取决于模型，也取决于真实环境的执行语义。",
+      "detail": "使用OpenShell隔离Agent，凭据由宿主服务持有，目标侧控制器检查操作是否匹配当前状态。运行时记录行为并在结果不明确时核对状态，而非直接重放操作。",
+      "findings": "框架包含CLI、模型路由、任务Runtime及桌面/浏览器/终端控制器，提供可检查的执行记录；其定位是实验研究工具。",
+      "why_it_matters": "可构造状态变化、重复副作用、授权偏差及错误完成声明的可复现实验，研究Agent环境与Harness的联合优化。",
+      "published": "2026-12-18",
+      "score": 97,
+      "sources": [
+        {
+          "name": "NVIDIA研究博客",
+          "url": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
+        },
+        {
+          "name": "开源仓库",
+          "url": "https://github.com/NVIDIA/NOCA"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "safety",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "Thinking Machines Inkling Interaction：实时交互与后台Agent并行输出",
+      "summary": "12月17日公开可体验的实时交互模型。模型持续接收用户视听信息，并将搜索、展示或构建等工作分叉为并行输出流，再把结果合回主交互流。API处于候补开放阶段。",
+      "intro": "全双工交互不仅要求同时听和说，也要求异步任务不阻塞实时交流。",
+      "detail": "模型原生处理连续多模态输入，根据当前情境决定响应或保持安静；后台任务通过独立输出流处理，在结果可用时重新接入主流。",
+      "findings": "从5月研究预览推进至可体验产品；实时交互与后台执行采用同一模型体系中的并行输出设计。",
+      "why_it_matters": "适合研究主动干预时机、后台任务状态交接、多模态上下文持续更新。",
+      "published": "2026-12-17",
+      "score": 96,
+      "sources": [
+        {
+          "name": "官方发布",
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "Pelican-Sim 2.0：开放世界具身交互的统一世界模型",
+      "summary": "将全局移动与局部操作表示为可组合的视觉动作，以三流扩散Transformer预测联合后果。加入关键帧记忆召回早期场景；WorldOracle五项设置中超越所列最佳基线5.53–10.53分。论文12月17日提交，18日获HF收录。",
+      "intro": "具身训练需要规模化交互，同时保持跨时间场景状态和动作控制。",
+      "detail": "三阶段训练逐步适配通用与具身视频、学习跨任务分解控制，再使用联合标注的移动操作轨迹建模耦合效果。关键帧记忆为超出近期观察窗口的生成提供相关场景信息。",
+      "findings": "作者报告TriWorldBench三视角一致性87.68、任务对齐87.65；代码与权重计划公开，不代表已经发布。",
+      "why_it_matters": "可用于研究动作条件反事实数据、长程场景记忆和模拟器作为训练环境的有效性。",
+      "published": "2026-12-17",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.28983"
+        }
+      ],
+      "topics": [
+        "environments",
+        "framework",
+        "memory",
+        "training"
+      ]
+    },
+    {
+      "title": "Claude Code v2.1.353：MCP服务端技能正式可用",
+      "summary": "12月18日发布v2.1.353，MCP服务提供的Skills进入正式可用状态。JSON输出新增后台任务触发新轮次时的此前结果字段。版本同时完善后台任务、会话恢复与权限处理。",
+      "intro": "Coding Agent逐渐需要跨服务复用技能与保留多轮后台工作状态。",
+      "detail": "通过MCP服务分发技能，程序化调用可通过earlier_results读取先前轮次答案。发布说明还记录了多项会话恢复、沙箱及后台执行的缺陷修复。",
+      "findings": "该版本提供新的技能分发入口及更完整的程序化输出，未发布新的模型训练评测结果。",
+      "why_it_matters": "可作为跨Harness技能交付及长程会话状态一致性的工程案例。",
+      "published": "2026-12-18",
+      "score": 94,
+      "sources": [
+        {
+          "name": "官方Release",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        }
+      ],
+      "topics": [
+        "coding",
+        "deployment",
+        "product",
+        "skills"
+      ]
+    }
+  ]
+}
