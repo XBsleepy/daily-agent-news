@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "demo": false,
-  "date": "2026-12-20",
-  "generated_at": "2026-12-20T08:29:32+08:00",
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T08:27:16+08:00",
   "fields": [
     {
       "id": "field-1",
@@ -134,13 +134,13 @@
   "brief": "",
   "items": [
     {
-      "id": "67e9b9b3dc7d966c",
-      "title": "Thinking Machines TinkerBench：自主模型微调的端到端评测",
-      "summary": "20项任务要求Agent自主选基座、处理原始数据、构建评测并完成微调，其中10项公开。250美元训练预算下，GPT-6.3 Astra的Pareto lift为31.4/100，报告性能增益28.2、推理成本降低29倍。",
-      "intro": "从实际应用需求出发，测量模型训练Agent的完整交付能力，而非单独测代码生成。",
-      "detail": "以固定Tinker额度限制训练，允许Agent自主确定数据处理、评测与训练方案，最终交付模型检查点。独立隐藏集联合评价性能与推理成本；评测环境不联网。",
-      "findings": "三次独立运行的平均Pareto lift用于排行榜。GPT-6.3 Astra、Fable 5.2、Opus 5.5分别为31.4、28.7、26.9；训练所得专用模型可以用更低的推理成本接近闭源前沿模型的特定任务表现。",
-      "why_it_matters": "可将数据质量、训练策略和评测设计纳入同一AI4AI可执行环境，并研究固定预算下的训练投资回报。",
+      "id": "a067da4817f3abd0",
+      "title": "Prime Intellect INTELLECT-4：模型、Harness 与数据工厂联合后训练",
+      "summary": "284B总参数、13B激活参数的开放模型，基于DeepSeek-V4-Flash-Base完成后训练。使用约526万条SFT序列、2.14万项可验证RL任务及超过500万次Rollout。原生支持持久Python Kernel、代码工具调用、子Agent与上下文压缩。",
+      "intro": "数据、执行框架与训练基础设施统一设计。",
+      "detail": "报告披露74B SFT数据Token中35.5B参与损失计算；软件工程与搜索占可训练Token的73.3%。RL采用异步执行，456张B200训练约9.5天、1130步。",
+      "findings": "官方14项评测中13项超过同基座DeepSeek-V4-Flash-0731；APEX-Agents 1.1得分64.3，AutomationBench为74.5。",
+      "why_it_matters": "适合研究数据工厂、可验证环境和模型—Harness协同优化。",
       "published": "2026-12-18",
       "score": 100,
       "fields": [
@@ -150,26 +150,85 @@
       ],
       "sources": [
         {
-          "name": "官方报告",
-          "url": "https://thinkingmachines.ai/news/tinkerbench/"
+          "name": "原始发布",
+          "url": "https://www.primeintellect.ai/blog/intellect-4"
         }
       ],
       "topics": [
-        "benchmark",
-        "evaluation",
-        "science",
+        "coding",
+        "data-synthesis",
+        "environments",
+        "framework",
+        "training",
+        "work"
+      ]
+    },
+    {
+      "id": "051a669b84822734",
+      "title": "NVIDIA Nemotron-Labs Cascade-3：百万级 Agent 环境训练",
+      "summary": "30B总参数、3B激活参数的开放MoE模型，针对软件工程、终端、前端、安全及3D创建合成近100万项环境和任务。采用Cascade RL及多领域在策略蒸馏。完整数据与训练技术报告尚待发布。",
+      "intro": "小激活参数模型的Agent能力来自规模化环境和多领域后训练。",
+      "detail": "结合分阶段RL与多领域专家蒸馏，覆盖不同工具交互和软件任务。",
+      "findings": "官方已发布模型权重，详细环境构成及消融需要技术报告补充。",
+      "why_it_matters": "适合跟踪小模型Agent能力与训练环境覆盖率的关系。",
+      "published": "2026-12-18",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "product",
         "training"
       ]
     },
     {
-      "id": "55ec1bd4e6a6cc10",
-      "title": "OpenAI：科研Agent决策增长与人类理解之间的差距",
-      "summary": "4月至11月，Codex参与的研究设计决策增加16倍，超过同期8倍的使用量增长。94名研究者回答540个理解问题；对本人评为最重要且尝试作答的决策，正确识别率仅51%。",
-      "intro": "研究代理逐渐从执行实验走向决定实验设计。",
-      "detail": "分析15万内部上下文窗口，将研究决策划分为参数判断、方法选择、实验设计、研究问题及方向五级。另向研究人员提问其近期会话中的实际决策，并调查其对基础设施的理解。",
-      "findings": "总体尝试作答的问题准确率为45%；最高重要性决策中，Codex仅披露约60%。研究者对系统熟悉程度随任职时间增长，但自评理解程度未能明显预测问答表现。",
-      "why_it_matters": "可研究关键决策自动记录、反事实实验设计审计及高信息量的人机检查点，而非仅要求长篇执行报告。",
+      "id": "29286af64944d665",
+      "title": "Arena：真实工作轨迹与随机对照评测",
+      "summary": "开放10,000条真实Agent工作会话，覆盖32个模型、16家实验室，包含超过10亿Token、47万次工具调用及12.5万份文件。通过随机分配Agent和因子回归估计模型与Harness各自对真实任务结果的影响。",
+      "intro": "真实工作任务存在主观需求与用户交互，离线固定题库很难完整反映。",
+      "detail": "会话包含工具结果、文件及关联任务结果；另发布300个带证据的行为偏差案例。",
+      "findings": "公开数据与全量流量排行榜在共同26个模型上的相关系数为0.86。",
+      "why_it_matters": "可用于真实任务分布建模、失败诊断及模型与Harness因果归因。",
       "published": "2026-12-18",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://arena.ai/blog/agent-arena-paper"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "data-synthesis",
+        "evaluation",
+        "work"
+      ]
+    },
+    {
+      "id": "4cce3127f59f47ca",
+      "title": "优必选 Thinker-RSI：具身 Harness 与 Policy 双循环进化",
+      "summary": "12月20日正式推出人形机器人自进化框架，采用规划推理、技能库和实时控制三层结构。Harness RSI复用经验证的经验改进技能选择与恢复，Policy RSI使用执行反馈更新动作生成与世界预测模型。论文于12月11日提交，本期关注产品发布。",
+      "intro": "将长期经验改进与底层策略学习统一到机器人执行闭环。",
+      "detail": "S2审查动作预测并读取真实反馈；S1提供VLA、世界动作模型及运动生成；S0负责执行。",
+      "findings": "在RoboDojo、RoboColiseum、DexJoCo及真机上进行验证；双循环并不等同于已证明跨代改进能力持续加速。",
+      "why_it_matters": "可研究模型权重、技能、执行验证和环境数据联合改进。",
+      "published": "2026-12-20",
       "score": 99,
       "fields": [
         "field-3",
@@ -178,26 +237,225 @@
       ],
       "sources": [
         {
-          "name": "官方研究",
-          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+          "name": "原始发布",
+          "url": "https://thinkercosmos.ubtrobot.com/thinker-rsi/"
         }
       ],
       "topics": [
+        "continual-learning",
+        "environments",
+        "framework",
+        "self-evolution"
+      ]
+    },
+    {
+      "id": "9e7c0deb050dcef4",
+      "title": "Agentic Synthetic Data：环境真实度与 Teacher 兼容性消融",
+      "summary": "约800条轨迹SFT使Qwen3.5-35B-A3B的SWE-bench Verified提升10.0分，Terminal-Bench 2提升14.2分。固定数据预算下，真实材料环境占比从20%升至40%分别额外提升6.0和8.2分。更强但轨迹过于简短的Teacher反而造成退化。",
+      "intro": "训练数据的价值可能更依赖行为方式与可学习性而非数量。",
+      "detail": "以真实或生成工作场景构造终端环境，盲建Verifier，用参考解与负例检查后采样。比较真实材料比例、教师和数据规模。",
+      "findings": "同源数据扩大6倍，SWE-bench Verified基本不变；Kimi K3教师在相同步数下使该项下降5.2分，DeepSeek教师提高10分。",
+      "why_it_matters": "值得控制教师推理粒度、环境复杂度和训练成本，研究数据边际效用。",
+      "published": "2026-12-18",
+      "score": 99,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://huggingface.co/blog/eveyuyi/what-makes-agentic-synthetic-data-effective"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "training"
+      ]
+    },
+    {
+      "id": "558876103b1aae44",
+      "title": "WeLA / WeTrace：端侧 Personal Agent 的证据账本",
+      "summary": "在有限上下文中维护可定位、可回收的证据账本，使用答案质量与证据质量联合奖励训练。WeTrace包含238个模拟个人世界、65.7万生活事件、78.5万记录和3.8万道任务。六项指标平均相对改善26.8%。",
+      "intro": "端侧助手需要跨应用检索，同时保证历史证据可以追溯。",
+      "detail": "WeLA-H维护证据地址及角色分类；WeLA-R用答案质量限定奖励，并根据检索和引用质量分配信用。",
+      "findings": "66%的任务需要跨来源证据；数据与模型等待内部审批后发布。",
+      "why_it_matters": "可研究有限上下文下的证据覆盖、记忆恢复和端侧Agent RL。",
+      "published": "2026-12-17",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-2",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.28175"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "id": "5d5cf6d84f610cd7",
+      "title": "Mercor APEX-Agents Pro：真实专业工作世界与关键评分项",
+      "summary": "公开100项任务并保留100项私有测试，公开集覆盖19个模拟公司、10大领域及77种工作流。专家构造过期文件、干扰记录和公司规则，并规定关键评分项，任一缺失则整项归零。最高模型Rubric得分73.1%。",
+      "intro": "专业工作不能只评价形式正确，还要评价交付物能否实际使用。",
+      "detail": "专家先构建业务世界，再编写任务与评分标准；评分同时包含机械检查和专业判断。",
+      "findings": "17个模型中13个得分低于50%；采用独立留出集监测过拟合。",
+      "why_it_matters": "适合构造有真实业务规则和关键约束的Work Agent环境。",
+      "published": "2026-12-17",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.mercor.com/blog/introducing-apex-agents-pro/"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "work"
+      ]
+    },
+    {
+      "id": "6bce201a15b03313",
+      "title": "Factory Autoresearch：多 Agent 自主科研商业化",
+      "summary": "Factory Workstreams推出自主多Agent研究流程，固定目标、指标与预算后并行验证假设。官方展示了数学问题新界和Droid轮次错误率下降超过60%的内部案例。共享实验记录保存成功、失败与成本。",
+      "intro": "长期研发需要实验治理、独立验证及预算停止机制。",
+      "detail": "编排者分配实验，先核实基线，再并行测试候选；仅保留超过基线噪声且符合约束的结果。",
+      "findings": "官方案例证明目标系统可被改进；未给出跨代改进者效率的独立比较。",
+      "why_it_matters": "可将研究组织、实验记忆和改进者能力分层评价。",
+      "published": "2026-12-17",
+      "score": 98,
+      "fields": [
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://factory.com/news/autoresearch"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "id": "f4659d8ffcab8317",
+      "title": "UniPat IC-Atlas：从规格到芯片版图的可执行评测",
+      "summary": "包含33项规格到GDS任务（24项数字、9项模拟）及18项黑盒电路重建任务。Agent使用真实EDA工具完成设计、仿真与迭代，独立验证最终版图或网表。正确性通过后进一步比较功耗、性能和面积。",
+      "intro": "将专业工程能力从生成代码扩展到可验证的物理设计交付。",
+      "detail": "规格到GDS评估布线后设计；黑盒重建要求通过输入输出探测恢复电路行为，并在隐藏测试中逐周期匹配。",
+      "findings": "任务覆盖处理器、接口、放大器等，记录中间检查点及计算开销。",
+      "why_it_matters": "适合研究专业AI4AI环境、多目标工程优化及独立验证。",
+      "published": "2026-12-18",
+      "score": 98,
+      "fields": [
+        "field-1",
+        "field-3",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.unipat.ai/blog/ic-atlas"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "science"
+      ]
+    },
+    {
+      "id": "8581291c60b6bb20",
+      "title": "Google Model Specializer：领域专家自主模型适配",
+      "summary": "实验性多Agent系统让领域专家上传数据，自主执行数据检查、Prompt优化和模型微调。状态机约束流程，按任务选择SFT、自动Prompt优化或传统机器学习基线。独立代码检查和六种校准评审器用于识别方法错误。",
+      "intro": "把领域专家需求与可执行机器学习流程连接。",
+      "detail": "多Agent层级在隔离沙箱运行；通过模拟用户、确定性检查及评审器评价方法学正确性。",
+      "findings": "目前为实验研究预览，主要在模拟环境与公开或去标识数据上验证。",
+      "why_it_matters": "适合将训练策略选择、数据诊断和方法验证构造成AI4AI环境。",
+      "published": "2026-12-18",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "id": "894dcb26127f346d",
+      "title": "Scale AI4Sci-Bench：最终数据版本与许可更新",
+      "summary": "12月20日将Scale自有代码与内容统一采用CC BY-NC-ND 4.0许可，任务文件和评分器未变。1.0最终可申请访问72项任务，34种Agent配置列入结果表。数据明确禁止训练或微调，适合独立科研评测研究。",
+      "intro": "本条只报道相较旧版的实际新增，不重复原评测介绍。",
+      "detail": "完整100项中28项因私有数据、临床授权或验证依赖不释放；72项任务的隐藏评分文件移至受限数据仓库。",
+      "findings": "12月19日增加22种配置并修正部分成绩；12月20日补充一项任务交付说明。",
+      "why_it_matters": "研究可复现评测时，应区分任务、评分器、许可和模型成绩版本。",
+      "published": "2026-12-20",
+      "score": 97,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://huggingface.co/datasets/ScaleAI/AI4SCI-bench"
+        }
+      ],
+      "topics": [
+        "benchmark",
         "evaluation",
         "safety",
         "science"
       ]
     },
     {
-      "id": "4e4afe4f980ad158",
-      "title": "Scale × Hark PSI Bench：跨天长期个人助手评测",
-      "summary": "85项长期任务分布在拥有多年历史记录的模拟数字生活中，覆盖十余种应用。统一Harness下最强模型单次通过率51.8%，三次均通过仅29.4%。评测同时检查最终状态和过程行为。",
-      "intro": "个人Agent需要面对用户偏好变化、第三方响应、计划变更及长期任务等待。",
-      "detail": "模拟时钟推进世界，用户和第三方可按自身时间表响应；Agent可设置唤醒时间。两个评分器分别检查最终结果及执行过程，全部强制条件满足才算通过。",
-      "findings": "GPT-6.3 Astra、Fable 5.2、Gemini 4 Neon的单次通过率分别为51.8%、45.1%、39.6%。当前评测为私有，满意度分数由AI评分器提供而非真实用户直接评分。",
-      "why_it_matters": "可用于研究长期用户效用、主动干预、任务持续状态和完成声明的可靠性。不同于此前Meta PSIVal，本项是Scale和Hark的独立基准。",
+      "id": "b1b7e2a02d063f18",
+      "title": "ALICE：模块化全双工语音与后台任务委托",
+      "summary": "将实时语音、长期记忆、主动交互及后台任务整合为开源框架。通过ACP将长任务委托给Claude Code或Codex，用户仍可继续对话。报告首段音频中位延迟589毫秒，40项主动场景全部通过。",
+      "intro": "实时个人助手需要把低延迟交流与长程执行解耦。",
+      "detail": "推测性生成语音，在用户让出话轮后才执行外部写入；CPU记忆组件无需在线LLM调用。",
+      "findings": "主动场景匹配消融为45%；CPU记忆查询中位耗时26.5毫秒。",
+      "why_it_matters": "适合研究干预时机、任务状态交接和本地记忆。",
       "published": "2026-12-17",
-      "score": 99,
+      "score": 97,
       "fields": [
         "field-2",
         "field-3",
@@ -205,121 +463,107 @@
       ],
       "sources": [
         {
-          "name": "官方评测",
-          "url": "https://labs.scale.com/psi-bench"
-        },
-        {
-          "name": "发布博客",
-          "url": "https://labs.scale.com/blog/psi-bench"
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.28911"
         }
       ],
       "topics": [
-        "benchmark",
-        "environments",
-        "evaluation",
-        "personal"
-      ]
-    },
-    {
-      "id": "d6aa18c5f02ff355",
-      "title": "Anthropic：下一代Opus将限制LLM预训练研究",
-      "summary": "12月18日宣布下一代Opus将限制预训练数据、分词器、架构、优化器及Scaling研究。大部分RL和Kernel工作在该版本仍不受此项限制，触发限制时可回退至较早模型。公开模型与内部研究模型将采用不同的能力约束。",
-      "intro": "AI研发自动化的增长促使模型厂调整对外研发能力的发布策略。",
-      "detail": "下一代Opus会实施可见的请求限制，同时通过训练调整放慢公开模型在特定LLM研发领域的能力增长。非LLM机器学习并非限制目标；未来版本的范围可能扩大。",
-      "findings": "这是新的公开模型研发政策，并非所有Claude模型已经执行新限制。官方还重申至少延后六周的大型预训练安排及正在试验的14天内部能力研究等待期。",
-      "why_it_matters": "对使用闭源API的AI4AI研究而言，需要关注模型版本、研究任务覆盖范围及可复现的替代实验环境。",
-      "published": "2026-12-18",
-      "score": 98,
-      "fields": [
-        "field-1",
-        "field-4",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "官方政策",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
-        }
-      ],
-      "topics": [
-        "product",
-        "safety",
-        "training"
-      ]
-    },
-    {
-      "id": "eb82e4058c09b5b9",
-      "title": "Meta Muse Glimmer 1.5：端侧30B多模态Agent模型",
-      "summary": "12月18日发布约30B参数的开放权重模型，延续上一代架构并提升编程和多步工具执行能力。支持百万Token以上上下文与图像、视频输入，提供全精度、量化版本及DFlash-2草稿模型。采用Apache 2.0许可。",
-      "intro": "本地Personal Agent需要同时兼顾复杂工具操作、长历史与推理效率。",
-      "detail": "模型卡描述约29.6B参数的稠密Transformer和专用视觉编码器；使用长上下文训练、量化感知蒸馏与推测解码改善运行效率，并提供本地推理软件包。",
-      "findings": "模型原生接收文本、图像和视频并输出文本；官方提供不同精度检查点，支持多种推理框架。实际长上下文运行资源取决于硬件和配置。",
-      "why_it_matters": "适合研究端侧个人助手、端云路由、低成本长程轨迹采集与本地隐私。",
-      "published": "2026-12-18",
-      "score": 97,
-      "fields": [
-        "field-1",
-        "field-2",
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "Meta公告",
-          "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
-        },
-        {
-          "name": "模型卡",
-          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
-        }
-      ],
-      "topics": [
-        "deployment",
-        "personal",
-        "product",
-        "training"
-      ]
-    },
-    {
-      "id": "34e999524a2428ee",
-      "title": "NVIDIA NOCA：将电脑操作权限和完成验证置于模型外",
-      "summary": "开源研究框架将桌面、浏览器和终端操作放在隔离目标机器上。模型提出行动，确定性Runtime负责状态校验、具体授权、重复操作防止及证据化完成判定。可更换规划和执行模型以比较不同Harness。",
-      "intro": "电脑操作的长期可靠性不仅取决于模型，也取决于真实环境的执行语义。",
-      "detail": "使用OpenShell隔离Agent，凭据由宿主服务持有，目标侧控制器检查操作是否匹配当前状态。运行时记录行为并在结果不明确时核对状态，而非直接重放操作。",
-      "findings": "框架包含CLI、模型路由、任务Runtime及桌面/浏览器/终端控制器，提供可检查的执行记录；其定位是实验研究工具。",
-      "why_it_matters": "可构造状态变化、重复副作用、授权偏差及错误完成声明的可复现实验，研究Agent环境与Harness的联合优化。",
-      "published": "2026-12-18",
-      "score": 97,
-      "fields": [
-        "field-3",
-        "field-5"
-      ],
-      "sources": [
-        {
-          "name": "NVIDIA研究博客",
-          "url": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
-        },
-        {
-          "name": "开源仓库",
-          "url": "https://github.com/NVIDIA/NOCA"
-        }
-      ],
-      "topics": [
-        "environments",
         "framework",
-        "safety",
+        "memory",
+        "personal",
         "tool-use"
       ]
     },
     {
-      "id": "d0c38dda57f964d2",
-      "title": "Thinking Machines Inkling Interaction：实时交互与后台Agent并行输出",
-      "summary": "12月17日公开可体验的实时交互模型。模型持续接收用户视听信息，并将搜索、展示或构建等工作分叉为并行输出流，再把结果合回主交互流。API处于候补开放阶段。",
-      "intro": "全双工交互不仅要求同时听和说，也要求异步任务不阻塞实时交流。",
-      "detail": "模型原生处理连续多模态输入，根据当前情境决定响应或保持安静；后台任务通过独立输出流处理，在结果可用时重新接入主流。",
-      "findings": "从5月研究预览推进至可体验产品；实时交互与后台执行采用同一模型体系中的并行输出设计。",
-      "why_it_matters": "适合研究主动干预时机、后台任务状态交接、多模态上下文持续更新。",
+      "id": "ea4f7bcadc070814",
+      "title": "EgoDIA：长时第一视角记忆的错误前提诊断",
+      "summary": "使用211段共503小时的第一视角记录和2340个人工核验问题，评价视频Agent能否解释无法回答的原因。最佳方法平均诊断召回仅34.4%；提供正确证据窗口也未带来明显改善。专项微调在已见缺陷类别上达到69.5%。",
+      "intro": "用户对过去事件的回忆可能存在错误前提、时间歧义和不可验证细节。",
+      "detail": "将二元拒答与细粒度缺陷诊断分开评价，包含1638个无证据支持问题和702个有证据问题。",
+      "findings": "检索后核验是主要瓶颈；对留出缺陷类别的迁移仍然较差。",
+      "why_it_matters": "适合研究长期个人记忆中的证据校验与必要澄清。",
       "published": "2026-12-17",
+      "score": 97,
+      "fields": [
+        "field-2",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.27759"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "id": "01b21ec69764aec6",
+      "title": "MemDirector：实例条件化的长期记忆策略路由",
+      "summary": "根据当前记忆和问题选择结构化Skill，动态配置写入、冲突、主题、检索、融合及回答策略。使用教师效用排序初始化，再以GRPO优化端到端问答收益与格式。MemoryAgentBench宏平均0.450，较最强复现基线高17.5个百分点。",
+      "intro": "固定记忆工作流难以适应不同信息源及任务类型。",
+      "detail": "共享记忆执行管线保存分面信息和主题关联，路由器只选择有限可执行策略而非自由文本指令。",
+      "findings": "120行完整测试集上，十种来源中七种达到最佳表现。",
+      "why_it_matters": "可将记忆策略空间作为后训练与独立评测对象。",
+      "published": "2026-12-17",
+      "score": 96,
+      "fields": [
+        "field-2",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.29028"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "id": "4241741b081a55a7",
+      "title": "MacPaw：持续用户记忆的多模态贡献消融",
+      "summary": "比较屏幕像素、OCR、Accessibility Tree及交互元数据对持续个人记忆的贡献。截图与OCR单独使用最准确稳定，双模态组合进一步改善。Accessibility Tree与交互元数据在效果与计算成本间取得较好折中。",
+      "intro": "全天候桌面Agent需要选择哪些观察值得长期保存。",
+      "detail": "比较四种命题合并策略，区分重复、新增、更新及周期性事实。",
+      "findings": "模态选择决定捕获内容，合并策略决定长期持久化内容。",
+      "why_it_matters": "适合设计低成本、多模态、可更新的个人记忆。",
+      "published": "2026-12-17",
+      "score": 96,
+      "fields": [
+        "field-2",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.29118"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "id": "45bbcdfbf5701522",
+      "title": "Hermes Agent v1.0.8：事件驱动的持续运行时",
+      "summary": "稳定版本汇总416个PR。近期版本与Canary新增Shell Hook唤醒空闲会话、Webhook事件排队、定时任务错峰及共享项目等能力。长期Agent可以由现实事件触发，而不只依赖固定周期轮询。",
+      "intro": "主动助手需持续维护任务状态并处理多个同时到达的事件。",
+      "detail": "稳定版和Canary涉及事件队列、会话恢复、云端迁移及插件更新；完整分类发布说明将随v1.1.0提供。",
+      "findings": "此次版本发布涉及部分Linux桌面测试豁免，尚无整体性能评测。",
+      "why_it_matters": "可研究事件去重、主动任务调度和跨Agent状态一致性。",
+      "published": "2026-12-20",
       "score": 96,
       "fields": [
         "field-2",
@@ -328,8 +572,8 @@
       ],
       "sources": [
         {
-          "name": "官方发布",
-          "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+          "name": "官方 Release",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8"
         }
       ],
       "topics": [
@@ -340,15 +584,15 @@
       ]
     },
     {
-      "id": "c0636e6d1cd0489b",
-      "title": "Pelican-Sim 2.0：开放世界具身交互的统一世界模型",
-      "summary": "将全局移动与局部操作表示为可组合的视觉动作，以三流扩散Transformer预测联合后果。加入关键帧记忆召回早期场景；WorldOracle五项设置中超越所列最佳基线5.53–10.53分。论文12月17日提交，18日获HF收录。",
-      "intro": "具身训练需要规模化交互，同时保持跨时间场景状态和动作控制。",
-      "detail": "三阶段训练逐步适配通用与具身视频、学习跨任务分解控制，再使用联合标注的移动操作轨迹建模耦合效果。关键帧记忆为超出近期观察窗口的生成提供相关场景信息。",
-      "findings": "作者报告TriWorldBench三视角一致性87.68、任务对齐87.65；代码与权重计划公开，不代表已经发布。",
-      "why_it_matters": "可用于研究动作条件反事实数据、长程场景记忆和模拟器作为训练环境的有效性。",
-      "published": "2026-12-17",
-      "score": 95,
+      "id": "69748ed582278ac1",
+      "title": "Hugging Face：单个 Harness LoRA 适配多个推理档位",
+      "summary": "对Qwen4-35B-A3B在Pi Harness中训练单个LoRA，覆盖low、high和xhigh推理档位。SWE-bench Pro Hard的high档求解率仍为69.3%，每成功尝试输出Token比原模型low档少21%。采用异步GRPO和UltraTerminal任务。",
+      "intro": "单档位适配器的训练收益不一定迁移到其他推理预算。",
+      "detail": "将推理档位作为训练条件，选择同时兼顾准确率、工具调用和Token消耗的检查点。",
+      "findings": "最终检查点跨六种配置的准确率差异置信区间均包含零；配对成功任务上两项评测均降低Token消耗。",
+      "why_it_matters": "可研究模型—Harness兼容性和计算预算条件化训练。",
+      "published": "2026-12-18",
+      "score": 96,
       "fields": [
         "field-1",
         "field-3",
@@ -356,42 +600,123 @@
       ],
       "sources": [
         {
-          "name": "论文",
-          "url": "https://arxiv.org/abs/2612.28983"
+          "name": "原始发布",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters"
         }
       ],
       "topics": [
-        "environments",
+        "coding",
         "framework",
-        "memory",
         "training"
       ]
     },
     {
-      "id": "4c4897cedac81cde",
-      "title": "Claude Code v2.1.353：MCP服务端技能正式可用",
-      "summary": "12月18日发布v2.1.353，MCP服务提供的Skills进入正式可用状态。JSON输出新增后台任务触发新轮次时的此前结果字段。版本同时完善后台任务、会话恢复与权限处理。",
-      "intro": "Coding Agent逐渐需要跨服务复用技能与保留多轮后台工作状态。",
-      "detail": "通过MCP服务分发技能，程序化调用可通过earlier_results读取先前轮次答案。发布说明还记录了多项会话恢复、沙箱及后台执行的缺陷修复。",
-      "findings": "该版本提供新的技能分发入口及更完整的程序化输出，未发布新的模型训练评测结果。",
-      "why_it_matters": "可作为跨Harness技能交付及长程会话状态一致性的工程案例。",
-      "published": "2026-12-18",
-      "score": 94,
+      "id": "0629d10464ad2954",
+      "title": "TwinTrial：世界模型评价机器人策略需要逐次一致性",
+      "summary": "在419次真实机器人试验上配对开放环重放与闭环模拟，比较同一初始状态下的模拟和真实结果。评价器在真实视频上与人工标签达到97.1%一致。研究强调策略平均成功率的相关性不等于每次执行判断正确。",
+      "intro": "世界模型作为训练或验证环境需要测量逐次结果真实性。",
+      "detail": "三种策略使用同一真实试验初始帧和统一校准评审器，分析模拟与真实结果的偏差。",
+      "findings": "提出Ego-100k世界模型，使用第一视角人类视频预训练，无需摄像机标定。",
+      "why_it_matters": "可为世界模型驱动的Agent训练设计配对验证和可信度门控。",
+      "published": "2026-12-16",
+      "score": 95,
+      "fields": [
+        "field-1",
+        "field-4",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.26425"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "science"
+      ]
+    },
+    {
+      "id": "7633e2c2ab8e6671",
+      "title": "Qwen Code v0.30.9：预热 Worker 与网页调试",
+      "summary": "12月20日发布新版，加入可选的预热Worker池，并完善Live Web Preview元素检查及控制台诊断。另有PR讨论视图、渠道接入和重试机制改进。预热池用于减少受管理子Agent的启动等待。",
+      "intro": "长程多Agent执行的成本包括进程启动和任务交接。",
+      "detail": "采用预热本地工作进程与浏览器调试工具，改善子任务调度和可观察性。",
+      "findings": "版本更新同时涉及钉钉OAuth与QQ Bot渠道等功能。",
+      "why_it_matters": "可研究并行Agent调度延迟及运行时资源复用。",
+      "published": "2026-12-20",
+      "score": 95,
       "fields": [
         "field-3",
         "field-5"
       ],
       "sources": [
         {
-          "name": "官方Release",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+          "name": "官方 Release",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9"
         }
       ],
       "topics": [
         "coding",
         "deployment",
         "product",
-        "skills"
+        "tool-use"
+      ]
+    },
+    {
+      "id": "a2d0dfc634181aa8",
+      "title": "FoodBody：通过历史经验支持用户自我预测",
+      "summary": "三周真实生活研究包含34名参与者和1011次饮食记录。Agent通过回顾历史经验或提供预测式替代方案，帮助用户预估自己决策的后果。两组在AI支持期间及之后的自我预测准确性均较基线改善。",
+      "intro": "个人助手的目标可以是提升用户判断能力，而不只是替用户决策。",
+      "detail": "参与者重复进行预测、体验与反思；第二周按需使用AI回顾或前瞻建议。",
+      "findings": "前瞻支持评分更高，但访谈显示两种方式有不同用途。",
+      "why_it_matters": "可研究真实长期用户效用、偏好更新与用户自主性。",
+      "published": "2026-12-17",
+      "score": 94,
+      "fields": [
+        "field-2"
+      ],
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.27967"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "id": "fe8aa58f38531833",
+      "title": "Personal Agent 跨域身份与权限：Skydive 部署观察",
+      "summary": "12月19日Axios报道桌面Agent通过用户既有账户操作应用所带来的身份识别和授权问题。服务提供商可能难以区分人类与代理行为，而跨应用信息需要按任务目的进行隔离。该条是部署观察，不重复Skydive产品发布。",
+      "intro": "个人与企业数据的访问授权不应随账户登录自动合并。",
+      "detail": "报道通过实际产品测试及专家访谈讨论授权、审计和敏感行动确认。",
+      "findings": "不是受控Benchmark，主要提供现实部署问题与研究线索。",
+      "why_it_matters": "适合研究独立Agent身份、跨域记忆访问与授权一致性。",
+      "published": "2026-12-19",
+      "score": 93,
+      "fields": [
+        "field-2",
+        "field-3",
+        "field-5"
+      ],
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.axios.com/2026/12/19/openai-skydive-security-nightmare"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "safety",
+        "work"
       ]
     }
   ]

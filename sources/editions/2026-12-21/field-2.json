@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-21",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "WeLA / WeTrace：端侧 Personal Agent 的证据账本",
+      "summary": "在有限上下文中维护可定位、可回收的证据账本，使用答案质量与证据质量联合奖励训练。WeTrace包含238个模拟个人世界、65.7万生活事件、78.5万记录和3.8万道任务。六项指标平均相对改善26.8%。",
+      "intro": "端侧助手需要跨应用检索，同时保证历史证据可以追溯。",
+      "detail": "WeLA-H维护证据地址及角色分类；WeLA-R用答案质量限定奖励，并根据检索和引用质量分配信用。",
+      "findings": "66%的任务需要跨来源证据；数据与模型等待内部审批后发布。",
+      "why_it_matters": "可研究有限上下文下的证据覆盖、记忆恢复和端侧Agent RL。",
+      "published": "2026-12-17",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.28175"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "ALICE：模块化全双工语音与后台任务委托",
+      "summary": "将实时语音、长期记忆、主动交互及后台任务整合为开源框架。通过ACP将长任务委托给Claude Code或Codex，用户仍可继续对话。报告首段音频中位延迟589毫秒，40项主动场景全部通过。",
+      "intro": "实时个人助手需要把低延迟交流与长程执行解耦。",
+      "detail": "推测性生成语音，在用户让出话轮后才执行外部写入；CPU记忆组件无需在线LLM调用。",
+      "findings": "主动场景匹配消融为45%；CPU记忆查询中位耗时26.5毫秒。",
+      "why_it_matters": "适合研究干预时机、任务状态交接和本地记忆。",
+      "published": "2026-12-17",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.28911"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "personal",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "EgoDIA：长时第一视角记忆的错误前提诊断",
+      "summary": "使用211段共503小时的第一视角记录和2340个人工核验问题，评价视频Agent能否解释无法回答的原因。最佳方法平均诊断召回仅34.4%；提供正确证据窗口也未带来明显改善。专项微调在已见缺陷类别上达到69.5%。",
+      "intro": "用户对过去事件的回忆可能存在错误前提、时间歧义和不可验证细节。",
+      "detail": "将二元拒答与细粒度缺陷诊断分开评价，包含1638个无证据支持问题和702个有证据问题。",
+      "findings": "检索后核验是主要瓶颈；对留出缺陷类别的迁移仍然较差。",
+      "why_it_matters": "适合研究长期个人记忆中的证据校验与必要澄清。",
+      "published": "2026-12-17",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.27759"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "MemDirector：实例条件化的长期记忆策略路由",
+      "summary": "根据当前记忆和问题选择结构化Skill，动态配置写入、冲突、主题、检索、融合及回答策略。使用教师效用排序初始化，再以GRPO优化端到端问答收益与格式。MemoryAgentBench宏平均0.450，较最强复现基线高17.5个百分点。",
+      "intro": "固定记忆工作流难以适应不同信息源及任务类型。",
+      "detail": "共享记忆执行管线保存分面信息和主题关联，路由器只选择有限可执行策略而非自由文本指令。",
+      "findings": "120行完整测试集上，十种来源中七种达到最佳表现。",
+      "why_it_matters": "可将记忆策略空间作为后训练与独立评测对象。",
+      "published": "2026-12-17",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.29028"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "MacPaw：持续用户记忆的多模态贡献消融",
+      "summary": "比较屏幕像素、OCR、Accessibility Tree及交互元数据对持续个人记忆的贡献。截图与OCR单独使用最准确稳定，双模态组合进一步改善。Accessibility Tree与交互元数据在效果与计算成本间取得较好折中。",
+      "intro": "全天候桌面Agent需要选择哪些观察值得长期保存。",
+      "detail": "比较四种命题合并策略，区分重复、新增、更新及周期性事实。",
+      "findings": "模态选择决定捕获内容，合并策略决定长期持久化内容。",
+      "why_it_matters": "适合设计低成本、多模态、可更新的个人记忆。",
+      "published": "2026-12-17",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.29118"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.0.8：事件驱动的持续运行时",
+      "summary": "稳定版本汇总416个PR。近期版本与Canary新增Shell Hook唤醒空闲会话、Webhook事件排队、定时任务错峰及共享项目等能力。长期Agent可以由现实事件触发，而不只依赖固定周期轮询。",
+      "intro": "主动助手需持续维护任务状态并处理多个同时到达的事件。",
+      "detail": "稳定版和Canary涉及事件队列、会话恢复、云端迁移及插件更新；完整分类发布说明将随v1.1.0提供。",
+      "findings": "此次版本发布涉及部分Linux桌面测试豁免，尚无整体性能评测。",
+      "why_it_matters": "可研究事件去重、主动任务调度和跨Agent状态一致性。",
+      "published": "2026-12-20",
+      "score": 96,
+      "sources": [
+        {
+          "name": "官方 Release",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "FoodBody：通过历史经验支持用户自我预测",
+      "summary": "三周真实生活研究包含34名参与者和1011次饮食记录。Agent通过回顾历史经验或提供预测式替代方案，帮助用户预估自己决策的后果。两组在AI支持期间及之后的自我预测准确性均较基线改善。",
+      "intro": "个人助手的目标可以是提升用户判断能力，而不只是替用户决策。",
+      "detail": "参与者重复进行预测、体验与反思；第二周按需使用AI回顾或前瞻建议。",
+      "findings": "前瞻支持评分更高，但访谈显示两种方式有不同用途。",
+      "why_it_matters": "可研究真实长期用户效用、偏好更新与用户自主性。",
+      "published": "2026-12-17",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.27967"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Personal Agent 跨域身份与权限：Skydive 部署观察",
+      "summary": "12月19日Axios报道桌面Agent通过用户既有账户操作应用所带来的身份识别和授权问题。服务提供商可能难以区分人类与代理行为，而跨应用信息需要按任务目的进行隔离。该条是部署观察，不重复Skydive产品发布。",
+      "intro": "个人与企业数据的访问授权不应随账户登录自动合并。",
+      "detail": "报道通过实际产品测试及专家访谈讨论授权、审计和敏感行动确认。",
+      "findings": "不是受控Benchmark，主要提供现实部署问题与研究线索。",
+      "why_it_matters": "适合研究独立Agent身份、跨域记忆访问与授权一致性。",
+      "published": "2026-12-19",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.axios.com/2026/12/19/openai-skydive-security-nightmare"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "safety",
+        "work"
+      ]
+    }
+  ]
+}

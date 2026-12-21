@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-21",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "Prime Intellect INTELLECT-4：模型、Harness 与数据工厂联合后训练",
+      "summary": "284B总参数、13B激活参数的开放模型，基于DeepSeek-V4-Flash-Base完成后训练。使用约526万条SFT序列、2.14万项可验证RL任务及超过500万次Rollout。原生支持持久Python Kernel、代码工具调用、子Agent与上下文压缩。",
+      "intro": "数据、执行框架与训练基础设施统一设计。",
+      "detail": "报告披露74B SFT数据Token中35.5B参与损失计算；软件工程与搜索占可训练Token的73.3%。RL采用异步执行，456张B200训练约9.5天、1130步。",
+      "findings": "官方14项评测中13项超过同基座DeepSeek-V4-Flash-0731；APEX-Agents 1.1得分64.3，AutomationBench为74.5。",
+      "why_it_matters": "适合研究数据工厂、可验证环境和模型—Harness协同优化。",
+      "published": "2026-12-18",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.primeintellect.ai/blog/intellect-4"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "framework",
+        "training",
+        "work"
+      ]
+    },
+    {
+      "title": "优必选 Thinker-RSI：具身 Harness 与 Policy 双循环进化",
+      "summary": "12月20日正式推出人形机器人自进化框架，采用规划推理、技能库和实时控制三层结构。Harness RSI复用经验证的经验改进技能选择与恢复，Policy RSI使用执行反馈更新动作生成与世界预测模型。论文于12月11日提交，本期关注产品发布。",
+      "intro": "将长期经验改进与底层策略学习统一到机器人执行闭环。",
+      "detail": "S2审查动作预测并读取真实反馈；S1提供VLA、世界动作模型及运动生成；S0负责执行。",
+      "findings": "在RoboDojo、RoboColiseum、DexJoCo及真机上进行验证；双循环并不等同于已证明跨代改进能力持续加速。",
+      "why_it_matters": "可研究模型权重、技能、执行验证和环境数据联合改进。",
+      "published": "2026-12-20",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://thinkercosmos.ubtrobot.com/thinker-rsi/"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "environments",
+        "framework",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "Factory Autoresearch：多 Agent 自主科研商业化",
+      "summary": "Factory Workstreams推出自主多Agent研究流程，固定目标、指标与预算后并行验证假设。官方展示了数学问题新界和Droid轮次错误率下降超过60%的内部案例。共享实验记录保存成功、失败与成本。",
+      "intro": "长期研发需要实验治理、独立验证及预算停止机制。",
+      "detail": "编排者分配实验，先核实基线，再并行测试候选；仅保留超过基线噪声且符合约束的结果。",
+      "findings": "官方案例证明目标系统可被改进；未给出跨代改进者效率的独立比较。",
+      "why_it_matters": "可将研究组织、实验记忆和改进者能力分层评价。",
+      "published": "2026-12-17",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://factory.com/news/autoresearch"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "UniPat IC-Atlas：从规格到芯片版图的可执行评测",
+      "summary": "包含33项规格到GDS任务（24项数字、9项模拟）及18项黑盒电路重建任务。Agent使用真实EDA工具完成设计、仿真与迭代，独立验证最终版图或网表。正确性通过后进一步比较功耗、性能和面积。",
+      "intro": "将专业工程能力从生成代码扩展到可验证的物理设计交付。",
+      "detail": "规格到GDS评估布线后设计；黑盒重建要求通过输入输出探测恢复电路行为，并在隐藏测试中逐周期匹配。",
+      "findings": "任务覆盖处理器、接口、放大器等，记录中间检查点及计算开销。",
+      "why_it_matters": "适合研究专业AI4AI环境、多目标工程优化及独立验证。",
+      "published": "2026-12-18",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.unipat.ai/blog/ic-atlas"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "science"
+      ]
+    },
+    {
+      "title": "Google Model Specializer：领域专家自主模型适配",
+      "summary": "实验性多Agent系统让领域专家上传数据，自主执行数据检查、Prompt优化和模型微调。状态机约束流程，按任务选择SFT、自动Prompt优化或传统机器学习基线。独立代码检查和六种校准评审器用于识别方法错误。",
+      "intro": "把领域专家需求与可执行机器学习流程连接。",
+      "detail": "多Agent层级在隔离沙箱运行；通过模拟用户、确定性检查及评审器评价方法学正确性。",
+      "findings": "目前为实验研究预览，主要在模拟环境与公开或去标识数据上验证。",
+      "why_it_matters": "适合将训练策略选择、数据诊断和方法验证构造成AI4AI环境。",
+      "published": "2026-12-18",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "Scale AI4Sci-Bench：最终数据版本与许可更新",
+      "summary": "12月20日将Scale自有代码与内容统一采用CC BY-NC-ND 4.0许可，任务文件和评分器未变。1.0最终可申请访问72项任务，34种Agent配置列入结果表。数据明确禁止训练或微调，适合独立科研评测研究。",
+      "intro": "本条只报道相较旧版的实际新增，不重复原评测介绍。",
+      "detail": "完整100项中28项因私有数据、临床授权或验证依赖不释放；72项任务的隐藏评分文件移至受限数据仓库。",
+      "findings": "12月19日增加22种配置并修正部分成绩；12月20日补充一项任务交付说明。",
+      "why_it_matters": "研究可复现评测时，应区分任务、评分器、许可和模型成绩版本。",
+      "published": "2026-12-20",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://huggingface.co/datasets/ScaleAI/AI4SCI-bench"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "safety",
+        "science"
+      ]
+    },
+    {
+      "title": "TwinTrial：世界模型评价机器人策略需要逐次一致性",
+      "summary": "在419次真实机器人试验上配对开放环重放与闭环模拟，比较同一初始状态下的模拟和真实结果。评价器在真实视频上与人工标签达到97.1%一致。研究强调策略平均成功率的相关性不等于每次执行判断正确。",
+      "intro": "世界模型作为训练或验证环境需要测量逐次结果真实性。",
+      "detail": "三种策略使用同一真实试验初始帧和统一校准评审器，分析模拟与真实结果的偏差。",
+      "findings": "提出Ego-100k世界模型，使用第一视角人类视频预训练，无需摄像机标定。",
+      "why_it_matters": "可为世界模型驱动的Agent训练设计配对验证和可信度门控。",
+      "published": "2026-12-16",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.26425"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "science"
+      ]
+    }
+  ]
+}
