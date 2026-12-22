@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-22",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "Claude Opus 5.6 / Sonnet 5.6：模型与专业工作能力升级",
+      "summary": "Anthropic于12月21日发布两款新模型，改善编码、分析、视觉及空间设计能力，维持前代价格。Sonnet成为免费版默认模型，两款模型亦向Claude Duet推出。新版本开始实施此前公布的部分LLM预训练研发限制。",
+      "intro": "与此前研发政策公告不同，本期为正式模型上线。",
+      "detail": "Opus增强工作检查与复杂视觉理解；Claude 3D Builds同步进入Beta，可编辑、模拟及导出3D模型。",
+      "findings": "限制聚焦特定高风险领域及LLM预训练研究，不等同于禁止普通机器学习或编程。",
+      "why_it_matters": "模型能力、产品权限及真实工作评价需要分别记录。",
+      "published": "2026-12-21",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "name": "补充原文",
+          "url": "https://claude.com/ja/changelog/design-3d-parts-in-claude"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "DynamicWorld：OS-native Agent的持续移动任务评测",
+      "summary": "在Android系统中通过原生事件、能力及权限机制协调多个进行中的任务。DynamicWorld模拟应用变化、系统通知和用户意图修订。相同GPT-5.4模型下，OS-native方案完成率78.4%，GUI基线47.0%，模型调用少51.1%。",
+      "intro": "12月18日投稿，21日公开批次。",
+      "detail": "系统将变化路由给有关任务，并通过原生接口在用户授权下执行；任务不是一次性静态指令。",
+      "findings": "同基础模型下的架构差异显著，评测覆盖多个持续任务。",
+      "why_it_matters": "适合研究Personal Agent事件唤醒、任务生命周期与系统权限。",
+      "published": "2026-12-18",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.29976"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "deployment",
+        "environments",
+        "personal",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "vHarness：用微内核形式化验证Agent运行时",
+      "summary": "将异步控制状态从UI、插件和I/O服务剥离，放入小型可验证的每会话内核。定义Async Safety以减少工具结果错配、取消后仍然写入等问题。无需形式化验证整个快速演化的插件生态即可聚焦核心控制正确性。",
+      "intro": "12月13日首投，12月21日HF补读。",
+      "detail": "微内核划分确定性状态变更与异步宿主服务，隔离并发逻辑与外部I/O。",
+      "findings": "研究强调错误的运行时语义会破坏模型执行，即使基础模型没有变化。",
+      "why_it_matters": "可作为长期任务取消、结果交接及Harness独立回归测试的参考。",
+      "published": "2026-12-13",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.20556"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "evaluation",
+        "framework",
+        "safety",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "Consilient Persona Induction：可辨识的用户偏好模拟",
+      "summary": "用户历史可能同时支持多种相互竞争的偏好解释，增加同类历史并不能解决歧义。方法从具有区分性的不同情境提取一致偏好。在合成餐厅选择和报纸作者归因中分别比最强基线高13.8和11.1个百分点。",
+      "intro": "12月17日投稿，21日公开批次。",
+      "detail": "通过能区分候选解释的观察数量约束预测误差，而非仅依赖历史长度；跨对比情境归纳用户画像。",
+      "findings": "流媒体私有数据实验中也观察到所选内容相对概率改善。",
+      "why_it_matters": "个人记忆和用户模拟应关注证据辨识力，而非仅增加记录。",
+      "published": "2026-12-17",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.29581"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Losing Track of Sources：长期记忆来源撤销错误",
+      "summary": "在40个双来源合并案例中测试撤销某一来源后的记忆检索。Graphiti出现撤销内容残留，Mem0误删仍被其他来源支持的事实，Cognee在本次检索范围未出现两类错误。逐事实支持集合可减少误删，但多事实融合记录仍可能保留已撤销信息。",
+      "intro": "12月17日投稿，本期补读。",
+      "detail": "将来源写入者和事实支持者分开建模；分别评价过度保留及过度删除。",
+      "findings": "Mem0实验表明记录支持集合可减少误删，记录粒度仍影响撤销精度。",
+      "why_it_matters": "适合Personal Agent记忆溯源、权限变更及证据更新。",
+      "published": "2026-12-17",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.28144"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "memory",
+        "personal",
+        "safety"
+      ]
+    },
+    {
+      "title": "NVIDIA Microduck：同接口连接模拟与真实机器人",
+      "summary": "NVIDIA与Hugging Face发布Microduck实践方案，在Jetson Orin Nano上运行Hermes Agent及模型组件。统一接口连接Isaac Sim与实体机器人，将视觉、导航和控制纳入闭环。可用于比较模拟环境与真实硬件上的执行行为。",
+      "intro": "12月21日专项调研新增教程。",
+      "detail": "将文本任务、相机观察、场景问答与动作反馈组织为硬件在环工作流。",
+      "findings": "这是公开实践方案而非独立大规模模型排行榜。",
+      "why_it_matters": "适合研究具身Agent的运行时与环境状态一致性。",
+      "published": "2026-12-21",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "environments",
+        "framework",
+        "tool-use"
+      ]
+    }
+  ]
+}

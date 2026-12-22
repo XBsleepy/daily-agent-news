@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-22",
+  "field": "field-1",
+  "items": [
+    {
+      "title": "Anthropic：完整对齐训练与环境质量控制体系",
+      "summary": "12月21日公开预训练过滤、SFT示范、能力RL及行为RL的完整分工。训练环境接受上线前审核、Rollout监控、问题暂停及修复后复验。此前广泛采用的Inoculation Prompting因生产环境收益不明显而被取消全局使用。",
+      "intro": "对齐数据与专业能力数据需要贯穿整个训练生命周期。",
+      "detail": "SFT使用原则合成文档、历史示范及修订轨迹；第二阶段RL引入针对性行为环境、Rubric和偏好奖励。评测涵盖部署重放、自动审计、固定测试和留出训练任务。",
+      "findings": "2026年4月环境审核升级时超过10%的环境被标记存在问题。全局Inoculation Prompt于10月19日移除，12月21日正式披露。",
+      "why_it_matters": "适合研究环境质量、评分器误差与模型能力的关系。",
+      "published": "2026-12-21",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://alignment.anthropic.com/training/interventions/"
+        },
+        {
+          "name": "补充原文",
+          "url": "https://alignment.anthropic.com/training/evaluations/"
+        },
+        {
+          "name": "补充原文",
+          "url": "https://alignment.anthropic.com/training/removing-inoculation-prompting/"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "evaluation",
+        "safety",
+        "training"
+      ]
+    },
+    {
+      "title": "OpenAI Voyager / GPT-Ada：内部研发模型定向开放",
+      "summary": "OpenAI于12月21日推出Voyager，向选定企业及研究机构开放GPT-Ada。官方展示芯片设计、内核优化、软件工程和科研应用；Ada作为Codex子Agent可在相近延迟下提升逾30%的吞吐。暂不面向普通用户全面开放。",
+      "intro": "前沿研发能力开始通过合作计划进入实际产业工作流。",
+      "detail": "合作伙伴包括AMD、Shopify、Epic Games等；访问可通过Codex、API或合作平台。系统卡单独报告AI研发能力及行为评测。",
+      "findings": "NanoGPT专项评测报告节省94.63%的基线训练时间，前代GPT-6.3 Astra为89.43%。",
+      "why_it_matters": "关注研发能力、交付质量与访问条件的共同变化。",
+      "published": "2026-12-21",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://openai.com/index/voyager/"
+        },
+        {
+          "name": "补充原文",
+          "url": "https://deploymentsafety.openai.com/gpt-ada"
+        }
+      ],
+      "topics": [
+        "coding",
+        "product",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "Surge AI：20万美元自主后训练实验的负面结果",
+      "summary": "五种Agent在相同Inkling 2 Small基座上完成20次独立训练，实际支出106,472美元。ComplexConstraints最佳提升13个百分点，但GDP.pdf最佳不足4点、DAYJOB不足2点。Inkling自行训练自身没有取得明确收益。",
+      "intro": "真实数据和成熟训练平台不保证Agent能找到有效后训练方案。",
+      "detail": "每次任务限12小时及1万美元，使用Tinker LoRA、候选数据及隐藏评测；Agent自行决定数据加工、训练策略和Checkpoint。",
+      "findings": "GPT-6.2 Astra累计花费39,483美元；Gemini 4 Neon花费21,075美元，在DAYJOB和HANDBOOK上领先。每种模型和任务组合只做一次。",
+      "why_it_matters": "可以独立比较数据选择、训练策略和开发评测的贡献。",
+      "published": "2026-12-21",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://surgehq.ai/blog/we-gave-ai-agents-200k-for-post-training"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "science",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "Claude Opus 5.6 / Sonnet 5.6：模型与专业工作能力升级",
+      "summary": "Anthropic于12月21日发布两款新模型，改善编码、分析、视觉及空间设计能力，维持前代价格。Sonnet成为免费版默认模型，两款模型亦向Claude Duet推出。新版本开始实施此前公布的部分LLM预训练研发限制。",
+      "intro": "与此前研发政策公告不同，本期为正式模型上线。",
+      "detail": "Opus增强工作检查与复杂视觉理解；Claude 3D Builds同步进入Beta，可编辑、模拟及导出3D模型。",
+      "findings": "限制聚焦特定高风险领域及LLM预训练研究，不等同于禁止普通机器学习或编程。",
+      "why_it_matters": "模型能力、产品权限及真实工作评价需要分别记录。",
+      "published": "2026-12-21",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "name": "补充原文",
+          "url": "https://claude.com/ja/changelog/design-3d-parts-in-claude"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "腾讯 Web2LongTraj：自然网页语料合成长程轨迹",
+      "summary": "从3.17亿条网页记录筛选115万条审核后的真实问题解决轨迹，再扩展为106亿Token的Mid-training数据。AnchorStretch拉长前后依赖距离，另一种组合操作将共享工件的任务连接起来。无需为每条静态训练轨迹重新搭建可执行环境。",
+      "intro": "12月17日首投，12月21日HF重点收录。",
+      "detail": "将自然网页中的行动与结果约束在来源证据之内，审核工具观察格式；分别扩展任务内部依赖和多个任务间的工件依赖。",
+      "findings": "数据规模达到10.6B Token；静态轨迹与真实可执行环境承担不同训练功能。",
+      "why_it_matters": "可比较低成本Mid-training数据和在线Agent RL的互补性。",
+      "published": "2026-12-17",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.29491"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "training"
+      ]
+    },
+    {
+      "title": "华为 RTE：真实失败技能与中间状态驱动的任务合成",
+      "summary": "通过Skill Grafting将缺失技能移植到新任务，通过State Grafting恢复Student真实到达的中间状态。两代任务演化后，5,800条审查轨迹SFT使Terminal-Bench 2.1从42.70%升至62.64%。但严格审计中只有17.5%的生成任务真正将目标技能融入核心任务。",
+      "intro": "12月7日首投、16日修订、21日HF重点收录，本期补读。",
+      "detail": "Reviewer分析轨迹；Architect定义任务；Builder修改环境；独立Verifier Author构造检查。中间状态支持继续执行、错误恢复和目标扩展。",
+      "findings": "40个生成任务审计中，67.5%指令要求目标技能，47.5%环境支持，35%有对应语义检查，25%同时满足三项。严格融入核心任务仅17.5%。",
+      "why_it_matters": "区分任务可解性与目标技能是否被实际考查，是环境数据质检的重要问题。",
+      "published": "2026-12-07",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.10994"
+        },
+        {
+          "name": "补充原文",
+          "url": "https://huggingface.co/papers/2612.10994"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "evaluation",
+        "skills",
+        "training"
+      ]
+    },
+    {
+      "title": "Microsoft SOLO：离线交互轨迹转化为在策略RL任务",
+      "summary": "从记录的Agent轨迹随机替换动作或环境观察，再奖励模型识别不一致位置。无需访问原始环境或生成完整Teacher解法即可进行在策略RL。论文报告困难任务迁移、跨任务泛化与连续领域学习优于行为克隆基线。",
+      "intro": "12月18日投稿，21日公开批次。",
+      "detail": "将真实轨迹转成自监督环境动力学辨别问题；模型在单个响应中判断替换位置。还可作为在线RL初始化。",
+      "findings": "相比行为克隆和世界建模基线有收益，尤其是训练分布外的复杂任务。",
+      "why_it_matters": "适合研究无法重新运行的企业轨迹如何提供可学习的监督。",
+      "published": "2026-12-18",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.31328"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "data-synthesis",
+        "environments",
+        "training"
+      ]
+    },
+    {
+      "title": "micro1 收购 OpenHands：真实Agent轨迹与数据产业整合",
+      "summary": "micro1宣布达成超过1亿美元的OpenHands收购协议，金额包含留任安排。计划将OpenHands企业部署与Cortex评测结合，利用经授权的真实执行反馈改善Agent。开源用户仍可自行选择模型与数据分享方式。",
+      "intro": "训练数据公司开始整合直接产生真实工作轨迹的Agent平台。",
+      "detail": "OpenHands计划维持开源平台，并为自愿分享数据的开发者提供免费Token；企业部署保留对数据及运行环境的控制。",
+      "findings": "官方披露交易协议及整合计划，并非所有用户轨迹自动进入训练集。",
+      "why_it_matters": "关注生产任务、失败记录与训练数据供给的闭环及用户授权。",
+      "published": "2026-12-21",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.micro1.ai/blog/micro1-acquires-openhands"
+        },
+        {
+          "name": "补充原文",
+          "url": "https://hub.openhands.dev/blog/openhands-joins-micro1"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "deployment",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "DeeperSWE：确定性扩展真实仓库任务深度",
+      "summary": "SWE-Carve从参考Patch调用图定位辅助函数，移除不同比例的函数并保留原始需求和Docker环境。将4,504项Seed扩展为20,433项不同难度实例，非零组内奖励方差实例从108增至218。五个前沿模型在64项多文件任务上下降17.2–32.8个百分点。",
+      "intro": "12月18日投稿，21日公开批次。",
+      "detail": "使用程序化测试定位支撑函数，不依赖LLM改写需求；对错误拒绝合法方案的断言进行审核并排除。",
+      "findings": "12,550个失败断言审计中89.8%对应可从需求和剩余代码推断的要求。",
+      "why_it_matters": "为Coding RL构造难度梯度，同时控制需求与评分器一致性。",
+      "published": "2026-12-18",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.30583"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "evaluation",
+        "training"
+      ]
+    },
+    {
+      "title": "TwinEnv-Bench：单变量反事实操作系统环境",
+      "summary": "构造93项软件工程任务的配对Linux环境，保持指令、初始工作区及评分器一致，只改变一个环境变量。九种前沿模型平均成功率从99.0%降至48.3%。评测区分错误显现后的反应适应与需要主动发现的部署条件。",
+      "intro": "12月17日投稿，21日重点收录。",
+      "detail": "相同任务分别在基准和变化环境执行，评分器与宿主隔离。通过控制单一变化隔离环境适应能力。",
+      "findings": "静态理想Sandbox中的高通过率不保证面对真实系统变化仍能完成任务。",
+      "why_it_matters": "适合建立反事实训练环境与环境适应能力评价。",
+      "published": "2026-12-17",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.28863"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "COGENT：特权信息生成器与Student共同训练",
+      "summary": "不再固定在策略自蒸馏中的提示或解法生成器，而是根据可验证的Student结果更新生成策略。监督类型随领域和Student能力变化，使用泄漏检查和可靠性门控筛选提示。九个数学、代码及金融推理集平均解题率从56.37%升至63.82%。",
+      "intro": "12月18日投稿，21日公开批次。",
+      "detail": "先用多样特权信息类型初始化生成器，再通过Student结果反馈训练；将提示效用与直接泄漏答案区分。",
+      "findings": "实验指出不同领域和学习阶段所需监督类型不同。",
+      "why_it_matters": "适合比较固定Teacher与自适应监督的学习价值。",
+      "published": "2026-12-18",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.30374"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "PRELUDE：考虑未来训练数据的递归更新选择",
+      "summary": "研究表明，即使所有自生成解法均正确，当前最优训练更新也可能不是后续表现最优的选择。PRELUDE使用共享参考续程预测模型与数据的相互作用。在相同预算下，Qwen3-4B和OLMo-3-7B相对GRPO的累计准确率增益分别多34.99和31.28个百分点。",
+      "intro": "12月18日投稿，21日公开批次。",
+      "detail": "理论证明特定自训练模型中的更新排序反转，并给出近似误差边界；实验比较有限预算内的候选更新选择。",
+      "findings": "上述数字为多轮累计增益差异，不是最终单轮准确率提升。",
+      "why_it_matters": "关注长期更新选择与训练数据分布变化的因果关系。",
+      "published": "2026-12-18",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.30693"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "PrimePCB：真实电路板多物理约束设计评测",
+      "summary": "从开放硬件构造未布线、打乱元件位置的PCB任务。必须同时通过制造规则、电气SPICE、三维装配及布局质量检查。16种前沿系统的总体试验成功率仅17.2%。",
+      "intro": "12月18日投稿，21日HF重点收录。",
+      "detail": "将离散元件放置与连续布线联合评价，不仅考察单独二维布线；最终验收要求四类约束同时满足。",
+      "findings": "当前Agent在完整物理设计闭合任务上仍存在明显能力缺口。",
+      "why_it_matters": "适合专业工程Agent的多约束可执行评测。",
+      "published": "2026-12-18",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.31262"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "science",
+        "work"
+      ]
+    },
+    {
+      "title": "Consilient Persona Induction：可辨识的用户偏好模拟",
+      "summary": "用户历史可能同时支持多种相互竞争的偏好解释，增加同类历史并不能解决歧义。方法从具有区分性的不同情境提取一致偏好。在合成餐厅选择和报纸作者归因中分别比最强基线高13.8和11.1个百分点。",
+      "intro": "12月17日投稿，21日公开批次。",
+      "detail": "通过能区分候选解释的观察数量约束预测误差，而非仅依赖历史长度；跨对比情境归纳用户画像。",
+      "findings": "流媒体私有数据实验中也观察到所选内容相对概率改善。",
+      "why_it_matters": "个人记忆和用户模拟应关注证据辨识力，而非仅增加记录。",
+      "published": "2026-12-17",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.29581"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Surge：Amazon Ergo在专业软件工程评测中的差距",
+      "summary": "Amazon公布Ergo 1.0在DeepSWE超过Opus 5.5，但Surge的sudo L7评测中仅排27个模型中的第26。Opus在Surge全部13项测试领先Ergo。不同工程评测所要求的专业判断、交付质量和局部修复能力并不相同。",
+      "intro": "12月21日发布，关注第三方新增评测而非重复模型发布。",
+      "detail": "将公开DeepSWE表现与专家工程任务及其他专业评测对照。",
+      "findings": "单项Coding榜单领先不能直接推断所有专业工作能力领先。",
+      "why_it_matters": "适合研究跨评测泛化及专业评分标准差异。",
+      "published": "2026-12-21",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://surgehq.ai/blog/amazon-ergo-coding-benchmarks"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Flow-GRO：Flow Matching具身策略的组相对优化",
+      "summary": "训练期围绕预测的源分布均值采样候选，并将终端动作误差转换为组相对权重。推理时仍走单一确定路径。研究将组相对学习从语言Token扩展至连续动作生成。",
+      "intro": "12月18日投稿，21日公开批次。",
+      "detail": "使用多候选动作的相对训练信号改善Flow Matching策略，保持推理阶段不变。",
+      "findings": "本期关注连续动作生成中的训练目标设计。",
+      "why_it_matters": "适合比较离散语言与连续动作策略的优化目标。",
+      "published": "2026-12-18",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.30686"
+        }
+      ],
+      "topics": [
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "R²-VLA：针对失败轨迹的中间表征修复",
+      "summary": "从基础VLA错误预测和真值之间的特征偏移构建修复算子库，由轻量路由器选择算子。无需对基础模型进行完整微调。NAVSIM中PDMS从90.48升至92.76，ePDMS从86.30升至91.04。",
+      "intro": "12月18日投稿，21日公开批次。",
+      "detail": "从失败记录中学习中间表征差异，通过外部算子与路由适配模型。",
+      "findings": "在特定自动驾驶评测上取得改善。",
+      "why_it_matters": "关注具身策略的局部适配与失败归因。",
+      "published": "2026-12-18",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.30211"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "training"
+      ]
+    }
+  ]
+}
