@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-23",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "OpenAI Dots：会议承诺触发主动工作",
+      "summary": "12月22日上线实时会议辅助功能，获得参会者同意后利用电脑音频转录并私下答疑。Dot识别用户承诺并主动准备待审核材料，会议结束保存记录和行动项至Space。面向符合条件的macOS Business与Enterprise用户逐步开放。",
+      "intro": "任务来源扩展至现实交流承诺。",
+      "detail": "会议观察、行动项提取、后续准备与持久状态形成闭环。",
+      "findings": "Enterprise需管理员启用。",
+      "why_it_matters": "构造承诺、责任人、时间与证据记忆。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "CoSD：真实用户反馈的对比式自蒸馏",
+      "summary": "利用用户下一轮纠正或澄清重新评价上一轮回答，但减去随机参考消息造成的分数偏移。无需额外Reward Model或偏好标注即可获得更有针对性的Token监督。两个真实交互语料及多种训练配置上超过SDPO。",
+      "intro": "后续消息引起的分数变化未必都来自真实反馈。",
+      "detail": "真实后续消息和随机参考消息共享跨会话历史并作对比。",
+      "findings": "空模板或无关消息也会引起系统性分数偏移。",
+      "why_it_matters": "研究真实用户反馈的因果训练价值。",
+      "published": "2026-12-21",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.35151"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "RepeatMem：逻辑约束下的完整证据检索",
+      "summary": "将长期记忆范围完整问题转换为布尔选择程序，在会话到来时构建可复用索引。按逻辑距离及键特异性排序，与原有记忆检索融合。三种记忆系统、三项评测中改善证据覆盖和答案质量。",
+      "intro": "范围内漏掉一条证据即可改变答案。",
+      "detail": "预建键到会话的访问路径，展开符合逻辑条件的候选。",
+      "findings": "比全历史扫描更高效。",
+      "why_it_matters": "研究记忆完整性验证和跨来源检索。",
+      "published": "2026-12-21",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34253"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "T-MEM：版本感知的当前用户状态重建",
+      "summary": "将事实组织成语义槽、事实族和版本链，区分确认、并存与替代。检索结合结构约束、语义匹配、来源事件及置信信号。LoCoMo和LongMemEval-S相对最强基线最高改善6.3%和18.9%。",
+      "intro": "语义相关记录可能已被取代。",
+      "detail": "保留原始事件与版本关系，重建当前状态。",
+      "findings": "两种骨干模型验证版本组织及结构检索价值。",
+      "why_it_matters": "对应企业环境的事实时间有效性。",
+      "published": "2026-12-21",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34037"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Clicking the Past：历史截图干扰电脑操作定位",
+      "summary": "历史画面可帮助识别目标，却可能将点击拉向已移动的旧位置。将历史用于识别目标、当前画面用于定位，七个模型在特定消失线索任务中从0%–16%提高到90%–97%。真实移动录屏中8B模型由9%恢复到81%。",
+      "intro": "持续视觉交互面临历史与当前状态冲突。",
+      "detail": "Decoupled Grounding先读历史确定对象，再用当前画面定位。",
+      "findings": "167条真实移动录屏验证；无历史时85%，完整历史时9%。",
+      "why_it_matters": "分离语义记忆和动作状态验证。",
+      "published": "2026-12-21",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33907"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "Memento：用户记忆意愿不等于事实准确性",
+      "summary": "20名有界面设计经验的参与者进行两周九次会话研究，比较Agent记忆与自身期望。即使内容准确，也可能不是用户希望长期保存的记忆。系统允许记录和修订这种偏差。",
+      "intro": "持续协作需要可理解、可控制的记忆。",
+      "detail": "交互式记忆界面支持审查和修改。",
+      "findings": "准确性与记忆意愿是不同维度。",
+      "why_it_matters": "研究记忆写入价值和长期个性化。",
+      "published": "2026-12-22",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://hyunseunglim.com/projects/memento/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Recall Is Not Enough：记得不等于主动使用",
+      "summary": "通过非本人反事实和等长非个人文本两个对照区分记忆应用与普通建议。小规模实验中个人LoRA直接回忆率94%，主动应用率仅6%，上下文记忆为73%。训练数据没有示范主动应用，不能将差距单独归因于权重记忆。",
+      "intro": "记忆回忆能力不等同于应用能力。",
+      "detail": "控制上下文长度和事实归属，分开测试显式与隐式需求。",
+      "findings": "标记相关记忆也未恢复可靠使用。",
+      "why_it_matters": "训练记忆触发、语义推断和行为约束。",
+      "published": "2026-12-20",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33143"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "QMemBench：直接评价查询相关的真实消费记忆",
+      "summary": "从去身份化真实订单历史与查询建立逐查询目标记忆，分参数、语义、槽位及偏好维度评价。比较五种记忆系统，并在生产环境进行独立验证。将记忆提供质量与下游生成模型表现分离。",
+      "intro": "下游答案难以单独归因到记忆模块。",
+      "detail": "每条实例配对历史支持且查询相关的目标记忆。",
+      "findings": "不同系统在偏好维度表现差异明显。",
+      "why_it_matters": "研究真实个人助手的记忆检索质量。",
+      "published": "2026-12-20",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33267"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "ClarifyVA：以信息价值决定何时主动澄清",
+      "summary": "从多个候选计划估计用户潜在意图的不确定性，寻找影响结果的分歧。比较预期澄清价值与交互成本，决定是否提问及问什么。视觉分析受控实验与用户研究均报告改善。",
+      "intro": "澄清不足导致返工，过多澄清增加负担。",
+      "detail": "维护候选计划信念分布，根据回答缩小执行空间。",
+      "findings": "结果准确性和澄清质量改善。",
+      "why_it_matters": "研究主动询问、等待与执行。",
+      "published": "2026-12-21",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34785"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "Claude Projects：跨项目Agent通信进入Beta",
+      "summary": "12月22日Claude允许一个Project向其他Project发送消息，面向Pro、Max与Ultra用户测试。不同项目可保留自己的工作历史并按需请求其他项目信息。跨项目权限及记忆同步机制值得关注。",
+      "intro": "个人工作并不总适合集中单一上下文。",
+      "detail": "跨项目消息为独立项目提供通信。",
+      "findings": "确认的是消息功能，并非无条件共享全部项目数据。",
+      "why_it_matters": "研究分布式记忆和上下文隔离。",
+      "published": "2026-12-22",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://claude.com/changelog?product=claude"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "Earendil Pi Roam：持久Agent平台与2500万美元融资",
+      "summary": "12月21日公布开源Pi Roam Public Alpha，支持用户在自有硬件运行与共享Agent应用。基于Pi Durable，配套可选Radius远程访问。USV、Accel及Balderton领投2500万美元种子轮。",
+      "intro": "持续Agent商业价值扩展到运行基础设施。",
+      "detail": "支持单用户和多人共享、持久执行及远程访问。",
+      "findings": "产品发布及融资合并报道。",
+      "why_it_matters": "研究跨设备持续运行和多人协作。",
+      "published": "2026-12-21",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://earendil.com/posts/announcing-roam-and-seed/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "OpenClaw：跨设备运行与可持久身份",
+      "summary": "12月22日发布v2026.12.21-beta.1，支持配对设备及云Worker执行任务。OpenClaw ID v2升级时保留Agent地址，Side Chat在主任务旁保留上下文独立讨论。新版继续改善跨设备连续性。",
+      "intro": "仅报道本次Beta新增能力。",
+      "detail": "远程工作与持久身份支持执行位置切换。",
+      "findings": "当前为Beta。",
+      "why_it_matters": "研究跨设备身份和任务交接。",
+      "published": "2026-12-22",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.1"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "work"
+      ]
+    }
+  ]
+}

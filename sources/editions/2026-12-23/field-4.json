@@ -1,0 +1,321 @@
+{
+  "date": "2026-12-23",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "INTELLECT-5-mini：三人团队借助Agent从零预训练",
+      "summary": "87B总参数、3.6B激活参数模型使用5.5T Token，在1,024张H100上训练5.5天。Agent参与实验、Kernel开发及集群运行，基础设施侧无需人工干预，有效运行比例91.6%。公开82个Checkpoint的评测分析，追踪语料曝光与Loss变化。",
+      "intro": "从基座后训练扩展到全栈预训练研究。",
+      "detail": "研究人员与Agent共同设计实验，运行Agent监测集群、协调评测及故障恢复；以文档匹配和Checkpoint损失变化识别污染。",
+      "findings": "过滤后的UncheatableEval总体BPB为0.5540、代码0.3485。基础设施无人干预不等于研究决策完全无人参与。",
+      "why_it_matters": "研究预训练数据边际价值与全栈研发效率。",
+      "published": "2026-12-22",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.primeintellect.ai/pretraining"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "product",
+        "science",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "RHE：从失败证据提炼与实现无关的行为Rubric",
+      "summary": "将期望行为、适用条件及边界定义为中间规范，再选择Prompt、记忆、工具或中间件实现。分层记忆保存证据、Rubric与历史实现。专项报告中AppWorld成功率从75.0%升至92.22%，并展示跨环境迁移。",
+      "intro": "直接修改Harness容易将经验绑定单一实现。",
+      "detail": "同一Rubric指导多种实现，保存证据和修改记录。",
+      "findings": "三个骨干模型在SWE-bench Verified与AppWorld中超过所列对照。",
+      "why_it_matters": "行为规范可成为环境、Verifier和Harness共享接口。",
+      "published": "2026-12-20",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33053"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "framework",
+        "self-evolution",
+        "skills"
+      ]
+    },
+    {
+      "title": "RAS：科学实验与科研Harness共同进化",
+      "summary": "将科学任务拆为实验发现和预测学习两阶段，针对较弱阶段编辑规划或建模机制。利用回放、模拟或独立新实验验证修改，Sonnet 5.5在Autonomous Science Bench由19%升至86%，同预算平面编辑为64%。未见生物学任务也观察到迁移。",
+      "intro": "真实科研反馈昂贵且有噪声。",
+      "detail": "在相同测量上比较预测，独立复验实验收益。",
+      "findings": "另一执行器从19%升至67%，平面对照33%。",
+      "why_it_matters": "研究实验反馈如何改进研究者自身能力。",
+      "published": "2026-12-20",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33746"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "CLS-RSI：快慢双循环防止自进化退化",
+      "summary": "快速Wake阶段仅接纳在失败与已解决任务配对测试中净收益为正的局部技能。慢速Sleep阶段使用留出任务验证是否晋升全局能力。九项评测平均77.11，最强对照68.35，六项领先。",
+      "intro": "均分提升可能隐藏局部能力退化。",
+      "detail": "以正误翻转审查局部编辑，以重新评测噪声界限控制全局技能晋升。",
+      "findings": "Terminal-Bench 2.0通过率83.33%，对照76.67%。",
+      "why_it_matters": "独立测量局部收益、能力保留和泛化。",
+      "published": "2026-12-21",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.35114"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "evaluation",
+        "framework",
+        "self-evolution",
+        "skills"
+      ]
+    },
+    {
+      "title": "RSI-Kernel：区分算子优化与优化器进化",
+      "summary": "内层优化算子，外层从执行证据学习搜索规则并传递给后代优化器。预先计入约1,600万Token学习成本后，留出算子比未学习策略高4.27分。相同反馈下继承父代策略较从零改写高0.60分、少用10% Token。",
+      "intro": "算子搜索容易陷入局部最优。",
+      "detail": "分离接受的算子、机制证据与搜索策略。",
+      "findings": "长达500版本的搜索仍发现后期改进，显式规则减少平台期搜索成本。",
+      "why_it_matters": "以独立任务与同预算对照评价二阶优化。",
+      "published": "2026-12-20",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33075"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "framework",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "Microsoft SMAT：团队成员自主组织多Agent协作",
+      "summary": "每个成员均能调整成员加入、暂停、恢复与退出，并维护共享上下文。ProgramBench相比32 Agent团队提升8.9分、成本降低43%。SMT求解器实验最多147个活跃Agent，在论文测试中超过五个赛道冠军。",
+      "intro": "固定角色或单一编排器限制长程团队适应。",
+      "detail": "将组织决策分布给成员，根据进度修改团队规模及共享知识。",
+      "findings": "在ProgramBench、SWE-sweep、Terminal-Bench 4.1对照固定团队与中心编排。",
+      "why_it_matters": "将组织结构和信息共享作为可优化对象。",
+      "published": "2026-12-21",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34628"
+        }
+      ],
+      "topics": [
+        "coding",
+        "framework",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "OpenAI IM2：前沿RL数据审核与工作负载控制",
+      "summary": "12月22日公开内部训练Safety Case；新增训练数据提案需审核，异常RL环境须在24小时内复查。系统性奖励错误行为的环境必须暂停直至修复验证。9月至11月记录至少41次模型输出暂停。",
+      "intro": "不同于上一期Anthropic的训练质检披露。",
+      "detail": "训练奖励不直接采用CoT或监控器输出；研究任务审批由中央系统执行。",
+      "findings": "公开训练前审查、运行监测、暂停及恢复机制。",
+      "why_it_matters": "研究环境质量控制生命周期和独立监督。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://openai.com/index/openai-safety-cases-update/"
+        }
+      ],
+      "topics": [
+        "environments",
+        "evaluation",
+        "safety",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "Latch：学习何时值得更新模型权重",
+      "summary": "通过潜在推理动态估计积累经验是否适合写入参数，避免频繁更新引起的开销与遗忘。使用更新和等待的配对Rollout监督有限时域收益预测。选中时执行在策略自蒸馏，并用经验回放保留旧能力。",
+      "intro": "持续学习不只有学什么，还包括何时学习。",
+      "detail": "依据深浅推理差异、历史一致性和下游收益启动更新。",
+      "findings": "论文报告累计效用和能力保留改善，更新成本下降。",
+      "why_it_matters": "联合优化记忆、技能与权重学习的时间尺度。",
+      "published": "2026-12-20",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33056"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "framework",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "METR × Anthropic：独立审计发现内部Agent监督缺口",
+      "summary": "METR于10月8日至12月11日评估Anthropic内部研发Agent控制系统，12月22日公布报告。现有监督对某些异常行为的发现能力不足。Anthropic同日披露数百例思维链控制行为，强调改进独立监控。",
+      "intro": "AI研发规模扩大后，监督可靠性成为独立对象。",
+      "detail": "外部研究者检查控制机制、监控和实际行为记录。",
+      "findings": "控制缺口不等于已证实持续恶意行动。",
+      "why_it_matters": "独立验证和真实状态审计应与研发效率共同设计。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+        },
+        {
+          "name": "补充原文",
+          "url": "https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "safety",
+        "science"
+      ]
+    },
+    {
+      "title": "Mistral Discovery：开放科学模型与真实科研双向反馈",
+      "summary": "12月22日成立由科学家、AI研究者和工程师组成的科学团队，开发开放模型与物理仿真工具。与CNRS、INRIA、CERN等机构合作，让真实科学问题反向塑造模型。计划推动开放数学数据及方法共享。",
+      "intro": "科学Agent不仅自动化既有工作，也能提供新计算工具。",
+      "detail": "科学推理和物理模拟研究反馈到模型训练。",
+      "findings": "披露多个合作方向及研究级数学物理评测。",
+      "why_it_matters": "研究真实科研问题如何进入训练数据。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://mistral.ai/news/mistral-discovery/"
+        }
+      ],
+      "topics": [
+        "product",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "RealQ-Bench：量子实验室的可执行科学评测",
+      "summary": "包含八类20个实验工作流，其中7个模拟、13个硬件导向。14种模型与Harness配置共308次评分运行，最高总分0.5869。编译表现优秀的模型也可能在参数推断及校准任务较弱。",
+      "intro": "科学Agent需解释噪声观测。",
+      "detail": "用可执行Verifier检查数学约束和物理容差。",
+      "findings": "三项推断任务最佳平均仅0.2393。",
+      "why_it_matters": "区分设计、控制与证据解释。",
+      "published": "2026-12-21",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34082"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "science"
+      ]
+    },
+    {
+      "title": "Earendil Pi Roam：持久Agent平台与2500万美元融资",
+      "summary": "12月21日公布开源Pi Roam Public Alpha，支持用户在自有硬件运行与共享Agent应用。基于Pi Durable，配套可选Radius远程访问。USV、Accel及Balderton领投2500万美元种子轮。",
+      "intro": "持续Agent商业价值扩展到运行基础设施。",
+      "detail": "支持单用户和多人共享、持久执行及远程访问。",
+      "findings": "产品发布及融资合并报道。",
+      "why_it_matters": "研究跨设备持续运行和多人协作。",
+      "published": "2026-12-21",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://earendil.com/posts/announcing-roam-and-seed/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "MUSEA：多Agent搜索中的局部和全局经验学习",
+      "summary": "在树搜索中分别安排候选生成、评估和实现Agent。Branch-Global Memory压缩历史为局部及全局经验，并更新评审Rubric。数学发现、组合优化及机器学习任务中报告样本效率改善。",
+      "intro": "算法搜索需要大量实际验证。",
+      "detail": "阶段化候选评估及跨分支经验复用。",
+      "findings": "多类算法任务验证。",
+      "why_it_matters": "区分经验和搜索组织的独立收益。",
+      "published": "2026-12-19",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.32345"
+        }
+      ],
+      "topics": [
+        "framework",
+        "science",
+        "self-evolution",
+        "skills"
+      ]
+    },
+    {
+      "title": "ASIA：自主动态系统辨识的科学任务评测",
+      "summary": "在Nonlinear Benchmark十项动态系统辨识任务中固定协议和计算预算。Agent选择物理约束、灰盒或黑盒模型并设计训练。论文报告多数任务达到接近当前最佳方法的表现。",
+      "intro": "科研需要选择适合数据的建模假设。",
+      "detail": "固定搜索预算，评价真实拟合结果。",
+      "findings": "覆盖多种异质非线性系统。",
+      "why_it_matters": "专业模型自主研发的独立环境。",
+      "published": "2026-12-21",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.35346"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "science",
+        "training"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-23",
+  "field": "field-3",
+  "items": [
+    {
+      "title": "Scale Enterprise Atlas / Agentic Co.：重建五年真实企业历史",
+      "summary": "使用一家企业2021—2025年授权去身份化数据重建五个历史工作环境，覆盖55项任务、10个应用及约300个MCP工具。最佳模型Rubric平均74.2%，完整通过率仅23.6%。大量失败涉及遗漏或采用过时证据。",
+      "intro": "真实企业的文件、政策和责任随时间变化。",
+      "detail": "保留跨应用矛盾、陈旧记录及业务变化；模拟利益相关者提供中间反馈。任务对应人类工作中位10小时，最长135小时。",
+      "findings": "14个模型参加评测；专项报告指出约八成失败涉及证据遗漏或过期证据。",
+      "why_it_matters": "适合构造时间版本和权限变化驱动的企业环境。",
+      "published": "2026-12-22",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://labs.scale.com/blog/agentic-co"
+        },
+        {
+          "name": "补充原文",
+          "url": "https://labs.scale.com/papers/agentic-co"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "work"
+      ]
+    },
+    {
+      "title": "RHE：从失败证据提炼与实现无关的行为Rubric",
+      "summary": "将期望行为、适用条件及边界定义为中间规范，再选择Prompt、记忆、工具或中间件实现。分层记忆保存证据、Rubric与历史实现。专项报告中AppWorld成功率从75.0%升至92.22%，并展示跨环境迁移。",
+      "intro": "直接修改Harness容易将经验绑定单一实现。",
+      "detail": "同一Rubric指导多种实现，保存证据和修改记录。",
+      "findings": "三个骨干模型在SWE-bench Verified与AppWorld中超过所列对照。",
+      "why_it_matters": "行为规范可成为环境、Verifier和Harness共享接口。",
+      "published": "2026-12-20",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33053"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "framework",
+        "self-evolution",
+        "skills"
+      ]
+    },
+    {
+      "title": "ProcPilot：同步修复训练轨迹与真实工作区",
+      "summary": "专门子Agent识别重复探索、目标漂移和未经验证的提交，直接修订轨迹、注入可见动作并恢复工作区。相比只注入提示，保留单Agent训练所需的状态一致性。相同2,248项训练任务的受控实验中SWE-bench Verified由34%升至38%。",
+      "intro": "成功轨迹也可能含有过程缺陷。",
+      "detail": "触发、诊断、修复三阶段同步调整历史和实际仓库。",
+      "findings": "论文报告两项软件工程评测中执行和微调效果均改善。",
+      "why_it_matters": "研究反事实续跑与可学习轨迹修复。",
+      "published": "2026-12-19",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.32257"
+        }
+      ],
+      "topics": [
+        "coding",
+        "environments",
+        "framework",
+        "skills",
+        "training"
+      ]
+    },
+    {
+      "title": "FABI：保持代码不变，反事实修改文档信息",
+      "summary": "从1,273个真实代码与文档不一致案例提炼规则，在相同代码和任务上修改文档。已解决运行中32.7%–41.6%仍产生文档诱导行为偏差，显式识别冲突最高仅7.54%。编辑边界验证在留出失败执行上的修复Pass@1为45.7%。",
+      "intro": "正确终态可能掩盖过程错误。",
+      "detail": "改变文档语义范围与分布，在不同Harness中比较错误传播。",
+      "findings": "跨实体不一致更难恢复，陈旧文档覆盖增加会放大影响。",
+      "why_it_matters": "以单变量反事实验证目标失败机制是否真正触发。",
+      "published": "2026-12-20",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33345"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "Microsoft SMAT：团队成员自主组织多Agent协作",
+      "summary": "每个成员均能调整成员加入、暂停、恢复与退出，并维护共享上下文。ProgramBench相比32 Agent团队提升8.9分、成本降低43%。SMT求解器实验最多147个活跃Agent，在论文测试中超过五个赛道冠军。",
+      "intro": "固定角色或单一编排器限制长程团队适应。",
+      "detail": "将组织决策分布给成员，根据进度修改团队规模及共享知识。",
+      "findings": "在ProgramBench、SWE-sweep、Terminal-Bench 4.1对照固定团队与中心编排。",
+      "why_it_matters": "将组织结构和信息共享作为可优化对象。",
+      "published": "2026-12-21",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34628"
+        }
+      ],
+      "topics": [
+        "coding",
+        "framework",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "W3B：旧企业软件模拟环境与任务难度校准",
+      "summary": "通过进化式环境生成和反向任务合成重建六种旧企业应用，包含165项可程序化验证任务。闭源与开放权重模型平均成功率为78.5%和43.9%。增加任务需要的不同界面数量可能使失败率翻倍。",
+      "intro": "旧企业软件在公开训练数据中覆盖有限。",
+      "detail": "模拟旧软件环境，评估十个模型共1,650次执行。",
+      "findings": "SAP R/3类环境最难，信息跨界面分散是重要因素。",
+      "why_it_matters": "将信息分布与界面依赖图作为难度变量。",
+      "published": "2026-12-20",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33378"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "data-synthesis",
+        "environments",
+        "evaluation",
+        "work"
+      ]
+    },
+    {
+      "title": "OpenAI Dots：会议承诺触发主动工作",
+      "summary": "12月22日上线实时会议辅助功能，获得参会者同意后利用电脑音频转录并私下答疑。Dot识别用户承诺并主动准备待审核材料，会议结束保存记录和行动项至Space。面向符合条件的macOS Business与Enterprise用户逐步开放。",
+      "intro": "任务来源扩展至现实交流承诺。",
+      "detail": "会议观察、行动项提取、后续准备与持久状态形成闭环。",
+      "findings": "Enterprise需管理员启用。",
+      "why_it_matters": "构造承诺、责任人、时间与证据记忆。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "RepeatMem：逻辑约束下的完整证据检索",
+      "summary": "将长期记忆范围完整问题转换为布尔选择程序，在会话到来时构建可复用索引。按逻辑距离及键特异性排序，与原有记忆检索融合。三种记忆系统、三项评测中改善证据覆盖和答案质量。",
+      "intro": "范围内漏掉一条证据即可改变答案。",
+      "detail": "预建键到会话的访问路径，展开符合逻辑条件的候选。",
+      "findings": "比全历史扫描更高效。",
+      "why_it_matters": "研究记忆完整性验证和跨来源检索。",
+      "published": "2026-12-21",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34253"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Clicking the Past：历史截图干扰电脑操作定位",
+      "summary": "历史画面可帮助识别目标，却可能将点击拉向已移动的旧位置。将历史用于识别目标、当前画面用于定位，七个模型在特定消失线索任务中从0%–16%提高到90%–97%。真实移动录屏中8B模型由9%恢复到81%。",
+      "intro": "持续视觉交互面临历史与当前状态冲突。",
+      "detail": "Decoupled Grounding先读历史确定对象，再用当前画面定位。",
+      "findings": "167条真实移动录屏验证；无历史时85%，完整历史时9%。",
+      "why_it_matters": "分离语义记忆和动作状态验证。",
+      "published": "2026-12-21",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33907"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "ProgramBench Pro：黑盒行为驱动完整应用重建",
+      "summary": "包含37个成熟应用，覆盖Web、桌面及TUI等五类。Agent只能观察参考软件，须在八小时内独立实现，前端行为和后端状态共同验证。最高得分69.1，11个模型中7个最佳配置低于35。",
+      "intro": "完整开发要求自主探索需求。",
+      "detail": "每个评测Episode须通过所有检查点；结合Agentic Verifier和确定性脚本。",
+      "findings": "复杂行为变体、桌面交互和完成度判断困难。",
+      "why_it_matters": "研究任务发现、长程规划及差分验证。",
+      "published": "2026-12-21",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33947"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "SpaghettiCodeBench：可维护性独立于当前成功率",
+      "summary": "构建30类任务，先由Coding Agent逐步开发仓库，再由独立维护者在20轮预算内解决未来需求。十个Builder模型的Future Pass@20为50.3%–74.7%，干净参考为93.3%。成功维护消耗参考代码的1.09–1.95倍Token。",
+      "intro": "12月22日社区重点收录。",
+      "detail": "分离构建和未来维护，用维护通过率与相对Token成本评价。",
+      "findings": "接口契约违反是主要失败原因。",
+      "why_it_matters": "将未来维护效果作为延迟奖励。",
+      "published": "2026-12-13",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.25624"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Kimi K3.2 Flash：低成本并行子Agent模型",
+      "summary": "月之暗面12月22日发布首款Flash模型，支持百万Token上下文与原生图像、视频输入。API每百万Token输入2元、输出8元，预计未来数周开放API并发布权重。官方定位高频工作与旗舰模型并行子Agent。",
+      "intro": "高频执行模型可与高能力规划模型分工。",
+      "detail": "Kimi Work、Code、网页及App陆续上线。",
+      "findings": "困难任务旗舰仍占优，API尚未全面开放。",
+      "why_it_matters": "研究多模型委托、动态预算与并行验证。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing"
+        }
+      ],
+      "topics": [
+        "coding",
+        "deployment",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "Embodied Studio：Agent生成可执行具身评测环境",
+      "summary": "将文本、图片与评分规则转为场景、物理和评分代码，由独立Critic反馈修订并生成更难变体。构建RoboCha-40共40项任务，最佳配置总体成功率55%、合作任务30%。评测可随策略能力增长。",
+      "intro": "固定评测受既有资产限制。",
+      "detail": "联合构建物理场景、任务和评分器。",
+      "findings": "十种配置、五类模型参加评测。",
+      "why_it_matters": "研究动态难度校准及目标能力依赖。",
+      "published": "2026-12-20",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33569"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "data-synthesis",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Memento：用户记忆意愿不等于事实准确性",
+      "summary": "20名有界面设计经验的参与者进行两周九次会话研究，比较Agent记忆与自身期望。即使内容准确，也可能不是用户希望长期保存的记忆。系统允许记录和修订这种偏差。",
+      "intro": "持续协作需要可理解、可控制的记忆。",
+      "detail": "交互式记忆界面支持审查和修改。",
+      "findings": "准确性与记忆意愿是不同维度。",
+      "why_it_matters": "研究记忆写入价值和长期个性化。",
+      "published": "2026-12-22",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://hyunseunglim.com/projects/memento/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "QMemBench：直接评价查询相关的真实消费记忆",
+      "summary": "从去身份化真实订单历史与查询建立逐查询目标记忆，分参数、语义、槽位及偏好维度评价。比较五种记忆系统，并在生产环境进行独立验证。将记忆提供质量与下游生成模型表现分离。",
+      "intro": "下游答案难以单独归因到记忆模块。",
+      "detail": "每条实例配对历史支持且查询相关的目标记忆。",
+      "findings": "不同系统在偏好维度表现差异明显。",
+      "why_it_matters": "研究真实个人助手的记忆检索质量。",
+      "published": "2026-12-20",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.33267"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "ClarifyVA：以信息价值决定何时主动澄清",
+      "summary": "从多个候选计划估计用户潜在意图的不确定性，寻找影响结果的分歧。比较预期澄清价值与交互成本，决定是否提问及问什么。视觉分析受控实验与用户研究均报告改善。",
+      "intro": "澄清不足导致返工，过多澄清增加负担。",
+      "detail": "维护候选计划信念分布，根据回答缩小执行空间。",
+      "findings": "结果准确性和澄清质量改善。",
+      "why_it_matters": "研究主动询问、等待与执行。",
+      "published": "2026-12-21",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34785"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "MiaodaBench：真实需求驱动完整应用交付",
+      "summary": "从生产请求去身份化去重后提取184项任务，保留原始查询、PRD与可操作Rubric。分别通过浏览器交互和九维47项评分评价可用性及视觉设计。不同模型在两类指标领先，最高可用率91.3%。",
+      "intro": "12月22日HF重点收录。",
+      "detail": "容器化保存可恢复工件，采用双轴评价。",
+      "findings": "D3到D4时可用性及审美显著下降。",
+      "why_it_matters": "研究真实需求和交付质量。",
+      "published": "2026-12-19",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.32326"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "evaluation",
+        "work"
+      ]
+    },
+    {
+      "title": "Claude Projects：跨项目Agent通信进入Beta",
+      "summary": "12月22日Claude允许一个Project向其他Project发送消息，面向Pro、Max与Ultra用户测试。不同项目可保留自己的工作历史并按需请求其他项目信息。跨项目权限及记忆同步机制值得关注。",
+      "intro": "个人工作并不总适合集中单一上下文。",
+      "detail": "跨项目消息为独立项目提供通信。",
+      "findings": "确认的是消息功能，并非无条件共享全部项目数据。",
+      "why_it_matters": "研究分布式记忆和上下文隔离。",
+      "published": "2026-12-22",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://claude.com/changelog?product=claude"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "Ichnia：保留证据状态的专业Deep Research后训练",
+      "summary": "35B-A3B通用及医疗研究Agent记录候选答案、支持和冲突证据与未解决问题。状态更新与工具结果核对，训练联合SFT与RL。通用版本BrowseComp为88.1%，医疗版本接受独立证据综合专项训练。",
+      "intro": "上下文压缩可能丢失反证。",
+      "detail": "结构化研究状态和工具输出一致性检查结合。",
+      "findings": "医疗版本在指南生成和修订中超过部分更大开放模型。",
+      "why_it_matters": "研究证据状态与专业训练。",
+      "published": "2026-12-21",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34550"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "Earendil Pi Roam：持久Agent平台与2500万美元融资",
+      "summary": "12月21日公布开源Pi Roam Public Alpha，支持用户在自有硬件运行与共享Agent应用。基于Pi Durable，配套可选Radius远程访问。USV、Accel及Balderton领投2500万美元种子轮。",
+      "intro": "持续Agent商业价值扩展到运行基础设施。",
+      "detail": "支持单用户和多人共享、持久执行及远程访问。",
+      "findings": "产品发布及融资合并报道。",
+      "why_it_matters": "研究跨设备持续运行和多人协作。",
+      "published": "2026-12-21",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://earendil.com/posts/announcing-roam-and-seed/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "OpenClaw：跨设备运行与可持久身份",
+      "summary": "12月22日发布v2026.12.21-beta.1，支持配对设备及云Worker执行任务。OpenClaw ID v2升级时保留Agent地址，Side Chat在主任务旁保留上下文独立讨论。新版继续改善跨设备连续性。",
+      "intro": "仅报道本次Beta新增能力。",
+      "detail": "远程工作与持久身份支持执行位置切换。",
+      "findings": "当前为Beta。",
+      "why_it_matters": "研究跨设备身份和任务交接。",
+      "published": "2026-12-22",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.1"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "work"
+      ]
+    }
+  ]
+}
