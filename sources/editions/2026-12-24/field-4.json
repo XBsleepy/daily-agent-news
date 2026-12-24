@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-24",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "Anthropic：7,700万行Lean数学知识库与独立验证数据工厂",
+      "summary": "与数学家合作构建包含24,957个定义、385项重要定理的量子拓扑知识库。Cataloger先独立生成测试，Author形式化，Referee核对语义与错误变体，Auditor审核。形式化证明通过不等于命题忠实于原始文献。",
+      "intro": "7,700万行Lean数学知识库与独立验证数据工厂",
+      "detail": "编写证明后锁定定义与陈述；测试作者不接触生成实现，并用错误变体检验测试。",
+      "findings": "356,248个Lean文件、1,819项辅助已证明定理，另有36项重要猜想的陈述。",
+      "why_it_matters": "把语义真实性、执行正确性和测试充分性分离，适合专业数据工厂。",
+      "published": "2026-12-23",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "evaluation",
+        "science",
+        "framework"
+      ]
+    },
+    {
+      "title": "BóLèBench：通过实际实验衡量AI科研品味",
+      "summary": "从同预算的真实ML实验中抽取4,059组结果隐藏的方案配对，要求Judge预测哪项实验更好。最强Judge配对准确率70.3%，十选一正确率36%。在部分AI4AI配对中，简单选择更大胆方案的规则超过全部完整描述Judge。",
+      "intro": "通过实际实验衡量AI科研品味",
+      "detail": "将实际执行结果作为标签，不使用人工对结果的主观标注。",
+      "findings": "16个Judge的相邻排名没有统计显著区分，适合按能力档位理解。",
+      "why_it_matters": "用真实研究收益而非方案表面合理性训练实验选择器。",
+      "published": "2026-12-21",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.35887"
+        }
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "benchmark",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "R³：权重级改进者的改进能力",
+      "summary": "以同一Qwen3.8-27B承担Solver、Editor与Meta-Improver三种嵌套角色，将编辑模型权重的能力本身作为进化目标。优胜Editor修改自身权重产生后代，再评估后代修复能力。新随机种子上的收益弱于选择阶段，修复指标也不必然带来解题率提升。",
+      "intro": "权重级改进者的改进能力",
+      "detail": "分离被改进对象、权重编辑器和编辑器自身的迭代。",
+      "findings": "留出种子和最终任务表现比选择集的修复指标更重要。",
+      "why_it_matters": "研究二阶RSI的独立泛化与选择偏差。",
+      "published": "2026-12-21",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.35479"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "AlienLab：反事实科学规律发现",
+      "summary": "构建116个3D实验室、348个实例，覆盖物理、化学、生物和地球科学，每个实例修改1–3条规律。Agent必须通过视觉观察和实际实验提出假设，并通过留出预测检验。最强闭源模型完整成功率80.2%，最强开放模型14.7%。",
+      "intro": "反事实科学规律发现",
+      "detail": "同一实验可设置不同反事实规律，要求独立实验支持假设而非仅猜对结果。",
+      "findings": "20个模型的对照显示开放模型常误读图像并报告不存在的变化。",
+      "why_it_matters": "用于研究实验选择、科学归纳和证据充分性。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37602"
+        }
+      ],
+      "topics": [
+        "science",
+        "environments",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "SPIRE：从失败恢复联合学习技能与Policy",
+      "summary": "同一恢复轨迹用于修订技能描述、执行说明及训练Policy。分别对技能选择、反思和各次执行分配信用。Qwen3-4B在四类域内任务的技能命中率95.1%、任务成功率92.2%，两项域外评测平均35.4%。",
+      "intro": "从失败恢复联合学习技能与Policy",
+      "detail": "区分选错技能与选对但执行错误，保存可复用恢复案例。",
+      "findings": "冻结后的技能和案例库在七个受测模型中均提高技能命中率。",
+      "why_it_matters": "研究技能编辑与权重更新的独立及交互收益。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37318"
+        }
+      ],
+      "topics": [
+        "skills",
+        "self-evolution",
+        "training",
+        "framework"
+      ]
+    },
+    {
+      "title": "Google NMR：化学约束下的多Agent结构解析",
+      "summary": "结合化学规则、3D机器学习和多Agent模拟比较原始核磁共振数据与候选分子结构。20个精选题中19个首选结构正确，前三候选覆盖全部20题。不依赖外部结构数据库，保留可核查的科学证据。",
+      "intro": "化学约束下的多Agent结构解析",
+      "detail": "候选分子接受结构有效性检查、模拟谱图比较和独立评审。",
+      "findings": "20题中一半选自单Agent困难案例，一半从其余样本随机抽取。",
+      "why_it_matters": "研究专业模拟器与多Agent协作如何共同减少错误。",
+      "published": "2026-12-23",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+        }
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "tool-use",
+        "framework"
+      ]
+    },
+    {
+      "title": "MemoraX W1：专门训练长期记忆写入模型",
+      "summary": "基于Qwen3.5-9B训练专用Memory Writer，将写入内容的后续问答价值和Token成本作为优化目标。报告序列化记忆Token降至对照的47.9%。固定回答模型和Judge后比较不同Writer，避免将检索与生成能力混入写入收益。",
+      "intro": "专门训练长期记忆写入模型",
+      "detail": "将记忆写入从通用模型的总结Prompt拆为独立组件。",
+      "findings": "专项报告指出公开与私有评测中专用Writer表现领先。",
+      "why_it_matters": "未来应评价记忆的长期科研复用价值，不仅是当前问答。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37536"
+        }
+      ],
+      "topics": [
+        "memory",
+        "training",
+        "continual-learning",
+        "framework"
+      ]
+    },
+    {
+      "title": "GLM-5.4：开放Loop Transformer旗舰权重",
+      "summary": "智谱12月23日开放GLM-5.4模型权重，此前已发布模型和API。循环计算架构允许部分网络层重复使用，为研究计算深度、推理能力及自评估提供新模型。循环计算本身并不意味着递归自我改进。",
+      "intro": "开放Loop Transformer旗舰权重",
+      "detail": "开放权重是本次新增事件；不是首次发布。",
+      "findings": "模型规模约754B，部署资源要求较高。",
+      "why_it_matters": "开展权重与循环计算深度消融。",
+      "published": "2026-12-23",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
+        }
+      ],
+      "topics": [
+        "training",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "GitHub Qubot：夜间查询学习与每周失败修复",
+      "summary": "每日从真实人类查询中筛选可复用SQL/KQL，去除重复模板并按业务价值排序。每周检查Agent会话中的重复失败，生成可审查的修复PR。启用查询库后困难问题准确率提高约20个百分点，响应时间无明显增加。",
+      "intro": "夜间查询学习与每周失败修复",
+      "detail": "查询按结构指纹去重，结合使用者数量、日期、成本及多样性筛选。",
+      "findings": "仅学习可执行、可泛化且非显然的新知识。",
+      "why_it_matters": "真实生产Agent快慢学习循环的工程实例。",
+      "published": "2026-12-22",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+        }
+      ],
+      "topics": [
+        "memory",
+        "skills",
+        "self-evolution",
+        "work",
+        "product"
+      ]
+    },
+    {
+      "title": "Lightspeed：自动优化循环的可信测量",
+      "summary": "在GPU算子优化中把评测器视为需要工程设计的组件。固定时钟、交错配对测量、统计检验及独立高精度参考用于区分真实加速与测量噪声。微小性能提升需要在相同设备状态下重新验证。",
+      "intro": "自动优化循环的可信测量",
+      "detail": "以配对实验和独立参考减少系统误差，隔离候选执行。",
+      "findings": "关注测量可靠性，而非仅优化榜单分数。",
+      "why_it_matters": "为科研Agent建立测量质量与收益接受协议。",
+      "published": "2026-12-22",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37458"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "science",
+        "self-evolution",
+        "framework"
+      ]
+    },
+    {
+      "title": "Sakana Marlin：企业Research Agent部署案例",
+      "summary": "DeNA约70名员工已使用Marlin开展新业务、竞争分析、投资初筛和海外市场研究。用户重视结果质量的稳定性及并行交付能力。此次是部署案例，不是新模型发布。",
+      "intro": "企业Research Agent部署案例",
+      "detail": "以实际企业用户需求评价研究流程。",
+      "findings": "尚未量化对投资决策的独立贡献。",
+      "why_it_matters": "研究交付质量方差、复核成本及并行效率。",
+      "published": "2026-12-22",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://sakana.ai/dena-marlin/"
+        }
+      ],
+      "topics": [
+        "science",
+        "work",
+        "product"
+      ]
+    }
+  ]
+}

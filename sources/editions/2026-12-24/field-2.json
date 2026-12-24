@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-24",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "Talk2Switch：从真实中间状态生成动态用户意图任务",
+      "summary": "从LIBERO-Goal原任务出发，在执行中间状态修订目标。六种变异包括目标替换、手中物体改目标、保留状态、物体恢复、设施回滚和顺序组合。无需重置环境即可验证旧工作保留与新要求执行。",
+      "intro": "从真实中间状态生成动态用户意图任务",
+      "detail": "Seed为原任务、切换时刻、真实状态、新目标及约束；另设语音交互测试。",
+      "findings": "任务目标变化并不意味着先前所有操作均应撤销。",
+      "why_it_matters": "可迁移到报告、邮件及代码任务的取消和重规划评测。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37610"
+        }
+      ],
+      "topics": [
+        "environments",
+        "data-synthesis",
+        "personal",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "MemoraX W1：专门训练长期记忆写入模型",
+      "summary": "基于Qwen3.5-9B训练专用Memory Writer，将写入内容的后续问答价值和Token成本作为优化目标。报告序列化记忆Token降至对照的47.9%。固定回答模型和Judge后比较不同Writer，避免将检索与生成能力混入写入收益。",
+      "intro": "专门训练长期记忆写入模型",
+      "detail": "将记忆写入从通用模型的总结Prompt拆为独立组件。",
+      "findings": "专项报告指出公开与私有评测中专用Writer表现领先。",
+      "why_it_matters": "未来应评价记忆的长期科研复用价值，不仅是当前问答。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37536"
+        }
+      ],
+      "topics": [
+        "memory",
+        "training",
+        "continual-learning",
+        "framework"
+      ]
+    },
+    {
+      "title": "MiniSkydive：无需额外训练的全双工桌面Agent",
+      "summary": "通过快慢推理、共享记忆及持续视听输入实现实时电脑协作。快速交互与复杂后台操作可以并行，用户可在任务进行中调整要求。提出Skydive-Arena评价实时桌面操作与交互。",
+      "intro": "无需额外训练的全双工桌面Agent",
+      "detail": "将实时感知、低延迟交互和长程任务执行分离，维护共同状态。",
+      "findings": "这是独立研究框架，并非此前OpenAI Skydive产品更新。",
+      "why_it_matters": "研究打断、取消与任务恢复时的状态一致性。",
+      "published": "2026-12-21",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.35593"
+        }
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "deployment",
+        "framework"
+      ]
+    },
+    {
+      "title": "Prepare to Commit：主动Agent的四状态响应决策",
+      "summary": "将二元响应决策扩展为等待、准备、取消与响应。根据Student自己的历史动作重算可行监督，再开展在策略自蒸馏。八项时机指标均超过继续SFT，状态引导压缩使中位控制延迟下降31.7%。",
+      "intro": "主动Agent的四状态响应决策",
+      "detail": "只有已经开始准备的响应才能被取消，训练标签随历史动作变化。",
+      "findings": "LiveProBench事件敏感度+2.92分，Omni-MMI主动提醒+8分。",
+      "why_it_matters": "评价主动准备成本、过期准备取消及响应时机。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36752"
+        }
+      ],
+      "topics": [
+        "personal",
+        "training",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "BeliefGraph：在记忆写入时发现跨主题冲突",
+      "summary": "面向多人长期共享记忆，在新事实写入时主动检测可能被其推翻的旧判断，而不是等到查询才发现矛盾。团队规则文件定义如何处理分歧与证据冲突。将长期记忆从单纯检索扩展为持续一致性维护。",
+      "intro": "在记忆写入时发现跨主题冲突",
+      "detail": "将冲突检测与用户查询解耦，使用规则约束解决方式。",
+      "findings": "重点问题是新证据对其他主题旧结论的影响。",
+      "why_it_matters": "适合研究共享记忆的失效传播与来源追踪。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36217"
+        }
+      ],
+      "topics": [
+        "memory",
+        "continual-learning",
+        "work",
+        "framework"
+      ]
+    },
+    {
+      "title": "WorkX：端云协作的Personal Agent",
+      "summary": "高德团队研究隐私优先与成本约束的端云混合助手。通过共享任务状态及模型路由协调本地和云端执行，避免跨模型交接时丢失上下文。适合持续个人助手的低成本运行。",
+      "intro": "端云协作的Personal Agent",
+      "detail": "分离本地处理和云端复杂任务，维护共享执行状态。",
+      "findings": "隐私、成本与任务质量需共同评价。",
+      "why_it_matters": "研究任务委托粒度和状态迁移的可验证性。",
+      "published": "2026-12-22",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36899"
+        }
+      ],
+      "topics": [
+        "personal",
+        "work",
+        "deployment",
+        "framework"
+      ]
+    },
+    {
+      "title": "DAUPI：根据证据难度动态构建用户画像",
+      "summary": "按属性将历史证据区分为直接、分散、冲突和不足，再路由到抽取、聚合或冲突验证。只有证据可追溯且置信度校准通过才写入画像，未解决属性保留Unknown。选择性准确率与覆盖率调和平均达到78.75%。",
+      "intro": "根据证据难度动态构建用户画像",
+      "detail": "根据继续推理的预计收益与成本决定是否扩大证据搜索。",
+      "findings": "相比统一置信度阈值，更重视候选生成前的证据诊断。",
+      "why_it_matters": "个性化应学习证据辨识价值，而非一味增加历史。",
+      "published": "2026-12-22",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36552"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.1.0：稳定版长期运行框架",
+      "summary": "12月23日发布Marquee稳定版，汇总语音、后台上下文压缩及跨设备执行等功能。官方更新记录给出实时语音首响应1.2–2.2秒，长期目标最多250轮。此次仅记录稳定版里程碑，不重复此前v1.0.8的事件唤醒内容。",
+      "intro": "稳定版长期运行框架",
+      "detail": "提前生成压缩摘要，支持网络恢复及跨设备授权。",
+      "findings": "部分能力已在先前补丁版本出现。",
+      "why_it_matters": "重点评价用户中途修改目标后的状态交接。",
+      "published": "2026-12-23",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "OpenClaw v2026.12.21-beta.2：最新用户指令与权限恢复",
+      "summary": "重启后优先处理等待中的用户消息，而不是旧后台任务结果。跨会话审批重新检查权限，取消的命令在设备重连后保持取消。关注过时行动、撤销及恢复的一致性。",
+      "intro": "最新用户指令与权限恢复",
+      "detail": "将用户最新意图与后台结果分别管理。",
+      "findings": "与先前Watcher重复触发修复不同，重点是重启和撤销后的排序。",
+      "why_it_matters": "构建取消遵循率、过期行动率及授权撤销延迟评测。",
+      "published": "2026-12-23",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.2"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "safety",
+        "product"
+      ]
+    },
+    {
+      "title": "Teamily Agentic Mail：邮件触发多人多Agent任务",
+      "summary": "12月23日发布团队邮件协作功能，以Agent邮件身份接收信息并分派任务。支持共享上下文、邮件标签和工作流。核心挑战是区分普通消息与真正需要执行的用户承诺。",
+      "intro": "邮件触发多人多Agent任务",
+      "detail": "将外部邮件转换为潜在任务入口。",
+      "findings": "目前重点为企业团队协作。",
+      "why_it_matters": "研究任务触发、责任归属与授权边界。",
+      "published": "2026-12-23",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://teamily.ai/products/agentic-mail"
+        }
+      ],
+      "topics": [
+        "work",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}

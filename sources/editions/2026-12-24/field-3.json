@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-24",
+  "field": "field-3",
+  "items": [
+    {
+      "title": "StateBundle / DC-Bench：因果故障与时间一致的可执行环境",
+      "summary": "以确定性数据中心模拟器注入18类故障，构造72项发现、定位、诊断及缓解任务。日志和指标来自真实模拟状态，Agent只能看到当前时点的证据。StateBundle在一组对照中从直接截断54.2%提升至87.5%。",
+      "intro": "因果故障与时间一致的可执行环境",
+      "detail": "Seed包含拓扑、负载、故障位置和严重度；训练集1,868个故障实例，每个四个快照。",
+      "findings": "十种系统配置中Token减少37.4%–80.9%；实际缓解任务仍较难。",
+      "why_it_matters": "构建表面症状相同、隐藏根因不同的配对任务，训练主动因果证据检索。",
+      "published": "2026-12-22",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37361"
+        }
+      ],
+      "topics": [
+        "environments",
+        "data-synthesis",
+        "evaluation",
+        "work",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "DeepSWE-Pro：相互依赖的软件工程需求",
+      "summary": "包含94个仓库、22种语言的227项长程任务，结合自动生成、专家审核与执行验证。九个前沿模型最高Pass@1为49.78%。部分Patch通过单项功能测试，却违反多个行为共享的约束。",
+      "intro": "相互依赖的软件工程需求",
+      "detail": "功能范围平均8.95个单元，依赖深度5.17；提供细粒度行为Verifier与容器。",
+      "findings": "2,043次尝试平均新功能测试通过率70.5%，全部新功能测试通过率26.3%。",
+      "why_it_matters": "为组合技能、跨模块不变量和长程信用分配提供评测。",
+      "published": "2026-12-22",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37611"
+        }
+      ],
+      "topics": [
+        "coding",
+        "environments",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "BridgeSQL：执行驱动的合成数据筛选",
+      "summary": "用生成代码填充空数据库Schema，再通过多模型执行结果一致性筛选SQL训练样本。相同7B SFT配方下，48K样本达到60.1%平均执行准确率，超过2.5M样本基线的58.2%。GRPO进一步提高至61.7%。",
+      "intro": "执行驱动的合成数据筛选",
+      "detail": "数据库填充与执行结果互审是独立于上游Schema生成的下游阶段。",
+      "findings": "同配方比较覆盖七项跨领域Benchmark。",
+      "why_it_matters": "通过数据实例的区分性和执行语义提升单位样本价值。",
+      "published": "2026-12-22",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36467"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Talk2Switch：从真实中间状态生成动态用户意图任务",
+      "summary": "从LIBERO-Goal原任务出发，在执行中间状态修订目标。六种变异包括目标替换、手中物体改目标、保留状态、物体恢复、设施回滚和顺序组合。无需重置环境即可验证旧工作保留与新要求执行。",
+      "intro": "从真实中间状态生成动态用户意图任务",
+      "detail": "Seed为原任务、切换时刻、真实状态、新目标及约束；另设语音交互测试。",
+      "findings": "任务目标变化并不意味着先前所有操作均应撤销。",
+      "why_it_matters": "可迁移到报告、邮件及代码任务的取消和重规划评测。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37610"
+        }
+      ],
+      "topics": [
+        "environments",
+        "data-synthesis",
+        "personal",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Learning to Surpass：从人类最终交付物学习工具策略",
+      "summary": "当真实专家数据只有最终交付物、没有中间工具轨迹时，不再强行生成完整模仿轨迹。以专家结果作为反馈锚点，训练Agent探索自己的工具执行策略。研究目标从复现专家扩展到超过参考结果。",
+      "intro": "从人类最终交付物学习工具策略",
+      "detail": "将最终结果用于比较与反馈，而非将推测出的中间动作直接视为真值。",
+      "findings": "适用于历史企业工件缺少执行日志的训练情境。",
+      "why_it_matters": "利用最终状态形成可验证奖励，降低对昂贵示范的依赖。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36912"
+        }
+      ],
+      "topics": [
+        "training",
+        "tool-use",
+        "data-synthesis",
+        "framework"
+      ]
+    },
+    {
+      "title": "MiniSkydive：无需额外训练的全双工桌面Agent",
+      "summary": "通过快慢推理、共享记忆及持续视听输入实现实时电脑协作。快速交互与复杂后台操作可以并行，用户可在任务进行中调整要求。提出Skydive-Arena评价实时桌面操作与交互。",
+      "intro": "无需额外训练的全双工桌面Agent",
+      "detail": "将实时感知、低延迟交互和长程任务执行分离，维护共同状态。",
+      "findings": "这是独立研究框架，并非此前OpenAI Skydive产品更新。",
+      "why_it_matters": "研究打断、取消与任务恢复时的状态一致性。",
+      "published": "2026-12-21",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.35593"
+        }
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "deployment",
+        "framework"
+      ]
+    },
+    {
+      "title": "BeliefGraph：在记忆写入时发现跨主题冲突",
+      "summary": "面向多人长期共享记忆，在新事实写入时主动检测可能被其推翻的旧判断，而不是等到查询才发现矛盾。团队规则文件定义如何处理分歧与证据冲突。将长期记忆从单纯检索扩展为持续一致性维护。",
+      "intro": "在记忆写入时发现跨主题冲突",
+      "detail": "将冲突检测与用户查询解耦，使用规则约束解决方式。",
+      "findings": "重点问题是新证据对其他主题旧结论的影响。",
+      "why_it_matters": "适合研究共享记忆的失效传播与来源追踪。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36217"
+        }
+      ],
+      "topics": [
+        "memory",
+        "continual-learning",
+        "work",
+        "framework"
+      ]
+    },
+    {
+      "title": "When LLMs Are the Compiler：验证自然语言需求与代码映射",
+      "summary": "将Prompt视为软件源规范，并把需求映射到生成代码区域。通过需求变异、代码再生成及执行测试，判断测试是否真正覆盖对应行为。代码覆盖率不等价于自然语言需求覆盖率。",
+      "intro": "验证自然语言需求与代码映射",
+      "detail": "利用可执行变异检验Prompt Map的忠实性。",
+      "findings": "将测试评价从代码行覆盖扩展到需求行为覆盖。",
+      "why_it_matters": "可用于检查技能嫁接任务是否真正要求指定能力。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37100"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "data-synthesis",
+        "framework"
+      ]
+    },
+    {
+      "title": "GRACE-Bench：游戏软件的组合能力评测",
+      "summary": "游戏需求横跨输入、物理、规则、对象生命周期及视觉反馈。分层Verifier区分单项功能成功和共享状态下的系统集成成功。适合评价Agent能否把已掌握的原子技能组合成完整功能。",
+      "intro": "游戏软件的组合能力评测",
+      "detail": "通过跨系统运行时状态和事件序列检验行为。",
+      "findings": "与DeepSWE-Pro独立，聚焦游戏系统耦合。",
+      "why_it_matters": "研究从原子技能到多模块任务的组合泛化。",
+      "published": "2026-12-21",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.34164"
+        }
+      ],
+      "topics": [
+        "coding",
+        "environments",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "WorkX：端云协作的Personal Agent",
+      "summary": "高德团队研究隐私优先与成本约束的端云混合助手。通过共享任务状态及模型路由协调本地和云端执行，避免跨模型交接时丢失上下文。适合持续个人助手的低成本运行。",
+      "intro": "端云协作的Personal Agent",
+      "detail": "分离本地处理和云端复杂任务，维护共享执行状态。",
+      "findings": "隐私、成本与任务质量需共同评价。",
+      "why_it_matters": "研究任务委托粒度和状态迁移的可验证性。",
+      "published": "2026-12-22",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36899"
+        }
+      ],
+      "topics": [
+        "personal",
+        "work",
+        "deployment",
+        "framework"
+      ]
+    },
+    {
+      "title": "GitHub Qubot：夜间查询学习与每周失败修复",
+      "summary": "每日从真实人类查询中筛选可复用SQL/KQL，去除重复模板并按业务价值排序。每周检查Agent会话中的重复失败，生成可审查的修复PR。启用查询库后困难问题准确率提高约20个百分点，响应时间无明显增加。",
+      "intro": "夜间查询学习与每周失败修复",
+      "detail": "查询按结构指纹去重，结合使用者数量、日期、成本及多样性筛选。",
+      "findings": "仅学习可执行、可泛化且非显然的新知识。",
+      "why_it_matters": "真实生产Agent快慢学习循环的工程实例。",
+      "published": "2026-12-22",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+        }
+      ],
+      "topics": [
+        "memory",
+        "skills",
+        "self-evolution",
+        "work",
+        "product"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.1.0：稳定版长期运行框架",
+      "summary": "12月23日发布Marquee稳定版，汇总语音、后台上下文压缩及跨设备执行等功能。官方更新记录给出实时语音首响应1.2–2.2秒，长期目标最多250轮。此次仅记录稳定版里程碑，不重复此前v1.0.8的事件唤醒内容。",
+      "intro": "稳定版长期运行框架",
+      "detail": "提前生成压缩摘要，支持网络恢复及跨设备授权。",
+      "findings": "部分能力已在先前补丁版本出现。",
+      "why_it_matters": "重点评价用户中途修改目标后的状态交接。",
+      "published": "2026-12-23",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "OpenClaw v2026.12.21-beta.2：最新用户指令与权限恢复",
+      "summary": "重启后优先处理等待中的用户消息，而不是旧后台任务结果。跨会话审批重新检查权限，取消的命令在设备重连后保持取消。关注过时行动、撤销及恢复的一致性。",
+      "intro": "最新用户指令与权限恢复",
+      "detail": "将用户最新意图与后台结果分别管理。",
+      "findings": "与先前Watcher重复触发修复不同，重点是重启和撤销后的排序。",
+      "why_it_matters": "构建取消遵循率、过期行动率及授权撤销延迟评测。",
+      "published": "2026-12-23",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.2"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "safety",
+        "product"
+      ]
+    },
+    {
+      "title": "Teamily Agentic Mail：邮件触发多人多Agent任务",
+      "summary": "12月23日发布团队邮件协作功能，以Agent邮件身份接收信息并分派任务。支持共享上下文、邮件标签和工作流。核心挑战是区分普通消息与真正需要执行的用户承诺。",
+      "intro": "邮件触发多人多Agent任务",
+      "detail": "将外部邮件转换为潜在任务入口。",
+      "findings": "目前重点为企业团队协作。",
+      "why_it_matters": "研究任务触发、责任归属与授权边界。",
+      "published": "2026-12-23",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://teamily.ai/products/agentic-mail"
+        }
+      ],
+      "topics": [
+        "work",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "Agent Handoff Bench：交接后的语义保持",
+      "summary": "社区试验比较自由文本、JSON与显式角色卡在1–64次Agent交接中的信息保持。角色卡绑定动作发起者、对象和接收者，可检查不一致修改。作者报告单个7B模型的一次合成实验中64次交接未丢失任务。",
+      "intro": "交接后的语义保持",
+      "detail": "将语义角色作为结构化状态，而不是只传递自然语言摘要。",
+      "findings": "目前为小规模pilot。",
+      "why_it_matters": "扩大任务规模、模型数量和动态状态变化对照。",
+      "published": "2026-12-23",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://huggingface.co/blog/prabhatkr/agent-handoff-bench"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "Sakana Marlin：企业Research Agent部署案例",
+      "summary": "DeNA约70名员工已使用Marlin开展新业务、竞争分析、投资初筛和海外市场研究。用户重视结果质量的稳定性及并行交付能力。此次是部署案例，不是新模型发布。",
+      "intro": "企业Research Agent部署案例",
+      "detail": "以实际企业用户需求评价研究流程。",
+      "findings": "尚未量化对投资决策的独立贡献。",
+      "why_it_matters": "研究交付质量方差、复核成本及并行效率。",
+      "published": "2026-12-22",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://sakana.ai/dena-marlin/"
+        }
+      ],
+      "topics": [
+        "science",
+        "work",
+        "product"
+      ]
+    }
+  ]
+}
