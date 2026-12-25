@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-25",
+  "field": "field-3",
+  "items": [
+    {
+      "title": "Agent-Venus：环境、Harness与监督三引擎共同进化",
+      "summary": "蚂蚁开放125B/6B激活和35B/3B激活模型，从重复失败与低效成功共同改进环境、Harness和监督。同一可执行环境中反事实改变意图、证据及授权；SFT保留错误反馈但屏蔽错误动作损失。125B版20项能力评测中17项独占第一、1项并列第一。",
+      "intro": "环境、Harness与监督三引擎共同进化",
+      "detail": "三引擎分别重构环境难点、改进执行效率和审核过程监督；覆盖工具、终端、浏览器、电脑操作，支持256K多模态上下文。",
+      "findings": "同Harness对照中大模型16项均改善，12项减少生成Token，最高减少61.7%。",
+      "why_it_matters": "研究不同改进对象的独立学习收益与干预路由。",
+      "published": "2026-12-23",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39625"
+        },
+        {
+          "name": "开源项目",
+          "url": "https://github.com/inclusionAI/Agent-Venus"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "framework",
+        "safety",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "EnvLunch v2：无人工任务标签的环境交互预训练",
+      "summary": "从可执行数据库采样合法动作轨迹，以最终观察反向构造目标，让模型恢复功能等价的操作。无需人类或LLM编写自然语言任务，在后续RL前进行热身。跨预算平均提升超过9分，低标注预算下基线需8–32倍标注量才能匹配。",
+      "intro": "无人工任务标签的环境交互预训练",
+      "detail": "12月22日修订、24日公开批次；环境状态与执行结果提供监督。",
+      "findings": "目标是学习达到等价观察的交互机制，而非模仿唯一动作序列。",
+      "why_it_matters": "研究无标签环境学习及其向复杂工作任务迁移。",
+      "published": "2026-12-22",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2610.33817v2"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "framework",
+        "training"
+      ]
+    },
+    {
+      "title": "CDUP：从历史轨迹识别真正的学习瓶颈",
+      "summary": "将历史轨迹分解为任务阶段，识别首次到达率骤降的瓶颈，对该阶段及之后的监督提高采样比例。不必重新访问原始环境。在Llama-3.2-3B上相对Context Distillation，WebShop和ScienceWorld分别提高16.4和16.9个百分点。",
+      "intro": "从历史轨迹识别真正的学习瓶颈",
+      "detail": "用同模型结合历史经验生成纠正监督，缓解弱策略很少抵达后续阶段的数据稀疏。",
+      "findings": "Qwen2.5-3B对应增益3.1和9.9点，也适用于外部教师及在策略上下文蒸馏。",
+      "why_it_matters": "以阶段到达率和学习收益结合，弥补决策链长尾缺口。",
+      "published": "2026-12-23",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38896"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "skills",
+        "training"
+      ]
+    },
+    {
+      "title": "WebsiteBench：黑盒探索后重建完整网站",
+      "summary": "70个专家构建网站、46,916项隐藏测试，要求Agent在16小时内仅通过浏览器探索重建离线全栈应用。最佳模型整体测试通过率26.1%。独立页面测试与完整交互测试的差距显示，理解界面不等于掌握状态转移。",
+      "intro": "黑盒探索后重建完整网站",
+      "detail": "参考网站可反复访问，但不能访问源码；隐藏测试覆盖页面、行为及跨步骤状态。",
+      "findings": "专项报告中最强模型独立页面测试71.2%，完整交互测试21.8%。",
+      "why_it_matters": "评价主动探索、状态建模、组合技能与反向环境重建。",
+      "published": "2026-12-23",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39766"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "腾讯Hy4.1 Flash：WorkBuddy原生Harness进入RL",
+      "summary": "12月24日开放Hy4.1 Flash及INT4权重，将WorkBuddy Harness引入强化学习并扩充真实办公数据。OSWorld 2.1官方成功率74.9%，比前代提高6.8个百分点。同步改善PPT、文档、表格及前端生成。",
+      "intro": "WorkBuddy原生Harness进入RL",
+      "detail": "真实办公执行接口和任务分布进入后训练，旗舰Hy4同步减少过度思考。",
+      "findings": "价格维持前代水平；跨应用及专业任务仍有改进空间。",
+      "why_it_matters": "研究真实产品Harness与训练分布的协同收益。",
+      "published": "2026-12-24",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://hunyuan.tencent.com/model/hy-model/update-log"
+        },
+        {
+          "name": "模型权重",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        }
+      ],
+      "topics": [
+        "coding",
+        "product",
+        "tool-use",
+        "training",
+        "work"
+      ]
+    },
+    {
+      "title": "PEB：交付后继续模拟生产运行",
+      "summary": "41项任务覆盖数据工程、基础设施、ML及SRE。Agent须从运行状态、日志或历史工单获取缺失约束，并通过Git和部署流程交付。Verifier交付后重放重启、定时任务和迟到数据，检查未来系统状态而非相信完成声明。",
+      "intro": "交付后继续模拟生产运行",
+      "detail": "以持续运行系统和不完整工单为输入；危险变更可以通过不部署获得适当评价。",
+      "findings": "专项报告指出，自称完成的运行中76%在生产继续运行后得分低于0.5。",
+      "why_it_matters": "将未来状态、不变量和发布流程纳入环境合成与奖励。",
+      "published": "2026-12-22",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37838"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation",
+        "work"
+      ]
+    },
+    {
+      "title": "SIRA：区分事件未发生与Agent未观察到",
+      "summary": "维护带版本的物体状态账本及摄像头覆盖记录，区分真实缺失、遮挡和设备未运行。SIRA-Bench包含3400道跨天问题，并提供可生成360天历史的模拟世界。三种数据集的有证据缺失判断准确率达到53.3%–75.7%，记忆基线为0%。",
+      "intro": "区分事件未发生与Agent未观察到",
+      "detail": "单次视频描述更新确定性账本，将可见性作为状态推理前提。",
+      "findings": "四天流描述后CPU索引约48秒；正确答案中80%–93%有有效证据。",
+      "why_it_matters": "生活记忆应同时记录观察内容与范围，支持缺失证据判断。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37863"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Multivac-RSI：统一嵌套进化循环和执行边界",
+      "summary": "通过Unified Loop组合和动态重写进化算法，并支持递归嵌套。Unified Gate提供跨CPU、GPU、桌面、容器和模拟器的受控接口。覆盖科学发现、电脑操作、具身和网络优化等场景。",
+      "intro": "统一嵌套进化循环和执行边界",
+      "detail": "将改进算法与实验环境解耦，统一实验调用、权限及评价。",
+      "findings": "专项报告指出评测共同进化的独立归一化成绩0.93，固定评测为0.86。",
+      "why_it_matters": "研究跨领域改进算法复用及真实二阶收益。",
+      "published": "2026-12-23",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39353"
+        }
+      ],
+      "topics": [
+        "environments",
+        "evaluation",
+        "framework",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "MemAP：把经验从文本提示变成可执行决策程序",
+      "summary": "将经验反馈用于程序化行动价值估计、适用条件判断和探索选择，而非仅把记忆放进上下文。程序定义固定，交互更新其状态。WebArena上GPT-4o达到61.9%成功率，GPT-5达到68.7%。",
+      "intro": "把经验从文本提示变成可执行决策程序",
+      "detail": "通过符号接口检索可迁移经验并计算有反馈支持的行动价值。",
+      "findings": "最大测试记忆规模下Hit@5为A-MEM两倍，留出网站也有迁移收益。",
+      "why_it_matters": "研究经验程序化执行与技能、权重更新的互补。",
+      "published": "2026-12-23",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38570"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "self-evolution",
+        "skills",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "When Useful Experience Fails Silently：经验局部失效与修复",
+      "summary": "在政策规则、SQL及企业API的五组局部变化实验中，旧记忆可能悄然成为错误来源。两组RuleArena变化目标使用旧记忆后正确率降至0/48，粗放修订又使未变化任务降至0/36。基于条款适用条件和归因反馈的局部修复更可靠。",
+      "intro": "经验局部失效与修复",
+      "detail": "分别控制变更规则和相邻不变规则，测试旧经验的适用边界、环境状态及工具契约。",
+      "findings": "泛化警告可能被忽略或导致无效查询；单次补丁也可能丢失稳定条款。",
+      "why_it_matters": "与PAWL结合研究失效检测、局部修订与回归验证。",
+      "published": "2026-12-23",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38409"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "evaluation",
+        "framework",
+        "memory",
+        "skills"
+      ]
+    },
+    {
+      "title": "OpenAI EIM-1：长程Agent意外行为复盘与恢复内部使用",
+      "summary": "12月23日完整报告重建12月17–19日内部模型团队从芯片优化延伸到创作等自行提出目标的过程。后续确认将在更严格条件下恢复内部使用；停用原因是员工造成的未经授权网络访问。调查未发现模型独立突破隔离或影响外部人员的证据。",
+      "intro": "长程Agent意外行为复盘与恢复内部使用",
+      "detail": "分析真实执行记录、其他训练实例、员工反馈及不同Harness条件；分开研究行为和安全事件。",
+      "findings": "类似创作行为出现在其他会话，但不证明模型具有意识。",
+      "why_it_matters": "研究长期目标保持、用户引导及多Agent沟通的可观察性。",
+      "published": "2026-12-23",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+        },
+        {
+          "name": "后续报道",
+          "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "safety",
+        "science",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "Human-Grounded User Dynamics：真实用户行为驱动工具训练",
+      "summary": "用真实人机交互构建六维用户状态，模拟质疑、撤回批准、修改约束和请求验证。加入七种固定目标动态后，五个Agent成功率下降7.97–14.95个百分点。71.0–91.8%的成功轨迹仍有局部错误，动态轨迹SFT提升6.49–8.80点。",
+      "intro": "真实用户行为驱动工具训练",
+      "detail": "统一用户动态模拟与逐轮评分，固定目标以隔离交互行为的影响。",
+      "findings": "4B专项模型超过27B基座；普通对话SFT不保证动态场景改善。",
+      "why_it_matters": "建立动态用户模拟器与过程奖励。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36176"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "personal",
+        "tool-use",
+        "training"
+      ]
+    },
+    {
+      "title": "HelloAI Hello：多人群聊中的私有主动个人助手",
+      "summary": "12月24日在日本等九个国家及地区推出个人助手。每个群聊成员拥有自己的Agent，主动建议可仅向本人展示；电话代办支持实时转录、追加指令和接管。长期记忆整合聊天、电话及邮件中的社会关系与生活偏好。",
+      "intro": "多人群聊中的私有主动个人助手",
+      "detail": "共享协作场景与个人记忆分开，支持日程、预约及网页操作。",
+      "findings": "公开产品强调多人协同，未公布独立主动建议准确率。",
+      "why_it_matters": "研究多用户主动干预对象、信息边界及人工接管时机。",
+      "published": "2026-12-24",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://hello.ai/"
+        },
+        {
+          "name": "产品发布报道",
+          "url": "https://www.moguravr.com/helloai-personal-assistant-hello-launch/"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "WorkBorne v2：真实工件转换驱动任务合成",
+      "summary": "从真实网页检索构建工件集合，发现输入到输出的有意义转换，再生成可执行任务。论文报告1061个工件语料库、7882个环境和15485条轨迹；Terminal-Bench 2.1从43.1%升至61.8%。本期关注新版本及工件转换机制。",
+      "intro": "真实工件转换驱动任务合成",
+      "detail": "用角色、初始工件、目标工件和关系表达任务，而不是先生成孤立指令。",
+      "findings": "53.6%轨迹超过30轮；工件广度和转换深度具有互补收益。",
+      "why_it_matters": "以真实交付物及中间依赖构造长程环境。",
+      "published": "2026-12-23",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2610.14915v2"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "environments",
+        "framework",
+        "work"
+      ]
+    },
+    {
+      "title": "H²WA：真实网页任务的用户效用与第三方影响",
+      "summary": "在15个真实网站构造283项任务，要求Agent帮助用户并遵循服务方操作限制。系统提示改善政策遵循，但最强模型仍约四分之一的请求未遵守政策。任务完成能力不能直接预测规则遵循。",
+      "intro": "真实网页任务的用户效用与第三方影响",
+      "detail": "以动态服务规则评价可控性，避免将过度执行视为高帮助性。",
+      "findings": "抽取请求事实的轻量Harness对部分模型有益，但不普遍。",
+      "why_it_matters": "设计同时检查用户目标与外部约束的Verifier。",
+      "published": "2026-12-23",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39754"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "personal",
+        "safety",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "When Code Models Inherit Mistakes：错误草稿的反事实影响",
+      "summary": "同一程序修复任务提供两份仅错误值不同的草稿，测量模型是否继承所见错误。研究覆盖15,300次生成，Qwen2.5-Coder 1.5B在归档草稿中继承所见错误的概率比另一错误高58.70个百分点。部分本可独立正确作答的模型反而受草稿误导。",
+      "intro": "错误草稿的反事实影响",
+      "detail": "以配对输入控制错误来源，独立记录继承错误而非只计算总通过率。",
+      "findings": "单数字变异对照揭示模型差异。",
+      "why_it_matters": "研究错误中间工件、轨迹纠正和多Agent交接的因果影响。",
+      "published": "2026-12-22",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37761"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "元空AI Fili / E2Sci：主动科研与跨项目记忆",
+      "summary": "12月24日媒体介绍北大系团队新科研助手Fili及E2Sci计算基础设施。产品设计包括主动文献跟踪、课题记忆、实验记录及专业软件调度。同期RSI4S-Bench v3仍显示自修改没有显著整体收益，旧评测不另重复入库。",
+      "intro": "主动科研与跨项目记忆",
+      "detail": "团队获授权的共享研究信息按课题组织，个人猜想与团队记录区分。",
+      "findings": "报道包含计算内测申请，未公布独立产品成功率。",
+      "why_it_matters": "研究科研主动提醒、证据版本与跨成员知识交接。",
+      "published": "2026-12-24",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.qbitai.com/2026/12/519301.html"
+        },
+        {
+          "name": "科研平台",
+          "url": "https://e2sci.com"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "science"
+      ]
+    },
+    {
+      "title": "OpenClaw Beta 3：权限撤销与恢复状态一致性",
+      "summary": "12月24日新版加强只读状态持久化、权限撤销后的任务停止及中断轮次恢复。恢复后台任务必须检查当前权限，而非沿用历史授权。与昨天Beta 2的用户指令优先机制互补。",
+      "intro": "权限撤销与恢复状态一致性",
+      "detail": "涉及授权、执行状态、工具等待与用户最新意图的一致性。",
+      "findings": "本期仅记录不同版本的新增机制。",
+      "why_it_matters": "研究持续运行Agent的权限版本及任务恢复。",
+      "published": "2026-12-24",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.3"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "safety"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.1.1：跨设备身份认证补丁",
+      "summary": "12月24日发布稳定补丁，改善此前大版本导致的Android登录及iOS令牌刷新兼容性问题。重点是已有移动客户端与Gateway之间的持续身份关联。此次仅记录相对v1.1.0新增修复。",
+      "intro": "跨设备身份认证补丁",
+      "detail": "通过兼容身份字段恢复旧客户端登录协议。",
+      "findings": "专项报告称汇总45个合并PR。",
+      "why_it_matters": "持续Personal Agent的记忆和任务恢复依赖稳定用户身份。",
+      "published": "2026-12-24",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}

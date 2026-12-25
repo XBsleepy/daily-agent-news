@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-25",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "SIRA：区分事件未发生与Agent未观察到",
+      "summary": "维护带版本的物体状态账本及摄像头覆盖记录，区分真实缺失、遮挡和设备未运行。SIRA-Bench包含3400道跨天问题，并提供可生成360天历史的模拟世界。三种数据集的有证据缺失判断准确率达到53.3%–75.7%，记忆基线为0%。",
+      "intro": "区分事件未发生与Agent未观察到",
+      "detail": "单次视频描述更新确定性账本，将可见性作为状态推理前提。",
+      "findings": "四天流描述后CPU索引约48秒；正确答案中80%–93%有有效证据。",
+      "why_it_matters": "生活记忆应同时记录观察内容与范围，支持缺失证据判断。",
+      "published": "2026-12-22",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37863"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "Qwen Imagining：纯文本合成实时多模态交互监督",
+      "summary": "以36,000条纯文本对话模拟逐段音视频观察，为每个片段标注回复或沉默。训练时仅微调Qwen3-Omni语言组件，推理恢复真实多模态编码器。六项实时交互评测中五项超过四个开放对照模型。",
+      "intro": "纯文本合成实时多模态交互监督",
+      "detail": "避免昂贵的逐秒音视频录制与响应时机标注，训练模型从连续输入判断何时开口。",
+      "findings": "训练和部署模态不同，仍观察到主动交互迁移。",
+      "why_it_matters": "研究文本世界模拟到真实多模态Personal Agent的行为迁移。",
+      "published": "2026-12-23",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38500"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "framework",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "Skill Lock-In / PAWL：识别并淘汰有害技能",
+      "summary": "持续增加技能可能使有害经验长期残留。PAWL在技能实际使用的任务上随机保留无技能对照，并用可重复检验的置信界决定接纳和淘汰。一项实验淘汰18个有害技能中的16个，成功计数基线仅淘汰2个。",
+      "intro": "识别并淘汰有害技能",
+      "detail": "用配对任务衡量技能边际贡献，区分技能效果、路由变化和评分偏差。",
+      "findings": "合成编码技能实验接纳18个有益候选中的15个，未接纳18个有害候选。",
+      "why_it_matters": "为持续技能库建设统计化回归检测与淘汰制度。",
+      "published": "2026-12-23",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38463"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "evaluation",
+        "framework",
+        "self-evolution",
+        "skills"
+      ]
+    },
+    {
+      "title": "MemAP：把经验从文本提示变成可执行决策程序",
+      "summary": "将经验反馈用于程序化行动价值估计、适用条件判断和探索选择，而非仅把记忆放进上下文。程序定义固定，交互更新其状态。WebArena上GPT-4o达到61.9%成功率，GPT-5达到68.7%。",
+      "intro": "把经验从文本提示变成可执行决策程序",
+      "detail": "通过符号接口检索可迁移经验并计算有反馈支持的行动价值。",
+      "findings": "最大测试记忆规模下Hit@5为A-MEM两倍，留出网站也有迁移收益。",
+      "why_it_matters": "研究经验程序化执行与技能、权重更新的互补。",
+      "published": "2026-12-23",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38570"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "self-evolution",
+        "skills",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "LongViM：跨天视觉记忆5000倍压缩",
+      "summary": "Meta与纽约大学利用跨小时、跨天视频重复信息，学习选择压缩率并保留新证据。三项评测、两种VLM上，相对原始RGB视频压缩5000倍后保留85–99%的未压缩问答准确率。新增LongViMQA，覆盖七天个人录像。",
+      "intro": "跨天视觉记忆5000倍压缩",
+      "detail": "学习式Rate Selector和可变率Tokenizer构建在线记忆，查询时以关键帧条件解码恢复细节。",
+      "findings": "8000倍压缩下仍超过最佳1000倍基线，检索问答也改善。",
+      "why_it_matters": "研究未知未来查询下视觉信息的长期保存价值。",
+      "published": "2026-12-23",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38416"
+        }
+      ],
+      "topics": [
+        "framework",
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "Decision Assistants：用真实结果训练行动后果预测",
+      "summary": "从网页收集个人、公共与科研决策及已知现实结果。模型生成开放式行动后果预测，Reader模型据此回答可验证预测问题，再用Reader Outcome Rewards进行后训练。最高594B模型在特定评价中以约1/50成本超过Opus 5.5与Gemini 4 Neon。",
+      "intro": "用真实结果训练行动后果预测",
+      "detail": "以实际结果而非主观长文本偏好作为监督，用户自行作价值判断。",
+      "findings": "训练输出更简洁、更能预判关键后果并表达不确定性。",
+      "why_it_matters": "为Personal Agent决策辅助和科研方案选择建立结果监督。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37771"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "personal",
+        "science",
+        "training"
+      ]
+    },
+    {
+      "title": "When Useful Experience Fails Silently：经验局部失效与修复",
+      "summary": "在政策规则、SQL及企业API的五组局部变化实验中，旧记忆可能悄然成为错误来源。两组RuleArena变化目标使用旧记忆后正确率降至0/48，粗放修订又使未变化任务降至0/36。基于条款适用条件和归因反馈的局部修复更可靠。",
+      "intro": "经验局部失效与修复",
+      "detail": "分别控制变更规则和相邻不变规则，测试旧经验的适用边界、环境状态及工具契约。",
+      "findings": "泛化警告可能被忽略或导致无效查询；单次补丁也可能丢失稳定条款。",
+      "why_it_matters": "与PAWL结合研究失效检测、局部修订与回归验证。",
+      "published": "2026-12-23",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38409"
+        }
+      ],
+      "topics": [
+        "continual-learning",
+        "evaluation",
+        "framework",
+        "memory",
+        "skills"
+      ]
+    },
+    {
+      "title": "Human-Grounded User Dynamics：真实用户行为驱动工具训练",
+      "summary": "用真实人机交互构建六维用户状态，模拟质疑、撤回批准、修改约束和请求验证。加入七种固定目标动态后，五个Agent成功率下降7.97–14.95个百分点。71.0–91.8%的成功轨迹仍有局部错误，动态轨迹SFT提升6.49–8.80点。",
+      "intro": "真实用户行为驱动工具训练",
+      "detail": "统一用户动态模拟与逐轮评分，固定目标以隔离交互行为的影响。",
+      "findings": "4B专项模型超过27B基座；普通对话SFT不保证动态场景改善。",
+      "why_it_matters": "建立动态用户模拟器与过程奖励。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.36176"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "personal",
+        "tool-use",
+        "training"
+      ]
+    },
+    {
+      "title": "HelloAI Hello：多人群聊中的私有主动个人助手",
+      "summary": "12月24日在日本等九个国家及地区推出个人助手。每个群聊成员拥有自己的Agent，主动建议可仅向本人展示；电话代办支持实时转录、追加指令和接管。长期记忆整合聊天、电话及邮件中的社会关系与生活偏好。",
+      "intro": "多人群聊中的私有主动个人助手",
+      "detail": "共享协作场景与个人记忆分开，支持日程、预约及网页操作。",
+      "findings": "公开产品强调多人协同，未公布独立主动建议准确率。",
+      "why_it_matters": "研究多用户主动干预对象、信息边界及人工接管时机。",
+      "published": "2026-12-24",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://hello.ai/"
+        },
+        {
+          "name": "产品发布报道",
+          "url": "https://www.moguravr.com/helloai-personal-assistant-hello-launch/"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "H²WA：真实网页任务的用户效用与第三方影响",
+      "summary": "在15个真实网站构造283项任务，要求Agent帮助用户并遵循服务方操作限制。系统提示改善政策遵循，但最强模型仍约四分之一的请求未遵守政策。任务完成能力不能直接预测规则遵循。",
+      "intro": "真实网页任务的用户效用与第三方影响",
+      "detail": "以动态服务规则评价可控性，避免将过度执行视为高帮助性。",
+      "findings": "抽取请求事实的轻量Harness对部分模型有益，但不普遍。",
+      "why_it_matters": "设计同时检查用户目标与外部约束的Verifier。",
+      "published": "2026-12-23",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39754"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "personal",
+        "safety",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "FormaMem：文本与图像混合长期记忆",
+      "summary": "在未知未来问题时固定每条记忆的文本或图像表示。MiniCPM-V-4.5的HotpotQA派生任务中，混合表示比纯文本少53.5%输入Token，同时超过纯文本和纯图像的F1。其他模型和任务不总是受益。",
+      "intro": "文本与图像混合长期记忆",
+      "detail": "采用校准选择的固定布局与长度策略，避免重复存储同一单元。",
+      "findings": "Token节省不必然等于推理时间缩短。",
+      "why_it_matters": "研究模型、内容类型和访问模式条件化的记忆表示。",
+      "published": "2026-12-23",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38334"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "framework",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "元空AI Fili / E2Sci：主动科研与跨项目记忆",
+      "summary": "12月24日媒体介绍北大系团队新科研助手Fili及E2Sci计算基础设施。产品设计包括主动文献跟踪、课题记忆、实验记录及专业软件调度。同期RSI4S-Bench v3仍显示自修改没有显著整体收益，旧评测不另重复入库。",
+      "intro": "主动科研与跨项目记忆",
+      "detail": "团队获授权的共享研究信息按课题组织，个人猜想与团队记录区分。",
+      "findings": "报道包含计算内测申请，未公布独立产品成功率。",
+      "why_it_matters": "研究科研主动提醒、证据版本与跨成员知识交接。",
+      "published": "2026-12-24",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://www.qbitai.com/2026/12/519301.html"
+        },
+        {
+          "name": "科研平台",
+          "url": "https://e2sci.com"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "science"
+      ]
+    },
+    {
+      "title": "OpenClaw Beta 3：权限撤销与恢复状态一致性",
+      "summary": "12月24日新版加强只读状态持久化、权限撤销后的任务停止及中断轮次恢复。恢复后台任务必须检查当前权限，而非沿用历史授权。与昨天Beta 2的用户指令优先机制互补。",
+      "intro": "权限撤销与恢复状态一致性",
+      "detail": "涉及授权、执行状态、工具等待与用户最新意图的一致性。",
+      "findings": "本期仅记录不同版本的新增机制。",
+      "why_it_matters": "研究持续运行Agent的权限版本及任务恢复。",
+      "published": "2026-12-24",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.3"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product",
+        "safety"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.1.1：跨设备身份认证补丁",
+      "summary": "12月24日发布稳定补丁，改善此前大版本导致的Android登录及iOS令牌刷新兼容性问题。重点是已有移动客户端与Gateway之间的持续身份关联。此次仅记录相对v1.1.0新增修复。",
+      "intro": "跨设备身份认证补丁",
+      "detail": "通过兼容身份字段恢复旧客户端登录协议。",
+      "findings": "专项报告称汇总45个合并PR。",
+      "why_it_matters": "持续Personal Agent的记忆和任务恢复依赖稳定用户身份。",
+      "published": "2026-12-24",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始发布",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}
