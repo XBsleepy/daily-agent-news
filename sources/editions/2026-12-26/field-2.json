@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-26",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "TraceCraft：可执行环境中的用户意图与交互轨迹联合合成",
+      "summary": "从227个可执行环境出发，联合合成Persona、潜在意图、任务、成功契约及多轮交互。生成8,763条有效轨迹和94,556个Assistant Turn。除最终结果外，还检查中间工具行为与领域规则。",
+      "intro": "可执行环境中的用户意图与交互轨迹联合合成",
+      "detail": "以用户需求及环境状态共同约束任务生成，模拟交互并核验实际执行。",
+      "findings": "任务成功不代表每一步正确。",
+      "why_it_matters": "为复杂Work/Life Agent提供状态一致的过程监督。",
+      "published": "2026-12-24",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.40269"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "personal",
+        "training",
+        "work"
+      ]
+    },
+    {
+      "title": "InteractionGym：共享虚拟时钟合成实时全双工交互",
+      "summary": "闭环模拟器将用户发言、环境变化、Agent响应与工具动作放在统一虚拟时钟上。插件定义参与者、行为及共享世界，支持工具延迟、用户打断和并发事件。后续用户行为可以随Agent实际动作改变。",
+      "intro": "共享虚拟时钟合成实时全双工交互",
+      "detail": "调度器分发带时间戳观察，插件可替换桌面、手机、机器人或游戏环境。",
+      "findings": "区别于固定对话转录，模拟世界随交互演化。",
+      "why_it_matters": "训练主动时机、取消、动态重规划及并发协作。",
+      "published": "2026-12-24",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.40251"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "AAC-Bench：环境声音驱动主动语音行为",
+      "summary": "评测模型是否利用环境声音改变交互策略，而非仅识别音频内容。MiMo-V2.6-Flash从文本情境79.7降至音频情境55.6，Gemini 3.8 Live从82.9降至45.8。模型即使识别到声音，也可能无法正确调整行为。",
+      "intro": "环境声音驱动主动语音行为",
+      "detail": "对比文本描述与实际声音，以及用户同时讲话和环境声音独立出现的情况。",
+      "findings": "感知和行动决策是两个独立失败阶段。",
+      "why_it_matters": "构造从感知到干预的主动语音交互训练任务。",
+      "published": "2026-12-24",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.40235"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "title": "Auth2State：动态授权在记忆写入流程中失效",
+      "summary": "构建60个模拟用户、491条事实及72个授权生命周期事件，逐日审核决策、记忆与回答。即使模型正确理解授权，Mem0默认写入后的隐私合规度仍低37–57个百分点。过期记忆也可能在后续删除请求中漏掉。",
+      "intro": "动态授权在记忆写入流程中失效",
+      "detail": "固定模型，对比显式授权决策、API重放和系统默认写入。",
+      "findings": "正确决策不保证持久状态正确。",
+      "why_it_matters": "将动态授权和实际记忆状态纳入长期Agent评测。",
+      "published": "2026-12-24",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.40465"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "evaluation",
+        "memory",
+        "personal",
+        "safety"
+      ]
+    },
+    {
+      "title": "Remnant：删除后的独立证据与推断残留",
+      "summary": "控制200个虚构用户记忆中被删事实的独立支持来源，将残留分为复制、派生及推断。完整级联删除能清除副本，但独立线索仍可能支持推断。保留可高度识别城市的地标时，Reader仍恢复98.5%的被删城市。",
+      "intro": "删除后的独立证据与推断残留",
+      "detail": "比较完整记忆、空记忆及不同删除策略，隔离依赖删除与独立信息推断。",
+      "findings": "重新生成摘要可能重新写入已删除事实。",
+      "why_it_matters": "研究记忆遗忘语义与合法独立证据的边界。",
+      "published": "2026-12-24",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41075"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "memory",
+        "personal",
+        "safety"
+      ]
+    },
+    {
+      "title": "HandyMem：无需LLM写入的端侧实时记忆",
+      "summary": "在Android、iPhone和Raspberry Pi 5实现本地长期记忆，不调用LLM写入。保存原始对话，规则解析相对日期，Cross-Encoder重排并调用1.7B Reader回答。新对话约0.11秒可被检索，实验超过至少9种本地配置。",
+      "intro": "无需LLM写入的端侧实时记忆",
+      "detail": "写入与回答解耦，保留原始证据及时间规则。",
+      "findings": "小Reader与完整证据条件下未显示明显准确率损失。",
+      "why_it_matters": "比较端侧结构化存储与生成式记忆的能耗、延迟及证据保留。",
+      "published": "2026-12-23",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39825"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "memory",
+        "personal"
+      ]
+    },
+    {
+      "title": "LiveDraft：流式视觉的草稿验证与局部修订",
+      "summary": "无需额外训练，将尚未提交的实时视觉回答保留为可修改草稿。新观察先并行验证Token，仅在新证据推翻草稿时局部再生成。视频讲解速度提高2.7–4.4倍，GUI Agent推理时间下降48%–56%。",
+      "intro": "流式视觉的草稿验证与局部修订",
+      "detail": "复用有效前缀作为推测候选，按一致性决定修订或提交。",
+      "findings": "实时游戏Agent交互帧率提高1.86倍。",
+      "why_it_matters": "结合主动准备、取消与动态用户意图管理。",
+      "published": "2026-12-24",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.40183"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "framework",
+        "personal"
+      ]
+    },
+    {
+      "title": "ATLAS-Scope：个人记忆不等于行动授权",
+      "summary": "将长期记忆内容与可执行权限分离，利用工具参数级授权凭证控制外部操作。限制记忆摘要、合并、更新与重放导致的权限扩张。十组配置中未经授权工具调用成功率平均0.84%，正常任务成功率95.56%。",
+      "intro": "个人记忆不等于行动授权",
+      "detail": "认证委托转换为参数级授权记录，在执行前检查有效范围。",
+      "findings": "八组配置未出现未经授权工具调用成功。",
+      "why_it_matters": "统一建模记忆来源、用途和动态权限。",
+      "published": "2026-12-24",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.40629"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "safety",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "LLaVA-OneVision-2.5：全帧率连续视觉与双工推理",
+      "summary": "开放4B与9B多模态模型，利用视频编码信息筛选活跃视觉块，支持最高30fps观察。Fork-and-Commit使主观察流在生成回复期间继续接收帧。1fps输入及2,048 Token回答实验中峰值帧延迟由25.2秒降至187毫秒。",
+      "intro": "全帧率连续视觉与双工推理",
+      "detail": "Adaptive Peak-Canvas在固定视觉Token预算下保留空间覆盖。",
+      "findings": "9B在22/23项离线视频评测超过均匀抽帧Qwen3.5-9B；12月25日HF收录。",
+      "why_it_matters": "为持续视觉助手与电脑操作提供低延迟感知基础。",
+      "published": "2026-12-23",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.38897"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "State in Plain Words：Agent交接的需求和判断失真",
+      "summary": "在六个语料集合的360项任务中评测自然语言工作交接。16.8%的单次交接出现不合理的事实状态转换，即使相关主题仍可恢复，Agent仍有32.7%的决策与完整记录条件不同。标注未解决事项能帮助遵守限制，却也可能抑制合理行动。",
+      "intro": "Agent交接的需求和判断失真",
+      "detail": "控制交接文本、承诺表述和结构化未解决事项，分离写入与读取。",
+      "findings": "交接不只是压缩，也改变下游对要求、计划及证据的理解。",
+      "why_it_matters": "构造保持语义状态与不确定性的交接数据。",
+      "published": "2026-12-24",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.40097"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "memory",
+        "work"
+      ]
+    },
+    {
+      "title": "蚂蚁灵光：AI许愿将长期生活目标变成托管任务",
+      "summary": "12月25日上线AI许愿活动，将新年愿望拆解成可执行长期计划。系统结合用户提供的个人情况，持续跟进、同步进展并根据反馈调整方案。活动至2027年1月3日。",
+      "intro": "AI许愿将长期生活目标变成托管任务",
+      "detail": "以长线目标、阶段任务及进展状态为产品入口。",
+      "findings": "据报道灵光2.0此前两周累计托管事务超过300万项。",
+      "why_it_matters": "研究跨周期目标维护、主动跟进时机和用户效用。",
+      "published": "2026-12-25",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://finance.eastmoney.com/a/202612253964295659.html"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "Human-Venus / Individua：人物身份中心的多模态训练",
+      "summary": "从多源标注构建62万余条人物专属证据链，联合学习身份、状态、行为、互动与意图。Individua包含5,000题和18个子任务，模型在该评测排名第一。强调跨帧和跨场景保持人物身份及行为归属。",
+      "intro": "人物身份中心的多模态训练",
+      "detail": "共享低秩适配与多模态条件稀疏专家路由联合训练。",
+      "findings": "在八项公共人物理解评测中领先七项；12月25日HF新收录。",
+      "why_it_matters": "研究第一视角个人记忆中的实体跟踪及证据归属。",
+      "published": "2026-12-19",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.32047"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "data-synthesis",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "DeepSeek Search API新增图片搜索",
+      "summary": "12月25日更新Search API，支持以文搜图、以图搜图及指定区域搜索。结果包含图片和文字，计费与文本搜索一致。多模态Agent可以借此获取外部视觉证据。",
+      "detail": "自研搜索引擎新增图片查询及描述辅助。",
+      "findings": "属于工具接口更新，不是新基础模型。",
+      "why_it_matters": "结合视觉检索任务与多模态证据验证。",
+      "published": "2026-12-25",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://api-docs.deepseek.com/updates/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "Amazon逐步向第三方购物Agent开放生态",
+      "summary": "据FT报道，Amazon与Instinct合作，允许第三方Agent提供商品推荐，购买仍在Amazon网站或App完成。与Meta及OpenAI的潜在合作仍在讨论。产业焦点转向数据、佣金、透明度及交易接口。",
+      "detail": "第三方Agent承担发现与推荐，商家保留交易入口。",
+      "findings": "目前不是全面开放自主下单。",
+      "why_it_matters": "研究Personal Agent与服务商之间的权限和用户效用边界。",
+      "published": "2026-12-25",
+      "score": 92,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "tool-use"
+      ]
+    }
+  ]
+}
