@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-27",
+  "field": "field-1",
+  "items": [
+    {
+      "title": "LLM-jp-4.2：开放完整后训练配方与多Harness轨迹",
+      "summary": "日本国立信息学研究所12月25日发布8.59B模型，沿用前代基座，综合成绩从55.45升至67.14。开放约1749万条SFT、47万条DPO及2.8万项RL数据。47,794项Coding环境通过执行验证；SWE专家在Medium档得34.0%，High档反降至17.45%。",
+      "intro": "开放完整后训练配方与多Harness轨迹",
+      "detail": "由SFT、DPO、数学/代码/SWE专家Cascade RL、Task Arithmetic和多教师在策略蒸馏组成；两种Harness与三个推理档位为每任务提供最多六次采样。",
+      "findings": "33,814项轨迹生产任务中17,219项至少成功一次，共58,481条通过测试的轨迹。专业Teacher的执行习惯与长度也会被蒸馏。",
+      "why_it_matters": "可研究Teacher–Student兼容性、推理预算与Harness联合采样及环境验收。",
+      "published": "2026-12-25",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "environments",
+        "coding"
+      ]
+    },
+    {
+      "title": "RepoDiet：开放式代码清理与修改范围验证",
+      "summary": "从128个真实Python仓库的历史清理记录构建164项任务，区分必须删除、可选删除与受保护代码。五种Agent产生的412份已删除全部必要目标且通过安全门禁的Patch中，336份仍因额外删除被扣分。揭示主动发现问题与控制修改范围的能力差距。",
+      "intro": "开放式代码清理与修改范围验证",
+      "detail": "从真实清理Commit恢复父版本，核查版本支持、间接依赖、公共API与入口点；评分使用必要目标召回、额外删除惩罚及可执行门禁。",
+      "findings": "历史维护者Patch不是唯一合法解；可选删除不直接增加得分。",
+      "why_it_matters": "将必要、可选、受保护状态纳入开放式任务合成，研究停止决策和合法替代解。",
+      "published": "2026-12-23",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39207"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "coding",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "See2Work：视觉证据图驱动的真实工作任务",
+      "summary": "以职业活动和真实图像、视频、原生文件为Seed，构造9个职业领域、24种场景的120项工作任务。先生成并人工审核证据图，再构造指令和评分标准。最强系统检查项通过率68.9%，完整交付成功率仅11.7%。",
+      "intro": "视觉证据图驱动的真实工作任务",
+      "detail": "证据图节点对应具体视觉片段与文件位置，边描述支持、冲突与依赖。验收包括工件有效性、内容证据及独立Agent实际操作。",
+      "findings": "局部检查通过与完整交付存在明显差距。",
+      "why_it_matters": "构造必须利用真实多模态证据的工作环境，防止任务生成器虚构事实。",
+      "published": "2026-12-23",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39200"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "data-synthesis",
+        "evaluation",
+        "work"
+      ]
+    },
+    {
+      "title": "EvolvingResearch：动态需求图与逐轮研究评价",
+      "summary": "从DRACO任务及原Rubric生成150项多轮研究任务、543个标注轮次，覆盖深化、撤销、方向切换及混合场景。每轮分别评价仍有效要求、新要求和范围合规。五个前沿模型在方向切换及旧需求保持方面均暴露不足。",
+      "intro": "动态需求图与逐轮研究评价",
+      "detail": "依据结构化要求及预定更新规则构造共享用户消息序列；每轮评价完整报告而非仅当前回复。",
+      "findings": "需求改变后，已完成条件可能再次失效。",
+      "why_it_matters": "构建版本化研究任务与动态Verifier，训练在保留历史成果的同时适应用户意图。",
+      "published": "2026-12-24",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41016"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "science",
+        "evaluation",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "Recursive Self-Deterioration：联合自进化机制可能相互抵消",
+      "summary": "多个反馈机制共享同一学习者，单独有效不保证联合有效。论文通过路径分解识别跨机制相互作用；RoTTA因子实验中两个反馈路径联合造成约21个百分点的额外错误。系统自身评测仍可能显示进步。",
+      "intro": "联合自进化机制可能相互抵消",
+      "detail": "建模学习者、继承缺陷与环境的联合递归，比较单机制与耦合机制并预测退化边界。",
+      "findings": "普通leave-one-out不能完全识别跨机制路径。",
+      "why_it_matters": "多引擎Data Factory需要因子消融与独立保护指标。",
+      "published": "2026-12-19",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.31822"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "continual-learning",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "EdgeCase-EHR：异常病例驱动的科学洞察数据工厂",
+      "summary": "从公开医学异常病例报告重构4,831份单次住院记录及47,925条参考洞察。Case2EHR通过核验修正时间泄漏与事实错配。15个模型实验显示，模型仍遗漏大量原作者提出的机制解释和研究问题。",
+      "intro": "异常病例驱动的科学洞察数据工厂",
+      "detail": "将混合多次就诊与事后知识的病例报告转换为特定时间截面的临床记录，并保留独立结果与洞察。",
+      "findings": "开放模型微调改善部分结局预测；单病例发现仍困难。",
+      "why_it_matters": "研究从真实异常事件提取非记忆型科学发现任务及防泄漏验证。",
+      "published": "2026-12-24",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41423"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "benchmark",
+        "science",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Surge：专家工程判断可以通过RL训练",
+      "summary": "Surge在12月26日更新12月7日原文，报告使用2,209项专家构造工程任务训练GLM 5.3。sudo L7由14.4%升至30.3%，Terminal-Bench 4由34.8%升至59.1%，DeepSWE提升8.3个百分点。训练强调错误前提识别、必要授权及真实需求验证。",
+      "intro": "专家工程判断可以通过RL训练",
+      "detail": "409项训练任务包含错误前提；专家Rubric约束不应采取的行动及报告真实性，而非只奖励测试通过。",
+      "findings": "训练后在外部评测也取得收益；本期记录更新文章的实验细节。",
+      "why_it_matters": "将工程判断、停止与范围控制纳入Agent RL。",
+      "published": "2026-12-07",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://surgehq.ai/blog/teaching-engineering-judgment-glm-5-3"
+        }
+      ],
+      "topics": [
+        "training",
+        "coding",
+        "evaluation",
+        "data-synthesis"
+      ]
+    },
+    {
+      "title": "From Parts to Sim：带物理属性的三维资产合成",
+      "summary": "将精细几何部件与刚性运动链分层，自回归生成网格、关节、运动限制及动力学。联合训练43万项部件感知资产和3万项可模拟资产。使用生成资产采集的轨迹训练机器人策略，可以迁移到真实对象。",
+      "intro": "带物理属性的三维资产合成",
+      "detail": "Mobility-PhyX在部件和运动树层级增广数据，补充模拟所需的连杆和关节属性。",
+      "findings": "输出可转换为物理模拟资产，区别于只生成静态外观。",
+      "why_it_matters": "推进具有真实行动后果的具身训练环境工厂。",
+      "published": "2026-12-23",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39800"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "training"
+      ]
+    },
+    {
+      "title": "Spatial Coding First Exam：从视觉重建可执行三维世界",
+      "summary": "评测视觉语言模型将驾驶、室内和桌面场景重建为米制空间的可执行3D程序。六个数据集上GPT-6.3 Astra单图深度指标超过五种专项模型的宏平均成绩。加入深度信息进一步改善几何误差与下游模拟任务，部分轨迹可迁移到真实机器人。",
+      "intro": "从视觉重建可执行三维世界",
+      "detail": "联合检查几何、语义、视觉质量，并通过模拟与现实机器人任务检验实用性。",
+      "findings": "真实世界可执行性需要尺度、几何与行为验证。",
+      "why_it_matters": "从真实图像合成环境时加入可执行空间表示和独立物理验证。",
+      "published": "2026-12-23",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39846"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "RickshawBench：三维资产偏好评价的混杂因素",
+      "summary": "12月26日新分析中，未控制混杂变量时较多三角面的资产赢得80.4%人类偏好票。匹配Agent、任务、工具和评价条件后，该优势降至59.6%，有效样本也明显减少。专业审美Reward不能直接从几何复杂度与偏好相关性推断。",
+      "intro": "三维资产偏好评价的混杂因素",
+      "detail": "按模型配对、城市、制作工具及投票问题匹配，寻找三角面相对数量发生反转的对照。",
+      "findings": "匹配后偏好优势缩小，说明原始相关性混入了其他模型与工件特征。",
+      "why_it_matters": "研究专业偏好数据的因果质量控制和匹配采样。",
+      "published": "2026-12-26",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://huggingface.co/blog/azettl/i-asked-10-ai-models-to-build-a-rickshaw-do-more-t"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "data-synthesis",
+        "work"
+      ]
+    },
+    {
+      "title": "NVIDIA Nano Code2Video：代码驱动高复杂度可编辑视频",
+      "summary": "近期开放的Nanolize仓库包含单Agent的Code2Video技能与多Agent制作Harness。系统通过代码生成Blender场景、相机动画及音频，并支持集群渲染和镜头检查。相比直接生成视频，代码工件便于局部修订和执行验证。",
+      "intro": "代码驱动高复杂度可编辑视频",
+      "detail": "多Agent编排生成和比较镜头，再通过Slurm分发渲染；单Agent技能提供制作规范与工具。",
+      "findings": "仓库公开实际视频、源代码及制作成本记录。",
+      "why_it_matters": "研究可执行多模态工件、复杂项目分工及结果可回放性。",
+      "published": "2026-12-25",
+      "score": 95,
+      "sources": [
+        {
+          "name": "官方仓库/Release",
+          "url": "https://github.com/NVlabs/nanolize"
+        }
+      ],
+      "topics": [
+        "framework",
+        "work",
+        "coding",
+        "tool-use"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-27",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "EvolvingResearch：动态需求图与逐轮研究评价",
+      "summary": "从DRACO任务及原Rubric生成150项多轮研究任务、543个标注轮次，覆盖深化、撤销、方向切换及混合场景。每轮分别评价仍有效要求、新要求和范围合规。五个前沿模型在方向切换及旧需求保持方面均暴露不足。",
+      "intro": "动态需求图与逐轮研究评价",
+      "detail": "依据结构化要求及预定更新规则构造共享用户消息序列；每轮评价完整报告而非仅当前回复。",
+      "findings": "需求改变后，已完成条件可能再次失效。",
+      "why_it_matters": "构建版本化研究任务与动态Verifier，训练在保留历史成果的同时适应用户意图。",
+      "published": "2026-12-24",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41016"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "science",
+        "evaluation",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "SIM：跨模型继承Harness进化经验",
+      "summary": "Self-Improvement Memory为Harness改进者保存历史修改动机、预期结果、实测结果与评测背景，而非仅保存最终Harness。跨数据集与跨模型实验优于仅继承Harness等对照；十组独立Coding源运行的配对续跑平均额外提升2.36分。原论文发表于11月，本期补读。",
+      "intro": "跨模型继承Harness进化经验",
+      "detail": "按反复出现的Harness问题组织编辑历史，后续优化器可重新判断旧修改适用范围。",
+      "findings": "跨模型或任务的改进知识并非等同于最终系统状态。",
+      "why_it_matters": "研究模型换代时优化经验的可迁移性与版本化归因。",
+      "published": "2026-11-13",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2611.18856"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "continual-learning",
+        "memory",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Mistral Vibe：固定模型的Harness更新带来性能增益",
+      "summary": "12月26日进一步报道Vibe框架更新，Mistral 5 Nano的Coding Agent Index由31升至42，Flash由43升至47。Nano单任务成本从0.35美元升至0.42美元，Flash从0.67降至0.63美元。该案例展示同类Harness改动对不同模型的收益差异。",
+      "intro": "固定模型的Harness更新带来性能增益",
+      "detail": "原始框架更新先于本期，新增的是第三方报道与成本对照；未宣布模型权重变化。",
+      "findings": "Nano增益11分，Flash增益4分；指数不是单项准确率。",
+      "why_it_matters": "研究Model–Harness兼容性与固定成本下的框架优化。",
+      "published": "2026-12-26",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update/"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "product",
+        "deployment"
+      ]
+    },
+    {
+      "title": "VERGE-Mem：反事实记忆干预策略",
+      "summary": "将历史失败经验应用视为对当前行动的干预，轻量控制器判断是否探查、是否修正。通过配对回放验证修复，并与无辅助动作对照。四项Benchmark平均提升4.6个百分点，平均推理Token减少37.0%。",
+      "intro": "反事实记忆干预策略",
+      "detail": "将只读证据探查与实际动作修订分开，联合优化终局效用、退化风险和额外计算。",
+      "findings": "无需微调基础Agent；近期修订补读，数值采用论文摘要。",
+      "why_it_matters": "研究历史经验何时真正值得干预，而非只提高记忆召回。",
+      "published": "2026-12-17",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.27839"
+        }
+      ],
+      "topics": [
+        "memory",
+        "self-evolution",
+        "evaluation",
+        "training"
+      ]
+    },
+    {
+      "title": "Recursive Self-Deterioration：联合自进化机制可能相互抵消",
+      "summary": "多个反馈机制共享同一学习者，单独有效不保证联合有效。论文通过路径分解识别跨机制相互作用；RoTTA因子实验中两个反馈路径联合造成约21个百分点的额外错误。系统自身评测仍可能显示进步。",
+      "intro": "联合自进化机制可能相互抵消",
+      "detail": "建模学习者、继承缺陷与环境的联合递归，比较单机制与耦合机制并预测退化边界。",
+      "findings": "普通leave-one-out不能完全识别跨机制路径。",
+      "why_it_matters": "多引擎Data Factory需要因子消融与独立保护指标。",
+      "published": "2026-12-19",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.31822"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "continual-learning",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "EdgeCase-EHR：异常病例驱动的科学洞察数据工厂",
+      "summary": "从公开医学异常病例报告重构4,831份单次住院记录及47,925条参考洞察。Case2EHR通过核验修正时间泄漏与事实错配。15个模型实验显示，模型仍遗漏大量原作者提出的机制解释和研究问题。",
+      "intro": "异常病例驱动的科学洞察数据工厂",
+      "detail": "将混合多次就诊与事后知识的病例报告转换为特定时间截面的临床记录，并保留独立结果与洞察。",
+      "findings": "开放模型微调改善部分结局预测；单病例发现仍困难。",
+      "why_it_matters": "研究从真实异常事件提取非记忆型科学发现任务及防泄漏验证。",
+      "published": "2026-12-24",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41423"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "benchmark",
+        "science",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "EvoHarnessBench：外部Harness变化导致能力遗忘",
+      "summary": "构造17条多阶段Harness序列，包含802项任务、520种工具、42项技能及62类专家Agent。即使任务不变，扩展Harness也可能让此前已解决的任务失败。保持旧能力与适应新能力存在不同的优化目标；本期为早期工作补读。",
+      "intro": "外部Harness变化导致能力遗忘",
+      "detail": "用可验证任务确定性生成工具、技能和专家Agent的变化序列，分别评价部署保留与自进化适应。",
+      "findings": "扩大行动空间不是无条件收益。",
+      "why_it_matters": "研究Harness诱导遗忘及训练期辅助工具撤除。",
+      "published": "2026-09-03",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2609.04280"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "self-evolution",
+        "continual-learning",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "AgentAgora：文献证据驱动的持续科研观点演化",
+      "summary": "通过文献检索形成不同观点，多Agent讨论汇总研究方向，再据此更新观点和后续问题。18名参与者的两项组内研究显示，系统改善假设合理性与发散、收敛思考，并降低心智负担。",
+      "intro": "文献证据驱动的持续科研观点演化",
+      "detail": "将观点形成、讨论及观点演化分为三个交互阶段，支持研究人员追踪观点如何产生与变化。",
+      "findings": "评价采用真实用户研究而不是只使用自动评分。",
+      "why_it_matters": "研究科研Agent如何保持独立探索并在证据变化时调整假设。",
+      "published": "2026-12-23",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39896"
+        }
+      ],
+      "topics": [
+        "science",
+        "framework",
+        "self-evolution",
+        "work"
+      ]
+    },
+    {
+      "title": "NVIDIA Nano Code2Video：代码驱动高复杂度可编辑视频",
+      "summary": "近期开放的Nanolize仓库包含单Agent的Code2Video技能与多Agent制作Harness。系统通过代码生成Blender场景、相机动画及音频，并支持集群渲染和镜头检查。相比直接生成视频，代码工件便于局部修订和执行验证。",
+      "intro": "代码驱动高复杂度可编辑视频",
+      "detail": "多Agent编排生成和比较镜头，再通过Slurm分发渲染；单Agent技能提供制作规范与工具。",
+      "findings": "仓库公开实际视频、源代码及制作成本记录。",
+      "why_it_matters": "研究可执行多模态工件、复杂项目分工及结果可回放性。",
+      "published": "2026-12-25",
+      "score": 95,
+      "sources": [
+        {
+          "name": "官方仓库/Release",
+          "url": "https://github.com/NVlabs/nanolize"
+        }
+      ],
+      "topics": [
+        "framework",
+        "work",
+        "coding",
+        "tool-use"
+      ]
+    }
+  ]
+}

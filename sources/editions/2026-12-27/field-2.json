@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-27",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "EvolvingResearch：动态需求图与逐轮研究评价",
+      "summary": "从DRACO任务及原Rubric生成150项多轮研究任务、543个标注轮次，覆盖深化、撤销、方向切换及混合场景。每轮分别评价仍有效要求、新要求和范围合规。五个前沿模型在方向切换及旧需求保持方面均暴露不足。",
+      "intro": "动态需求图与逐轮研究评价",
+      "detail": "依据结构化要求及预定更新规则构造共享用户消息序列；每轮评价完整报告而非仅当前回复。",
+      "findings": "需求改变后，已完成条件可能再次失效。",
+      "why_it_matters": "构建版本化研究任务与动态Verifier，训练在保留历史成果的同时适应用户意图。",
+      "published": "2026-12-24",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41016"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "science",
+        "evaluation",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "VERGE-Mem：反事实记忆干预策略",
+      "summary": "将历史失败经验应用视为对当前行动的干预，轻量控制器判断是否探查、是否修正。通过配对回放验证修复，并与无辅助动作对照。四项Benchmark平均提升4.6个百分点，平均推理Token减少37.0%。",
+      "intro": "反事实记忆干预策略",
+      "detail": "将只读证据探查与实际动作修订分开，联合优化终局效用、退化风险和额外计算。",
+      "findings": "无需微调基础Agent；近期修订补读，数值采用论文摘要。",
+      "why_it_matters": "研究历史经验何时真正值得干预，而非只提高记忆召回。",
+      "published": "2026-12-17",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.27839"
+        }
+      ],
+      "topics": [
+        "memory",
+        "self-evolution",
+        "evaluation",
+        "training"
+      ]
+    },
+    {
+      "title": "MobiCLI / MobiMux：移动Agent的GUI与CLI混合执行",
+      "summary": "在18个应用构建122项移动任务，涉及批量操作、文件管理、计算及系统操作。最强受测模型成功率55.7%，GUI与CLI混合任务比单CLI更难。联合任务验证与持续经验学习的MobiMux最高改善16.4个百分点。",
+      "intro": "移动Agent的GUI与CLI混合执行",
+      "detail": "将界面与命令行作为互补行动空间，使用任务验证及历史经验提高跨接口协调。",
+      "findings": "现有手机Agent未能充分利用CLI；混合操作是独立难点。",
+      "why_it_matters": "可研究低成本工具路由与相同任务跨接口的配对训练。",
+      "published": "2026-12-22",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37049"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "tool-use",
+        "personal",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Hermes Canary：压缩后保留执行状态与数据限制",
+      "summary": "12月26日预发布版恢复被压缩移出的用户图像与重复工具结果，保留失败及结果未知的操作。跨模型交接继续保留数据使用限制；定时任务遵守停止和单次授权。执行结果未知不等于没有执行。",
+      "intro": "压缩后保留执行状态与数据限制",
+      "detail": "修复压缩、恢复、会话检索与交接过程中的状态丢失，并将会话和Token计数放在同一SQLite事务中。",
+      "findings": "运行时新增状态保留修复，非稳定版。",
+      "why_it_matters": "构造记忆压缩前后事实、授权、取消和工具状态一致性评测。",
+      "published": "2026-12-26",
+      "score": 97,
+      "sources": [
+        {
+          "name": "官方仓库/Release",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T064437Z-v1.1.1"
+        }
+      ],
+      "topics": [
+        "memory",
+        "deployment",
+        "safety",
+        "personal"
+      ]
+    },
+    {
+      "title": "OpenClaw Beta：记忆版本回滚与持续任务恢复",
+      "summary": "v2026.12.24-beta.1在北京时间12月26日发布，支持知识版本比较、回滚及跨重启继续导入记忆。空闲工作区被删除后可以恢复会话，权限下降时停止相关自动化。持久个人状态进一步与临时执行环境解耦。",
+      "intro": "记忆版本回滚与持续任务恢复",
+      "detail": "分页历史、恢复压缩会话、共享会话变量隔离及持久化任务生命周期。",
+      "findings": "仅收录本次Beta的版本增量。",
+      "why_it_matters": "研究临时Runtime重建时的记忆、任务及授权一致性。",
+      "published": "2026-12-26",
+      "score": 96,
+      "sources": [
+        {
+          "name": "官方仓库/Release",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.1"
+        }
+      ],
+      "topics": [
+        "memory",
+        "deployment",
+        "safety",
+        "personal"
+      ]
+    },
+    {
+      "title": "AgentAgora：文献证据驱动的持续科研观点演化",
+      "summary": "通过文献检索形成不同观点，多Agent讨论汇总研究方向，再据此更新观点和后续问题。18名参与者的两项组内研究显示，系统改善假设合理性与发散、收敛思考，并降低心智负担。",
+      "intro": "文献证据驱动的持续科研观点演化",
+      "detail": "将观点形成、讨论及观点演化分为三个交互阶段，支持研究人员追踪观点如何产生与变化。",
+      "findings": "评价采用真实用户研究而不是只使用自动评分。",
+      "why_it_matters": "研究科研Agent如何保持独立探索并在证据变化时调整假设。",
+      "published": "2026-12-23",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39896"
+        }
+      ],
+      "topics": [
+        "science",
+        "framework",
+        "self-evolution",
+        "work"
+      ]
+    },
+    {
+      "title": "IFRAgent / MobileIAR：从示范学习隐式个人意图",
+      "summary": "从用户手机示范中分别提取任务操作流程与个人习惯，构建查询级SOP库及用户级偏好库。通过检索和查询重写将含糊指令转为个性化执行计划。原始论文发表于2025年，本期为修订版补读。",
+      "intro": "从示范学习隐式个人意图",
+      "detail": "MobileIAR提供与人类意图对齐的行动和参考行动，以区分显式流程与隐式偏好。",
+      "findings": "个性化GUI操作不仅需要完成目标，也需要符合个人习惯。",
+      "why_it_matters": "从真实演示生成多种潜在意图并验证偏好对齐。",
+      "published": "2025-08-12",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2508.08645"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "benchmark",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "百度小搭：企业级主动服务助理",
+      "summary": "12月23日发布企业级主动服务助理小搭，采用图谱记忆和持续感知业务上下文变化。系统围绕目标主动跟进，并在PC客户端开放内测申请。联合版可将常用任务固化为工具及企业应用。",
+      "intro": "企业级主动服务助理",
+      "detail": "将企业上下文与长程目标结合，通过业务事件触发服务。",
+      "findings": "本期作为近期产品补读。",
+      "why_it_matters": "研究主动触发的收益、打扰成本及长期业务状态管理。",
+      "published": "2026-12-23",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://www.iheima.com/article-405817.html"
+        }
+      ],
+      "topics": [
+        "product",
+        "memory",
+        "work",
+        "personal"
+      ]
+    }
+  ]
+}
