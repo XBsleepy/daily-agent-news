@@ -3,6 +3,26 @@
   "field": "field-5",
   "items": [
     {
+      "title": "OpenAI：完整BSD猜想证明稿进入独立形式化验证",
+      "summary": "12月25日研究稿件声称证明数域上阿贝尔簇的完整BSD猜想，12月27日MIT数学家Andrew Sutherland公布独立验证文件。截至27日16:08 UTC，11项挑战均已导出，88项检查中45项通过，其余仍在进行。完整数学命题的审查尚未结束。",
+      "intro": "完整BSD猜想的新证明稿及独立验证",
+      "detail": "Lean证明依赖被导出为独立文件，验证机器可不重新构建全部模块。此前弱BSD的48项检查已经通过。",
+      "findings": "本次针对完整BSD命题，独立验证进行中。",
+      "why_it_matters": "研究AI数学发现的独立验证、形式化与命题忠实度。",
+      "published": "2026-12-27",
+      "score": 100,
+      "sources": [
+        {
+          "name": "MIT独立验证进度",
+          "url": "https://math.mit.edu/~drew/full-bsd/"
+        }
+      ],
+      "topics": [
+        "science",
+        "evaluation"
+      ]
+    },
+    {
       "title": "BenchSage：从已有Benchmark学习可执行环境构造",
       "summary": "从15领域1,167篇论文与代码仓库提取269项可复用构造Skill，四角色协作生成任务、环境与Verifier。30个Benchmark和14种求解模型的实验中，区分度、分半信度与评审有效性超过所列基线。12月24日论文补读。",
       "intro": "从已有Benchmark学习可执行环境构造",

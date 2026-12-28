@@ -260,6 +260,27 @@
       ]
     },
     {
+      "title": "韩国Personal Agent市场：稳定性与实际服务接入",
+      "summary": "韩联社12月27日报道Naver Bird上线一周进入应用商店生产力榜前列，Pickle获得新投资，另一款手机操作助手Click上线一周后暂停服务。市场竞争不只依赖模型能力，也取决于稳定运行、服务接入与实际履约。",
+      "intro": "韩国个人助手产品竞争与服务稳定性",
+      "detail": "产品侧需共同评价服务覆盖、用户确认成本、完成率与运行稳定性。",
+      "findings": "行业报道反映部署差异，并非统一环境下的模型评测。",
+      "why_it_matters": "为真实Life Agent评价提供服务可用性和持续运行指标。",
+      "published": "2026-12-27",
+      "score": 93,
+      "sources": [
+        {
+          "name": "韩联社报道",
+          "url": "https://www.yna.co.kr/view/AKR20261225052500017?section=industry%2Fall"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "deployment"
+      ]
+    },
+    {
       "title": "Kimi Code CLI 2.11.1：Prompt增量优化",
       "summary": "12月27日正式更新2.11.1，官方变更记录仅列出Prompt优化。未公布新增能力或评测结果。作为轻量版本增量记录。",
       "intro": "Prompt增量优化",
