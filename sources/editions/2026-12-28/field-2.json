@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-28",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "QuickGameBench：实时Harness显著改变Agent能力",
+      "summary": "20个不暂停的浏览器小游戏测试实时观察、推理和动作。Skydive实时视频系统得分0.605，同模型轮次式Codex为0.018，人类均分0.793。在线GRPO提升训练游戏表现，却没有迁移至留出游戏。",
+      "intro": "实时Harness显著改变Agent能力",
+      "detail": "所有参与者使用相同界面与操作；环境时间在模型推理期间继续。",
+      "findings": "实时操作还受动作延迟、持续按键、错误恢复与动态目标预判制约。",
+      "why_it_matters": "将虚拟时钟和动作时序纳入实时Agent训练与评测。",
+      "published": "2026-12-23",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.40075"
+        }
+      ],
+      "topics": [
+        "benchmark",
+        "environments",
+        "evaluation",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "Reific：真实时间序列驱动的RL环境创业项目",
+      "summary": "YC F26项目将真实去身份化记录按时钟流式交给Agent，涵盖个人助手、工业与科研计算。公司报告训练开放模型后未见任务完整解决率从25.6%升至39.5%。本期为新发现项目，而非今日成立。",
+      "intro": "真实时间序列驱动的RL环境创业项目",
+      "detail": "以真实事件和后续观测验证行动结果，而非生成静态问答。",
+      "findings": "公司披露相对增益54%，未报告通用评测退化。",
+      "why_it_matters": "为时间敏感的RL环境、动态证据及未来状态验证提供产业参考。",
+      "published": "2026-12-27",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://www.ycombinator.com/companies/reific"
+        }
+      ],
+      "topics": [
+        "environments",
+        "training",
+        "product"
+      ]
+    },
+    {
+      "title": "Kakao：商家标准接口与GUI执行成本对照",
+      "summary": "12月27日行业报道引用Kakao估计：浏览器完成订单的模型调用成本约800–900韩元，直接标准化连接约5韩元，相差160–180倍。12月16日发布的KBC基于UCP及本地扩展，首批14家合作企业覆盖20余品牌渠道。该数字是厂商估算，并非全链路成本。",
+      "intro": "商家标准接口与GUI执行成本对照",
+      "detail": "商家以接口提供真实价格、库存及订单结果；用户确认并授权支付。",
+      "findings": "对高频低客单价任务，工具接口设计直接影响商业可行性。",
+      "why_it_matters": "研究GUI/API/MCP混合路由、服务可用性与端到端任务成本。",
+      "published": "2026-12-27",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://www.kentertechhub.com/agent-commerce-korea-en/"
+        }
+      ],
+      "topics": [
+        "tool-use",
+        "deployment",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "CLI-First：接口知识比协议选择更重要",
+      "summary": "在704次实验中控制接口协议、工具知识与操作组合能力。依靠帮助命令学习CLI的Agent在依赖链任务上成本为精简MCP接口的1.6–2倍；提供紧凑命令表后，强模型的组合CLI与MCP成本相近。重复操作任务中组合CLI便宜36%–39%。",
+      "intro": "接口知识比协议选择更重要",
+      "detail": "研究CLI与MCP的公平对比，控制可用命令、参数说明及组合操作方式。",
+      "findings": "后续1,440次运行发现不同模型需要不同接口提示。",
+      "why_it_matters": "工具路由不能仅看协议，需要对模型知识和任务结构进行校准。",
+      "published": "2026-10-11",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.25155"
+        }
+      ],
+      "topics": [
+        "tool-use",
+        "evaluation",
+        "coding"
+      ]
+    },
+    {
+      "title": "Hermes Agent Canary：设备用途记忆与结构化压缩",
+      "summary": "12月27日两个新Canary完善机器上下文、压缩边界、并发控制及历史会话恢复。子Agent权限绑定到所属会话，并改进批量摘要读取。此次合并两个版本的增量，不重复26日预发布版。",
+      "intro": "设备用途记忆与结构化压缩",
+      "detail": "将机器用途、上下文分类及压缩控制从普通对话摘要中拆分。",
+      "findings": "新版属于工程预发布，未公布长期记忆Benchmark增益。",
+      "why_it_matters": "研究设备感知任务路由、权限一致性与类型化记忆压缩。",
+      "published": "2026-12-27",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261227T064431Z-v1.1.1"
+        }
+      ],
+      "topics": [
+        "memory",
+        "deployment",
+        "personal",
+        "safety"
+      ]
+    },
+    {
+      "title": "Happy Agent：按需加载工具降低空会话Token",
+      "summary": "12月27日正式版使模型从少量工具开始，必要时搜索加载其他工具，而非每轮附带全部定义。官方River AI测试空会话输入由约50K降至9.5K Token。支持多种Claude模型与OpenAI兼容端点。",
+      "intro": "按需加载工具降低空会话Token",
+      "detail": "将工具发现与调用分离，减少大量MCP工具描述占用上下文。",
+      "findings": "特定端点测试节省约81%输入Token。",
+      "why_it_matters": "适合大规模工具生态中的动态工具检索及上下文预算研究。",
+      "published": "2026-12-27",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://github.com/slopus/happy-agent/releases/tag/v2026.12.6"
+        }
+      ],
+      "topics": [
+        "tool-use",
+        "deployment",
+        "framework"
+      ]
+    },
+    {
+      "title": "Kakao Hearts：社交应用原生个人助手",
+      "summary": "官方确认12月29日启动封闭测试，用户可在KakaoTalk内通过手势启动助手并用文字或语音交互。首批能力包括发送和搜索消息、转账及日程简报。当前为即将开始的测试而非已全面开放。",
+      "intro": "社交应用原生个人助手",
+      "detail": "助手直接嵌入通信环境，支持手机端既有账号与服务能力。",
+      "findings": "按场景逐步开放功能。",
+      "why_it_matters": "研究社交上下文、主动帮助和用户确认之间的关系。",
+      "published": "2026-12-27",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始发布/报道",
+          "url": "https://hearts.kakao.com/"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "deployment"
+      ]
+    },
+    {
+      "title": "Conversational Agency：主动交互不等于用户自主性",
+      "summary": "基于长期真实儿童与机器人对话研究，分析助手行为如何改变参与角色、轮次衔接及用户贡献是否获得回应。论文提出支持儿童表达自主性的设计原则。12月24日论文补读。",
+      "intro": "主动交互不等于用户自主性",
+      "detail": "从交互双方的参与关系评价对话，而不仅是单轮正确率或流畅度。",
+      "findings": "更快、更主动的回复并不必然支持用户表达。",
+      "why_it_matters": "为Personal Agent主动时机与用户自主性评价提供思路。",
+      "published": "2026-12-24",
+      "score": 93,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.40137"
+        }
+      ],
+      "topics": [
+        "personal",
+        "evaluation"
+      ]
+    }
+  ]
+}
