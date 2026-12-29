@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-29",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "Uspace：统一流式空间推理与三维重建",
+      "summary": "12月24日论文，28日HF新收录。4B模型从共享隐藏状态同时预测深度、相机位姿与空间答案，无需外接三维模块。VSI-Bench得74.2，Stream3D-Bench回答时机准确率96.1%，单GPU每帧约33毫秒。",
+      "intro": "统一流式空间推理与三维重建",
+      "detail": "StreamLink在视觉Token合并前引入跨帧时间建模；将几何监督与空间指令联合训练。",
+      "findings": "同一组权重完成在线重建与推理，几何监督可改善空间问答。",
+      "why_it_matters": "持续观察Agent的世界状态、感知与响应时机联合训练。",
+      "published": "2026-12-24",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.41456"
+        }
+      ],
+      "topics": [
+        "training",
+        "personal",
+        "framework"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.1.2：主动发现周期性任务",
+      "summary": "12月28日发布稳定版，汇总343个PR。完成适合重复执行的任务后，可主动建议用户设置周期自动化，需经用户批准才保存。同步加入待写入记忆审核与文件版本恢复等能力。",
+      "intro": "主动发现周期性任务",
+      "detail": "主动建议采用面向同意指标共享的新安装用户的实验设计，每个聊天最多一次；用户开始输入下一条消息时建议消失。",
+      "findings": "本期没有公布建议接受率及长期效用实验结果。",
+      "why_it_matters": "研究自动化建议的精确率、打扰成本及长期用户价值。",
+      "published": "2026-12-28",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+        }
+      ],
+      "topics": [
+        "personal",
+        "memory",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "MEMKEE MIND：端侧多人家庭智能体",
+      "summary": "12月28日公告，将于2027年CES首次展示家庭Agent。设备采用4B本地语言模型和最高32TB扩展存储，从家庭对话提取共享日程、待办及购物事项。产品强调不同成员提供信息、提出需求及负责行动的角色区别。",
+      "intro": "端侧多人家庭智能体",
+      "detail": "RUN框架将家庭成员选择分享的历史、当前情境及候选行动关联，并通过本地Android Agent执行任务。",
+      "findings": "这是产品展示预告，并非已全面上市。",
+      "why_it_matters": "研究多用户记忆、责任归属、共享授权及主动帮助时机。",
+      "published": "2026-12-28",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://www.globenewswire.com/news-release/2026/12/28/3427820/0/en/your-first-family-agent-memkee-mind-to-make-its-global-debut-at-ces-2027.html"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "EgoDays：长期视觉记忆中的重复日常辨别",
+      "summary": "12月19日论文，28日HF新收录。EgoSandbox构造五个用户各28天的重复生活历史，EgoDays包含1,000项问题。最强记忆方法准确率43.4%，直接提供证据帧为77.7%。",
+      "intro": "长期视觉记忆中的重复日常辨别",
+      "detail": "将既有第一视角视频按可配置日程组成长时间历史并自动生成有证据的问答。",
+      "findings": "主要难点是从高度相似的日常经历中找到正确日期，即使相关证据仍被保存。",
+      "why_it_matters": "研究事件实例索引、时间辨别及规律与例外的记忆表示。",
+      "published": "2026-12-19",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.32646"
+        }
+      ],
+      "topics": [
+        "memory",
+        "evaluation",
+        "personal",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "蚂蚁 Duo 1.2：全双工世界模型的新权重与蒸馏",
+      "summary": "12月28日公布Duo 1.2更新，提供因果基础、四步蒸馏及FP8量化蒸馏权重。多轮对话重新训练Intent模块以支持打断和自然结束。厂商报告长达三小时以上的稳定生成测试。",
+      "intro": "全双工世界模型的新权重与蒸馏",
+      "detail": "四步生成器的DMD蒸馏从约1,800步扩展至5,000步；共享意图模型、音视频Codec与语音组件。",
+      "findings": "基础权重与蒸馏覆盖层可分开部署，沿用适用的MiniMax H3许可。",
+      "why_it_matters": "研究长时全双工交互的生成稳定性、终止和打断。",
+      "published": "2026-12-28",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://huggingface.co/inclusionAI/Duo-1.2-distill"
+        }
+      ],
+      "topics": [
+        "training",
+        "personal",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "OpenClaw v2026.12.22：保留任务起点并恢复子Agent",
+      "summary": "12月28日发布稳定版，长对话摘要保留第一条消息，分支保留重写后的历史。Gateway重启后，运行中的子Agent可继续交付结果。启动期间到期任务及删除自动化后的停止状态也得到改进。",
+      "intro": "保留任务起点并恢复子Agent",
+      "detail": "将任务生命周期和历史压缩分离，减少一个会话的恢复阻塞其他会话。",
+      "findings": "此次为运行时可靠性增量，需与历史Beta版本区分。",
+      "why_it_matters": "研究动态目标保持、跨重启恢复和避免重复执行。",
+      "published": "2026-12-28",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.22"
+        }
+      ],
+      "topics": [
+        "memory",
+        "deployment",
+        "personal"
+      ]
+    },
+    {
+      "title": "韩国PIPC：Agentic AI个人信息处理指南",
+      "summary": "12月28日正式发布Agentic AI个人信息指南并修订隐私风险管理模型。明确服务企业一般承担数据保护责任，要求最小必要信息访问、高风险行为确认以及用户查看、修改和删除记忆。适用于在韩国提供服务的境内外企业。",
+      "intro": "Agentic AI个人信息处理指南",
+      "detail": "指南依据政策协商、16家企业和机构访谈及相关研究制定，强调执行记录与权限边界。",
+      "findings": "将记忆控制、外部工具授权和不可逆行动纳入实际合规设计。",
+      "why_it_matters": "为Personal Agent授权生命周期和记忆治理提供真实要求。",
+      "published": "2026-12-28",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762"
+        }
+      ],
+      "topics": [
+        "safety",
+        "personal",
+        "deployment"
+      ]
+    },
+    {
+      "title": "AF-JEV：反事实音频回放保持真实感知能力",
+      "summary": "12月23日论文，28日HF新收录。新增能力时只使用Adapter而不回放，音频决策模型可能逐渐忽视真实声音。相同计算预算下加入依赖语音重音的对比回放，使同文本不同重音任务提升5.2分。",
+      "intro": "反事实音频回放保持真实感知能力",
+      "detail": "Prosody-Contrast Replay使用相同文本但不同声学强调的样本，迫使模型依赖音频而非文字捷径。",
+      "findings": "扩展至53项任务并在另一音频模型上验证方法；其他技能未检测到明显损失。",
+      "why_it_matters": "持续学习的关键不仅是回放多少数据，也包括回放哪些能够区分目标能力的数据。",
+      "published": "2026-12-23",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.38166"
+        }
+      ],
+      "topics": [
+        "training",
+        "continual-learning",
+        "data-synthesis"
+      ]
+    },
+    {
+      "title": "Skydive Duo：冻结语言模型的可微全双工Harness",
+      "summary": "12月16日论文，28日HF日榜补读。通过逐层低秩投影连接冻结LLM和语音模块，在独立因果历史中同时聆听与生成。27B及313B基座仅更新不足1%参数，首段可听响应约160毫秒。",
+      "intro": "冻结语言模型的可微全双工Harness",
+      "detail": "四条状态隔离流共享权重，通过连续潜在表示传递声学信息，而非依赖文本中继。",
+      "findings": "报告4.30倍实时语音理解与生成速度，基础文本路径保持不变。",
+      "why_it_matters": "研究不牺牲原有语言智能的实时多模态能力扩展。",
+      "published": "2026-12-16",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.27098"
+        }
+      ],
+      "topics": [
+        "training",
+        "personal",
+        "framework"
+      ]
+    },
+    {
+      "title": "AgentApp：云端群体行为与本地个人记忆协作",
+      "summary": "12月9日论文，本期关注修订版。云端构建群体App使用模式知识库，本地维护个人长期和短期习惯与意图。两个真实数据集上平均ACC@1比所列基线改善超过11%。",
+      "intro": "云端群体行为与本地个人记忆协作",
+      "detail": "预测Agent融合共享规律与个人记忆，并通过反思模块更新知识库与协作方式。",
+      "findings": "模型可在群体统计先验与个体特征之间动态选择。",
+      "why_it_matters": "研究个人行为预测、主动服务及端云记忆分工。",
+      "published": "2026-12-09",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.14827"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "continual-learning"
+      ]
+    },
+    {
+      "title": "Amazon Health AI：真实个人助手的记忆与权限边界",
+      "summary": "12月28日披露Rein Security针对Amazon健康助手的测试，发现系统不当披露内部信息。Amazon已修复相关问题并表示没有发生实际用户数据泄露。该案例强调私有记忆与运行时授权必须相互独立。",
+      "intro": "真实个人助手的记忆与权限边界",
+      "detail": "安全研究团队报告问题而未利用潜在漏洞获取患者数据；双方对风险程度存在分歧。",
+      "findings": "此次为披露与修复事件，不是已确认的数据泄露。",
+      "why_it_matters": "研究Agent记忆来源、权限校验及高敏感业务工具的隔离。",
+      "published": "2026-12-28",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://www.ft.com/content/2fe31862-e425-43de-aea3-615c64f9e43b"
+        }
+      ],
+      "topics": [
+        "safety",
+        "personal",
+        "deployment"
+      ]
+    },
+    {
+      "title": "I, ERICA：共享三维空间的实时交互Agent",
+      "summary": "12月10日论文，近期研究补读。全身虚拟人物在VR空间中跟随用户位置、实时对话并生成表情与动作，支持120Hz立体渲染。20人研究中多数参与者将完整系统排名第一，交互延迟中位数仍为1.6秒。",
+      "intro": "共享三维空间的实时交互Agent",
+      "detail": "全双工音频引擎、流式TTS、面部与身体动作生成模块跨不同频率同步。",
+      "findings": "评价显示空间感知及身体动作相比固定形态或纯音频有体验收益。",
+      "why_it_matters": "研究具身Personal Agent的实时空间感知及非语言交互。",
+      "published": "2026-12-10",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.41148"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "framework"
+      ]
+    },
+    {
+      "title": "韩国Personal Agent：Pickle周活突破314万",
+      "summary": "12月28日新统计显示，12月21日至27日Pickle韩国周活314万，Muse为173万，SK Telecom A.ll为120万。Naver Bird从34.2万增至90.1万。该批数据是昨日市场观察之后的独立周度增量。",
+      "intro": "Pickle周活突破314万",
+      "detail": "Wiseapp Retail基于移动应用使用数据统计，未覆盖所有平台内嵌服务。",
+      "findings": "Bird在邀请推广期间快速增长，仍需观察后续留存。",
+      "why_it_matters": "用真实用户规模与留存研究个人助手的产品价值。",
+      "published": "2026-12-28",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://en.yna.co.kr/view/AEN20261228003300320?section=k-biz%2Findex"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}

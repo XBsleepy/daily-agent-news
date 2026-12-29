@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-29",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "腾讯 Hypa：Coding Agent 自动构建具身训练环境",
+      "summary": "12月27日技术报告、28日公开传播。复用Codex与Claude Code Harness，以五个机器人接口完成观察及操作，AutoRoboTask自动合成环境、轨迹和评分器。Hy4-Hypa双臂仿真成功率由34.0%升至64.7%，单场景Token减少约66%。",
+      "intro": "Coding Agent 自动构建具身训练环境",
+      "detail": "利用Taxonomy Synth组合资产、物体与动作，以Any2Sim将演示重建为可交互环境；训练混合30万条通用Agent轨迹与10万条机器人轨迹。",
+      "findings": "未见移动单臂厨房仿真任务由23%升至46%；真实机器人验证和大规模RL属于后续方向。",
+      "why_it_matters": "研究可执行环境的构造质量、训练收益与跨本体迁移。",
+      "published": "2026-12-27",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://hy.tencent.com/research/hypa?langVersion=zh"
+        }
+      ],
+      "topics": [
+        "environments",
+        "training",
+        "data-synthesis",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "sci-llm-jp：科研模型的专业继续预训练与后训练配方",
+      "summary": "12月28日日本国立信息学研究所发布8B科研模型。专项报告列出150B Token继续预训练、43.6B推理SFT、10B Agent/Coding SFT及10万项RL问题。SciBench v1.1平均65.8，超过前代8B的54.5。",
+      "intro": "科研模型的专业继续预训练与后训练配方",
+      "detail": "继续预训练混合80%学术语料、10%通用语料回放和10% Mid-training回放；第二阶段SFT混合新工具轨迹和先前数据。",
+      "findings": "RL采用科学、数学各40%，代码、逻辑各10%的问题组合，分32K、64K两阶段训练；Qwen3.5-9B在同报告中仍领先。",
+      "why_it_matters": "专业知识与工具能力的分阶段训练及旧能力保留。",
+      "published": "2026-12-28",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://llmc.nii.ac.jp/en/llm-jp/blog/sci-llm-jp-4-8b-thinking/"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "science"
+      ]
+    },
+    {
+      "title": "Obs2Act：可执行感知工具与经验共同进化",
+      "summary": "12月24日论文，28日HF新收录。冻结模型，将策略经验保存在文本记忆中，同时从结构化执行反馈修订可验证的感知工具。三项真机任务三轮演化后，成功率提高40个百分点，每成功试验的摊销Token比文本记忆基线减少44.3%。",
+      "intro": "可执行感知工具与经验共同进化",
+      "detail": "共享Blackboard记录子任务目标、关键观察、决策、动作与验证结果；回顾阶段区分规划不足和局部感知工具问题。",
+      "findings": "专项报告给出的真机成功率为53.3%至93.3%；无需更新模型权重。",
+      "why_it_matters": "对失败进行分层归因，选择修订技能、工具或经验，而不是统一生成文本反思。",
+      "published": "2026-12-24",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.40783"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "memory",
+        "skills",
+        "tool-use",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "NumericBridge：跨GPU/NPU的真实数值修复闭环",
+      "summary": "12月24日论文，28日HF新收录。Agent自主搭建对照环境、定位推理与训练数值差异、实现修复并执行验证。社区累计1,109个案例、677个问题和279项验证通过的修复。",
+      "intro": "跨GPU/NPU的真实数值修复闭环",
+      "detail": "统一处理推理、SFT及RL跨硬件差异，把修复记录和测试反馈存入社区以供后续Agent复用。",
+      "findings": "向21个上游项目提交45个PR或MR，其中3个已合并。",
+      "why_it_matters": "构建具有实际执行反馈和可复用经验的AI基础设施研发环境。",
+      "published": "2026-12-24",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.41334"
+        }
+      ],
+      "topics": [
+        "science",
+        "coding",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "SteerGen：从拒绝错误动作到提供可执行纠正",
+      "summary": "12月23日论文，28日HF新收录。通过WO-TDL描述多轮工具动作的时间与数据约束，判断某个动作是否仍允许合规地完成任务。拒绝动作时给出替代参数或必要前置操作，任务完成率最高超过最强基线18.4个百分点。",
+      "intro": "从拒绝错误动作到提供可执行纠正",
+      "detail": "预计算策略检查以减少运行时开销，利用形式化逻辑判断剩余任务可达性。",
+      "findings": "在τ²-bench及MANTRA中评估，监控器不仅给出错误标志，还提供具体恢复路径。",
+      "why_it_matters": "把可执行恢复路径作为中间状态监督，研究动态约束下的过程奖励。",
+      "published": "2026-12-23",
+      "score": 98,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.39241"
+        }
+      ],
+      "topics": [
+        "tool-use",
+        "evaluation",
+        "safety",
+        "framework"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.1.2：主动发现周期性任务",
+      "summary": "12月28日发布稳定版，汇总343个PR。完成适合重复执行的任务后，可主动建议用户设置周期自动化，需经用户批准才保存。同步加入待写入记忆审核与文件版本恢复等能力。",
+      "intro": "主动发现周期性任务",
+      "detail": "主动建议采用面向同意指标共享的新安装用户的实验设计，每个聊天最多一次；用户开始输入下一条消息时建议消失。",
+      "findings": "本期没有公布建议接受率及长期效用实验结果。",
+      "why_it_matters": "研究自动化建议的精确率、打扰成本及长期用户价值。",
+      "published": "2026-12-28",
+      "score": 97,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+        }
+      ],
+      "topics": [
+        "personal",
+        "memory",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "Agnost AI：真实生产失败驱动的商业化改进闭环",
+      "summary": "本轮新发现创业项目。通过OpenTelemetry采集Agent生产轨迹，将重复失败自动转换为评测用例，提出修改并与基线比较。改进以PR交由人工审核，合并后继续监测真实流量。",
+      "intro": "真实生产失败驱动的商业化改进闭环",
+      "detail": "从生产失败模式聚类生成回归测试，在CI中检验候选修改；系统外围闭环不等于模型实时自行更新权重。",
+      "findings": "公司已公开产品方法说明，未披露统一的独立性能结果。",
+      "why_it_matters": "直接对应Failure-driven Agent Data Factory在企业场景的商业化。",
+      "published": "2026-12-29",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://agnost.ai/self-improving-ai-agents/"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "evaluation",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "HOI-World：视频与4D几何联合生成交互轨迹",
+      "summary": "12月24日论文，28日HF新收录。通过在视频扩散模型中加入点云潜在分支，联合预测未来RGB视频与对应的三维几何。实验改善手物接触一致性并减少几何穿插，不同指令可生成不同未来。",
+      "intro": "视频与4D几何联合生成交互轨迹",
+      "detail": "点云同时编码当前坐标、首帧坐标及手或物体身份；后处理恢复物体刚体运动和MANO手参数。",
+      "findings": "时间对应关系内置于4D表示，而非事后独立匹配。",
+      "why_it_matters": "研究视觉合成与可验证物理状态之间的一致性。",
+      "published": "2026-12-24",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://arxiv.org/abs/2612.40471"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "environments",
+        "framework"
+      ]
+    },
+    {
+      "title": "Commontraces：开放真实Agent执行轨迹数据",
+      "summary": "本期补充开放数据项目。项目当前索引列出13,605条轨迹、10.9GB文本，以CC0提供。索引包含模型、Agent、步数及反馈，可用于研究真实执行失败和数据质量。",
+      "intro": "开放真实Agent执行轨迹数据",
+      "detail": "公开JSONL轨迹及动态索引，允许发布者撤回记录；本地副本应同步删除已撤回条目。",
+      "findings": "数据规模会变化，公开许可不替代敏感信息筛查。",
+      "why_it_matters": "研究生产轨迹清洗、失败归因与真实交互数据的训练价值。",
+      "published": "2026-12-29",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始发布 / 论文",
+          "url": "https://commontraces.org/download-data"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "evaluation",
+        "coding"
+      ]
+    }
+  ]
+}
