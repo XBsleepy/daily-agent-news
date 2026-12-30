@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-30",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "Chronicle：真实状态分叉解决全失败轨迹的训练信号",
+      "summary": "12月25日论文、29日公开批次。复用15个既有Benchmark，通过动态用户模拟器、条件节点图和首次错误前快照进行局部纠正与Student续跑。单任务完整成功率从42.6%升至54.7%。",
+      "intro": "真实状态分叉解决全失败轨迹的训练信号",
+      "detail": "WavAgentBench包含1,007个沙箱实例，其中749个中间快照、258项端到端任务。节点级奖励与反事实分支结合，能在完整轨迹全部失败时利用局部差异；Teacher只纠正关键动作，后续由Student执行。",
+      "findings": "移除分叉时单任务成功率45.4%；仅终局GRPO为39.9%。多任务成功率仍为12.1%，与SFT相同。",
+      "why_it_matters": "研究多个候选错误节点的配对续跑、因果信用分配和单位训练成本收益。",
+      "published": "2026-12-25",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41890"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Trace2World v3：从真实轨迹重建可执行世界",
+      "summary": "12月25日v3、29日公开批次。将1,570条真实轨迹归并为50个共享App环境，先重建行为规则再编译实现，以独立源轨迹重放检查语义。200个真实工作流复现率91.1%，任务局部基线为59.8%。",
+      "intro": "从真实轨迹重建可执行世界",
+      "detail": "独立重放定位实现偏差，修复仅限有来源证据支持的行为；在已验证世界上进行学习者自适应任务扩展。",
+      "findings": "源轨迹验证保留94.0%的模拟训练收益，自验证仅54.7%；100个真机任务提高16.3分。",
+      "why_it_matters": "把真实环境语义还原与代码生成分离，避免训练在错误Mock规则上。",
+      "published": "2026-12-25",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2610.30792v3"
+        }
+      ],
+      "topics": [
+        "environments",
+        "data-synthesis",
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Dualverse AI：自主科研发现局部学习算法",
+      "summary": "12月24日论文、本期新公开补读。科研Agent参与发现Adaptive Noise Control，以局部方差调节稳定无反向传播的Weight Maximization。八层网络在五项Atari游戏上达到反向传播回报的97.4%。",
+      "intro": "自主科研发现局部学习算法",
+      "detail": "将随机二值神经元视为局部强化学习Agent，使用输出方差调节阻止深层噪声累积；人类研究者验证和扩展发现。",
+      "findings": "MinAtar达到反向传播回报的100.8%，三个监督任务达到99.4%；这些是特定小规模网络实验。",
+      "why_it_matters": "直接研究AI发现学习机制的能力，并用独立架构、任务和规模验证泛化。",
+      "published": "2026-12-24",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41475"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "science"
+      ]
+    },
+    {
+      "title": "LiveTrainBench：真实模型训练的反事实信用分配",
+      "summary": "12月28日论文。八类训练工作负载允许Agent根据匿名遥测在线调整训练策略，并从任意中间决策点确定性重放。6,780余条轨迹显示，关键收益多集中于中后期决策。",
+      "intro": "真实模型训练的反事实信用分配",
+      "detail": "固定单次计算预算，隔离留出数据，允许恢复训练状态进行反事实比较。",
+      "findings": "专项报告指出81.2%的正向因果贡献位于中后期；更多推理和更频繁干预并不总是有益。",
+      "why_it_matters": "为训练监督Agent提供真实可执行、可分叉的研究环境。",
+      "published": "2026-12-28",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.44999"
+        }
+      ],
+      "topics": [
+        "training",
+        "evaluation",
+        "self-evolution",
+        "science"
+      ]
+    },
+    {
+      "title": "CodeWM-RL：正确Verifier也可能奖励错误世界模型",
+      "summary": "12月28日论文。短随机交互日志的精确重放会偏爱忽略稀有关键事件的程序，作者以事件均衡奖励、独立奖励预测及规划效用选择修正。4B模型跨33个环境成功率从31.8%升至47.7%。",
+      "intro": "正确Verifier也可能奖励错误世界模型",
+      "detail": "分别优化状态转移与奖励函数；关键事件即使频率低也获得足够监督，最后依据规划效用筛选程序。",
+      "findings": "留出测试由36.3%升至44.2%；9B带推理版本测试64.0%，九项未见任务88.5%。",
+      "why_it_matters": "环境生成器需要真实因果机制覆盖和下游执行收益，而非仅重放准确。",
+      "published": "2026-12-28",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.44518"
+        }
+      ],
+      "topics": [
+        "environments",
+        "training",
+        "evaluation",
+        "data-synthesis"
+      ]
+    },
+    {
+      "title": "MemSP：从原始对话自博弈学习长期记忆",
+      "summary": "12月27日论文。一个模型分别充当Writer、Proposer、Solver，联合RL学习写入、出题和回答，不需要标注QA数据。专项报告中Qwen3-4B使用27段原始长期对话，成绩由29.98升至53.15。",
+      "intro": "从原始对话自博弈学习长期记忆",
+      "detail": "Writer在Token预算内更新记忆，Proposer阅读原始历史生成问题，Solver只能访问记忆；各角色以彼此表现获得奖励。",
+      "findings": "跨不同模型规模和家族改善记忆任务，并迁移到未见评测。",
+      "why_it_matters": "研究自生成问题分布是否真正覆盖真实用户的长期需求。",
+      "published": "2026-12-27",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.43997"
+        }
+      ],
+      "topics": [
+        "memory",
+        "training",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "MiniDots：极简Personal Agent Harness内嵌主动需求发现",
+      "summary": "12月26日论文。中心编排器协调Memory、Invoke、Skill、Working四个轻量角色，将主动咨询嵌入实时执行。相同基座对照下，AgentIF-OneDay隐含需求推断提高11.0分。",
+      "intro": "极简Personal Agent Harness内嵌主动需求发现",
+      "detail": "共享个人工作区统一知识、技能、执行状态；采用感知、执行、验证及保留闭环。",
+      "findings": "π-Bench主动性和完整性分别提高5.8及5.3分，VitaBench 2.0提高5.4分。",
+      "why_it_matters": "研究主动行为应该发生在执行中的哪些节点，而不是仅依赖定时触发。",
+      "published": "2026-12-26",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.42491"
+        }
+      ],
+      "topics": [
+        "memory",
+        "skills",
+        "personal",
+        "framework"
+      ]
+    },
+    {
+      "title": "C2A-Kernel-Bench：持续跨硬件算子优化评测",
+      "summary": "12月28日论文。115项真实CUDA/Triton到昇腾910B3迁移任务、10种模型，形成1,150项优化轨迹。领先Agent初次正确后继续优化，几何平均加速2.41–4.05倍。",
+      "intro": "持续跨硬件算子优化评测",
+      "detail": "固定时钟预算，以真实硬件执行正确性和性能评价完整迁移过程。",
+      "findings": "头部四个Agent初次通过仅用预算的中位10%–23%；相近通过率91%–97%仍对应明显性能差异。",
+      "why_it_matters": "把首次正确后的持续优化效率作为独立AI4AI能力。",
+      "published": "2026-12-28",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.44332"
+        }
+      ],
+      "topics": [
+        "science",
+        "coding",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "SERAM：从延迟反馈学习持续进化的监督器",
+      "summary": "12月28日论文。冻结LLM，异步更新可编辑行为图与轻量检测器，再通过留出反馈验证上线。StreamAD上相对冻结版本平均精度提高10.25%，平均检测延迟降低33%。",
+      "intro": "从延迟反馈学习持续进化的监督器",
+      "detail": "按行为节点归类误报与漏报，修订规则、增加节点并重训轻量组件；只将不确定步骤升级到LLM。",
+      "findings": "按流式标签批次评测，更新仅影响之后的预测；相对最强基线AP提高62%。",
+      "why_it_matters": "监督器本身可持续学习，但需隔离评价数据并限制在线推理开销。",
+      "published": "2026-12-28",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.44287"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "evaluation",
+        "safety",
+        "framework"
+      ]
+    },
+    {
+      "title": "LiveOPD：异步在策略蒸馏的关键是优势时效性",
+      "summary": "12月26日论文、29日HF收录。60组数学实验及64K多轮Agent训练显示，实时计算Student优势基线比重建Rollout KV Cache更重要。64K Agent异步蒸馏达到同步训练约6.06–6.31倍速度。",
+      "intro": "异步在策略蒸馏的关键是优势时效性",
+      "detail": "利用当前训练参数重新估计优势基线，保留旧KV Cache，减少长轨迹同步等待。",
+      "findings": "数学实验约2.19–2.25倍加速；旧优势基线可能导致振荡和长度截断。",
+      "why_it_matters": "训练基础设施应分别评价策略滞后、缓存滞后及监督时效性。",
+      "published": "2026-12-26",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.42984"
+        }
+      ],
+      "topics": [
+        "training",
+        "continual-learning",
+        "deployment"
+      ]
+    },
+    {
+      "title": "WeTrain：Agent原生训练控制面与异构执行解耦",
+      "summary": "12月28日论文。将Agent提议、策略审核与训练引擎执行分离，统一19种适配目标。AdamW仅回滚参数仍污染动量；全Worker在更新前一致否决才能保持完整优化器状态。",
+      "intro": "Agent原生训练控制面与异构执行解耦",
+      "detail": "适配器约定可观察状态和可干预动作，训练引擎保留优化器与Checkpoint控制。",
+      "findings": "两GPU实验统一广播决策将副本差异降为零；正确执行控制并不保证精度提升。",
+      "why_it_matters": "训练状态快照必须覆盖优化器、步数、随机性及分布式同步。",
+      "published": "2026-12-28",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45090"
+        }
+      ],
+      "topics": [
+        "training",
+        "deployment",
+        "safety",
+        "science"
+      ]
+    },
+    {
+      "title": "SpeedCUA：快执行器与强监督器交替强化学习",
+      "summary": "12月25日论文、29日HF收录。4B执行器操作GUI和代码，27B监督器负责规划、纠错及必要时接管。交替冻结和更新两者，并将成功与步骤效率联合奖励。",
+      "intro": "快执行器与强监督器交替强化学习",
+      "detail": "协作自博弈先更新Supervisor，再固定新Supervisor更新Executor，避免慢速阻塞式协调。",
+      "findings": "OSWorld系列取得同规模专用模型领先成绩，在实时网页和游戏任务表现改善。",
+      "why_it_matters": "研究监督器介入时机、响应延迟与协作训练的独立收益。",
+      "published": "2026-12-25",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41976"
+        }
+      ],
+      "topics": [
+        "training",
+        "self-evolution",
+        "tool-use",
+        "deployment"
+      ]
+    },
+    {
+      "title": "Dr. Scout：从失败搜索分叉获得无教师纠错数据",
+      "summary": "12月25日论文。直接从Wikipedia生成问题，失败后回到搜索历史并在隔离分支探索多个替代查询。四个共同基座平均超过Dr. Free 2.0个EM点。",
+      "intro": "从失败搜索分叉获得无教师纠错数据",
+      "detail": "仅从修订的搜索轮次起学习成功分支，正确和错误分支还用于训练推理时Verifier。",
+      "findings": "推理时Verifier跨六个基座再平均提升2.4点。",
+      "why_it_matters": "可推广至具有真实中间状态的失败分叉与局部学习。",
+      "published": "2026-12-25",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.42089"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "data-synthesis",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "AlphaBrain 2.0：具身快权重记忆与在线适应",
+      "summary": "12月28日论文、29日发布报道。SynapMem将交互历史压缩到固定容量快权重状态，单步记忆成本O(1)。专项报告显示部分可观测任务成功率为无记忆方案的2.43倍。",
+      "intro": "具身快权重记忆与在线适应",
+      "detail": "统一多来源机器人轨迹，动作专家接受外部Harness提供的空间和视觉目标；同时监测不确定性。",
+      "findings": "RoboTwin 2.0平均成功率93.2%，AlphaBot 2真机77.5%；完整代码与权重开放状态待确认。",
+      "why_it_matters": "区分任务内快权重更新与真正跨任务、跨本体的持久技能学习。",
+      "published": "2026-12-28",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45040"
+        }
+      ],
+      "topics": [
+        "memory",
+        "continual-learning",
+        "training"
+      ]
+    },
+    {
+      "title": "BGI Labs / Omega：神经符号持续学习创业观察",
+      "summary": "12月29日新专访。BGI Labs尝试结合OpenCog Hyperon、长期目标与持续记忆，让Omega Agent修改自身部分软件。早期实验亦出现自修改后无法正常运行的情况。",
+      "intro": "神经符号持续学习创业观察",
+      "detail": "区别于纯Transformer后训练，利用显式逻辑和神经网络构建长期自主系统。",
+      "findings": "此次为媒体新披露，不是Omega Hive首次发布，也未给出独立跨代能力增长评测。",
+      "why_it_matters": "跟踪异构架构RSI的实证能力与可复现成本。",
+      "published": "2026-12-29",
+      "score": 93,
+      "sources": [
+        {
+          "name": "发布 / 报道",
+          "url": "https://www.marketwatch.com/story/the-race-to-build-self-improving-ai-has-an-unconventional-contender-85829861"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "continual-learning",
+        "product"
+      ]
+    }
+  ]
+}

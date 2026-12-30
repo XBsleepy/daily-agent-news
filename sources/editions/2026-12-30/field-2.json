@@ -1,0 +1,420 @@
+{
+  "date": "2026-12-30",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "Chronicle：真实状态分叉解决全失败轨迹的训练信号",
+      "summary": "12月25日论文、29日公开批次。复用15个既有Benchmark，通过动态用户模拟器、条件节点图和首次错误前快照进行局部纠正与Student续跑。单任务完整成功率从42.6%升至54.7%。",
+      "intro": "真实状态分叉解决全失败轨迹的训练信号",
+      "detail": "WavAgentBench包含1,007个沙箱实例，其中749个中间快照、258项端到端任务。节点级奖励与反事实分支结合，能在完整轨迹全部失败时利用局部差异；Teacher只纠正关键动作，后续由Student执行。",
+      "findings": "移除分叉时单任务成功率45.4%；仅终局GRPO为39.9%。多任务成功率仍为12.1%，与SFT相同。",
+      "why_it_matters": "研究多个候选错误节点的配对续跑、因果信用分配和单位训练成本收益。",
+      "published": "2026-12-25",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41890"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Trace2World v3：从真实轨迹重建可执行世界",
+      "summary": "12月25日v3、29日公开批次。将1,570条真实轨迹归并为50个共享App环境，先重建行为规则再编译实现，以独立源轨迹重放检查语义。200个真实工作流复现率91.1%，任务局部基线为59.8%。",
+      "intro": "从真实轨迹重建可执行世界",
+      "detail": "独立重放定位实现偏差，修复仅限有来源证据支持的行为；在已验证世界上进行学习者自适应任务扩展。",
+      "findings": "源轨迹验证保留94.0%的模拟训练收益，自验证仅54.7%；100个真机任务提高16.3分。",
+      "why_it_matters": "把真实环境语义还原与代码生成分离，避免训练在错误Mock规则上。",
+      "published": "2026-12-25",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2610.30792v3"
+        }
+      ],
+      "topics": [
+        "environments",
+        "data-synthesis",
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "MemSP：从原始对话自博弈学习长期记忆",
+      "summary": "12月27日论文。一个模型分别充当Writer、Proposer、Solver，联合RL学习写入、出题和回答，不需要标注QA数据。专项报告中Qwen3-4B使用27段原始长期对话，成绩由29.98升至53.15。",
+      "intro": "从原始对话自博弈学习长期记忆",
+      "detail": "Writer在Token预算内更新记忆，Proposer阅读原始历史生成问题，Solver只能访问记忆；各角色以彼此表现获得奖励。",
+      "findings": "跨不同模型规模和家族改善记忆任务，并迁移到未见评测。",
+      "why_it_matters": "研究自生成问题分布是否真正覆盖真实用户的长期需求。",
+      "published": "2026-12-27",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.43997"
+        }
+      ],
+      "topics": [
+        "memory",
+        "training",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "MiniDots：极简Personal Agent Harness内嵌主动需求发现",
+      "summary": "12月26日论文。中心编排器协调Memory、Invoke、Skill、Working四个轻量角色，将主动咨询嵌入实时执行。相同基座对照下，AgentIF-OneDay隐含需求推断提高11.0分。",
+      "intro": "极简Personal Agent Harness内嵌主动需求发现",
+      "detail": "共享个人工作区统一知识、技能、执行状态；采用感知、执行、验证及保留闭环。",
+      "findings": "π-Bench主动性和完整性分别提高5.8及5.3分，VitaBench 2.0提高5.4分。",
+      "why_it_matters": "研究主动行为应该发生在执行中的哪些节点，而不是仅依赖定时触发。",
+      "published": "2026-12-26",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.42491"
+        }
+      ],
+      "topics": [
+        "memory",
+        "skills",
+        "personal",
+        "framework"
+      ]
+    },
+    {
+      "title": "LLaDA3.0-Live：原生全双工语音与异步任务委派",
+      "summary": "12月28日论文、29日权重发布。7.9B总参数、1.3B激活Thinker与流式Talker联合工作，可在讲话期间继续听取指令和执行后台任务。专项报告披露Thinker约660B Token及Talker约500万小时语音预训练。",
+      "intro": "原生全双工语音与异步任务委派",
+      "detail": "统一感知、生成及委派时间轴，Thinker结合自回归与块扩散目标以自推测解码。",
+      "findings": "报告Conversational Dynamics 94.3、Full-Duplex-Bench v3 Pass@1 53.0%；打断后停止发声约600ms。",
+      "why_it_matters": "适合研究语音、任务执行与动态用户意图的联合训练。",
+      "published": "2026-12-28",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.44721"
+        },
+        {
+          "name": "开放权重",
+          "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+        }
+      ],
+      "topics": [
+        "training",
+        "personal",
+        "tool-use",
+        "deployment"
+      ]
+    },
+    {
+      "title": "AlphaBrain 2.0：具身快权重记忆与在线适应",
+      "summary": "12月28日论文、29日发布报道。SynapMem将交互历史压缩到固定容量快权重状态，单步记忆成本O(1)。专项报告显示部分可观测任务成功率为无记忆方案的2.43倍。",
+      "intro": "具身快权重记忆与在线适应",
+      "detail": "统一多来源机器人轨迹，动作专家接受外部Harness提供的空间和视觉目标；同时监测不确定性。",
+      "findings": "RoboTwin 2.0平均成功率93.2%，AlphaBot 2真机77.5%；完整代码与权重开放状态待确认。",
+      "why_it_matters": "区分任务内快权重更新与真正跨任务、跨本体的持久技能学习。",
+      "published": "2026-12-28",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45040"
+        }
+      ],
+      "topics": [
+        "memory",
+        "continual-learning",
+        "training"
+      ]
+    },
+    {
+      "title": "MiniCPM-o 5.5：全双工多模态Agent开放权重",
+      "summary": "12月23日API首发，29日新增权重。35B-A3B模型在统一时间轴中交替处理音视频感知、讲话、推理与工具执行。同步开放量化格式和视觉语言DSpark草稿模型。",
+      "intro": "全双工多模态Agent开放权重",
+      "detail": "OmniAgent-Flow采用时分复用组织持续观察与执行；专项报告提及200万Prompt、六轮DSpark训练及OmniLiveAct评测。",
+      "findings": "DSpark草稿模型仅支持文本和视觉，不支持全双工模式；权重开放是相对API首发的新增里程碑。",
+      "why_it_matters": "本地全双工Agent训练和实时工具调度的复现实验资源。",
+      "published": "2026-12-29",
+      "score": 97,
+      "sources": [
+        {
+          "name": "发布 / 报道",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+        }
+      ],
+      "topics": [
+        "training",
+        "tool-use",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "腾讯小元：独立Personal Agent进入综合生活服务",
+      "summary": "12月29日安卓应用商店上架，目前邀请码内测。支持外卖、打车、餐厅预约、个人记忆、定时任务及屏幕共享。用户授权后可处理日程和浏览器操作，下单等动作需确认。",
+      "intro": "独立Personal Agent进入综合生活服务",
+      "detail": "iOS版本12月25日先上架；与元宝通用问答定位不同，小元侧重跨应用实际履约。",
+      "findings": "预约修改、取消和查询等事务生命周期是后续产品评价的重点。",
+      "why_it_matters": "可研究真实服务执行、用户目标变化与授权一致性。",
+      "published": "2026-12-29",
+      "score": 97,
+      "sources": [
+        {
+          "name": "发布 / 报道",
+          "url": "https://www.ithome.com/1/049/362.htm"
+        }
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "product"
+      ]
+    },
+    {
+      "title": "MEMFORGET：长期记忆Agent的选择性遗忘仍然困难",
+      "summary": "12月28日论文。覆盖时间更新、撤销偏好、隐私删除、价值判断及局部遗忘，联合检查检索与生成行为。六种长期记忆Agent定向遗忘成功率仅2%–15%。",
+      "intro": "长期记忆Agent的选择性遗忘仍然困难",
+      "detail": "对比六种记忆系统与五个全上下文模型；区分直接泄漏、间接泄漏、残余行为影响及非目标事实保留。",
+      "findings": "直接和间接隐私删除准确率最多相差52分；改变检索预算不能单独解决选择性遗忘。",
+      "why_it_matters": "记忆删除应验证行为影响和保留能力，而不只是数据库状态。",
+      "published": "2026-12-28",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.44150"
+        }
+      ],
+      "topics": [
+        "memory",
+        "safety",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "GATE：按时间有效性、效益和成本决定是否检索记忆",
+      "summary": "12月27日论文。将相似度检索改为对候选记忆计算Persistence、Benefit和Cost。LoCoMo及LongMemEval相对同存储相似度基线提高10.95和2.6点。",
+      "intro": "按时间有效性、效益和成本决定是否检索记忆",
+      "detail": "无需训练，作用于现有记忆系统候选池，避免过时或情景不匹配的记忆进入生成器。",
+      "findings": "应用于A-Mem候选池时Judge评分提升16.4点；效用估计仍依赖模型判断。",
+      "why_it_matters": "研究记忆的真实边际干预价值而不是只优化召回。",
+      "published": "2026-12-27",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.43628"
+        }
+      ],
+      "topics": [
+        "memory",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "title": "MemOrch：记忆应用的四维控制",
+      "summary": "12月28日论文。分别评价个性化不足、过度个性化、安全与核心质量，先规划哪些记忆使用或抑制，再审核和修订回答。三项评测中过度个性化及安全错误平均降低约18个百分点。",
+      "intro": "记忆应用的四维控制",
+      "detail": "无需训练，在生成前后分别进行使用决策与反馈修订。",
+      "findings": "不同开放和闭源模型均有改善，同时减少个性化不足并维持核心回答质量。",
+      "why_it_matters": "区分检索成功与正确使用记忆，形成独立训练目标。",
+      "published": "2026-12-28",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45291"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "safety"
+      ]
+    },
+    {
+      "title": "InfiniSense：将原始视觉记忆作为可寻址证据",
+      "summary": "12月28日论文。Locator按问题实体定位原始图像，Zoomer放大相关像素区域，避免相似截图耗尽证据预算。MemEye准确匹配89.0、Judge准确率79.8，较最佳基线提高7.5和7.2分。",
+      "intro": "将原始视觉记忆作为可寻址证据",
+      "detail": "检索键只用于索引，不直接交给回答模型；子Agent输出可检查图像ID和区域框。",
+      "findings": "Mem-Gallery达到89.7；证据组装的推理延迟仍值得优化。",
+      "why_it_matters": "长期多模态记忆应保留可寻址原始证据并按需恢复细节。",
+      "published": "2026-12-28",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.44183"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "FileMem：跨媒体个人文件的多粒度证据记忆",
+      "summary": "12月26日论文、29日HF收录。为文档、图像、音频和视频保留多保真度观察，按声明类型判断证据不足并局部读取源文件。HippoCamp文件F1为65.6、回答准确率61.4%。",
+      "intro": "跨媒体个人文件的多粒度证据记忆",
+      "detail": "将可复用的低成本检索表征与高细节原始证据解耦，根据查询预算进行局部感知。",
+      "findings": "无证据声明比例由11.7%降至4.9%，媒体密集问题序列的查询感知时间下降26.7%。",
+      "why_it_matters": "研究按需恢复证据与跨查询复用的最优成本。",
+      "published": "2026-12-26",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.42665"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "Meta OmniStream：用Student自身正确输出学习音视频交互",
+      "summary": "12月29日HF新收录。9.46万轮、6.34万段对话包含嵌入原始场景音频的用户请求及追问。Verified Sampling Fine-Tuning使用模型自身经验证的正确回答，Qwen3-Omni多轮准确率由20.1%升至42.6%。",
+      "intro": "用Student自身正确输出学习音视频交互",
+      "detail": "将真实感语音交互界面学习与基础能力保留结合，在三种Omni模型家族验证。",
+      "findings": "QIVD、EgoConv及OmniMMI分别改善10.7、7.5和2.5分。",
+      "why_it_matters": "研究Student兼容监督及交互模态学习中的能力保持。",
+      "published": "2026-12-19",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.31986"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "personal"
+      ]
+    },
+    {
+      "title": "Amazon Bedrock：托管Codex Harness预览",
+      "summary": "12月28日官方博客、29日行业跟进。Bedrock托管模型推理、会话状态及Agent循环，工具运行在企业控制的基础设施。支持上下文压缩、子Agent、Skills以及IAM与CloudTrail审计。",
+      "intro": "托管Codex Harness预览",
+      "detail": "托管服务与自托管工具环境分离，可持续多小时或多天工作，并支持运行中调整方向和取消。",
+      "findings": "会话持久状态与实际执行环境独立；工具权限由客户基础设施控制。",
+      "why_it_matters": "观察Agent Harness从开发工具走向标准云基础设施。",
+      "published": "2026-12-28",
+      "score": 95,
+      "sources": [
+        {
+          "name": "发布 / 报道",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "work",
+        "tool-use",
+        "product"
+      ]
+    },
+    {
+      "title": "支付宝接入灵光：个人助手进入高频服务入口",
+      "summary": "12月29日支付宝端内阿宝开始升级为灵光，首页左滑可进入。同期厂商披露灵光2.0上线60天后累计托管事务超过1,000万项。入口整合不等于全部支付及生活接口已经开放。",
+      "intro": "个人助手进入高频服务入口",
+      "detail": "产研团队此前已合并；托管量包括生活、工作学习等跨会话持续事项。",
+      "findings": "托管量是交付事项数，并不是已完成事项数。",
+      "why_it_matters": "研究联邦式个人记忆、动态事务状态与长期服务效用。",
+      "published": "2026-12-29",
+      "score": 95,
+      "sources": [
+        {
+          "name": "发布 / 报道",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34809944"
+        },
+        {
+          "name": "托管量报道",
+          "url": "https://www.itsdw.cn/news/66160.html"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "Stoop：复用现有Agent的本地全双工桌面助手",
+      "summary": "12月24日论文、29日公开批次。macOS本地处理语音、屏幕读取及隐私检查，推理委托GitHub Copilot CLI。80项移植OSWorld任务成功率65%，中位耗时35秒。",
+      "intro": "复用现有Agent的本地全双工桌面助手",
+      "detail": "批量文字化操作与局部图像回退结合，用户继续讲话时能够撤回未提交回答。",
+      "findings": "批量操作较单独调用平均时间与成本分别降低约2.9倍和4.6倍。",
+      "why_it_matters": "在已有Coding Agent上构造可移植实时交互层。",
+      "published": "2026-12-24",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.41485"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "Kakao Hearts：社交助手正式启动封闭测试",
+      "summary": "12月29日启动小范围封闭测试，计划2027年上半年正式发布。KakaoTalk内支持消息摘要、日程、礼物推荐及经确认的转账。此次仅记录此前测试计划的实际启动增量。",
+      "intro": "社交助手正式启动封闭测试",
+      "detail": "通过双指手势唤起助手，消息发送、通话和转账需确认。",
+      "findings": "基于社交上下文主动推荐服务是后续计划。",
+      "why_it_matters": "研究社交关系记忆及主动建议时机。",
+      "published": "2026-12-29",
+      "score": 94,
+      "sources": [
+        {
+          "name": "发布 / 报道",
+          "url": "https://biz.chosun.com/it-science/ict/2026/12/29/ZW6CE6NM3RH75OVJBZ54N4EUTM/"
+        }
+      ],
+      "topics": [
+        "personal",
+        "product",
+        "safety"
+      ]
+    },
+    {
+      "title": "英国FCA：Personal Agent金融授权的真实用户调查",
+      "summary": "12月29日发布667人调查。16%的成年人及30%的18–24岁受访者用过Personal Agent。仅12%愿在假设100英镑投资中不逐笔批准，约半数不愿Agent自行转账。",
+      "intro": "Personal Agent金融授权的真实用户调查",
+      "detail": "调查区分信息检索、推荐后经批准执行与完全自动委托。",
+      "findings": "34%认可节省研究时间；金融服务授权意愿与一般使用率并不相同。",
+      "why_it_matters": "为动态授权及人类确认策略提供真实用户分布。",
+      "published": "2026-12-29",
+      "score": 93,
+      "sources": [
+        {
+          "name": "发布 / 报道",
+          "url": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf"
+        }
+      ],
+      "topics": [
+        "personal",
+        "safety",
+        "product"
+      ]
+    }
+  ]
+}
