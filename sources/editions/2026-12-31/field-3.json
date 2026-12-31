@@ -1,0 +1,474 @@
+{
+  "date": "2026-12-31",
+  "field": "field-3",
+  "items": [
+    {
+      "title": "Twinkle：个人 Agent 自博弈生成任务与训练",
+      "summary": "同一Policy担任Proposer和Solver，从知识树、用户材料及可执行工具初始化任务。先执行生成工件，再构造Verifier和用户指令。4B模型十项通用评测全部改善，平均提升1.73个百分点。",
+      "intro": "个人 Agent 自博弈生成任务与训练",
+      "detail": "采用Do–Check–Describe顺序，恢复初始工作区后独立求解；外部强模型辅助生成评分器与指令。正确工件需通过，空工作区与至少一种变异工件需失败。",
+      "findings": "100名用户各自历史微调的平均配对增益3.33个百分点；八次Rollout难度奖励偏向约25%成功率。",
+      "why_it_matters": "研究任务生成器的目标技能覆盖、错误变异充分性和自博弈课程的真实学习效用。",
+      "published": "2026-12-29",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46397"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "environments",
+        "self-evolution",
+        "personal"
+      ]
+    },
+    {
+      "title": "NAVER HyperCLOVA X OMNI：完整多模态后训练配方",
+      "summary": "12月29日修订、30日新收录，披露4.4T Token多模态训练、1.286亿SFT样本及73.9万对偏好数据。Student自身错误作为DPO负例并不必然更有效。24个真实韩国网站的692项任务中，视觉模式完成率88.3%。",
+      "intro": "完整多模态后训练配方",
+      "detail": "训练包含0.4T对齐和4T继续训练、分阶段SFT、专项RL和多教师蒸馏。",
+      "findings": "单任务估计GPU成本0.0046美元；系统级约束使政策遵循率由34.4%升至47.2%。",
+      "why_it_matters": "研究不同失败类型的偏好负例、真实服务环境与模型–Harness联合训练。",
+      "published": "2026-12-29",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.43893v2"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "tool-use",
+        "work"
+      ]
+    },
+    {
+      "title": "Microsoft FocalRL：关键错误状态的局部强化学习",
+      "summary": "12月30日HF新收录。定位失败轨迹中具有后果的错误，恢复错误前状态并生成短程Rollout及纠正Rubric。相同Rollout预算下，9B BrowseComp从43.5%升至57.9%。",
+      "intro": "关键错误状态的局部强化学习",
+      "detail": "将局部Rubric奖励与完整任务终局奖励结合，减少历史价值偏移及后续随机性。",
+      "findings": "Deep Research实验使用12K SFT轨迹，局部最大5轮；软件工程局部最大20轮。",
+      "why_it_matters": "与Chronicle互补，可进一步研究多候选节点反事实续跑及纠正监督的因果价值。",
+      "published": "2026-12-22",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.37570"
+        }
+      ],
+      "topics": [
+        "training",
+        "environments",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "RealCodeBench：真实多轮Coding任务的生命周期评价",
+      "summary": "从真实贡献者与Agent会话重建100项多轮任务，模拟用户需求、外部依赖和执行事件。逐轮只验证当时有效的需求，并惩罚中间失败。最高模型最终均分88.81，但完整满足所有要求仅22%。",
+      "intro": "真实多轮Coding任务的生命周期评价",
+      "detail": "以需求有效范围和生命周期分数区分用户变更与跨轮回归。",
+      "findings": "九种Agent暴露陈旧状态、约束违反与历史功能退化等问题。",
+      "why_it_matters": "可用真实需求演化构造非回归训练环境和多轮独立Verifier。",
+      "published": "2026-12-29",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46964"
+        }
+      ],
+      "topics": [
+        "coding",
+        "environments",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "BenchAudit：应用生成Benchmark满分仍可能功能失败",
+      "summary": "审计172个工作区的2,120条生产记录，重建评分公式、重复评分并比较十种聚合规则。所谓成功率实际上只检查生成与启动。98.6%的满分记录至少失败一项业务测试。",
+      "intro": "应用生成Benchmark满分仍可能功能失败",
+      "detail": "将构念对齐、Judge可靠性和聚合规则敏感性分开审计。",
+      "findings": "2,119条可检查记录均受生成启动门槛影响，说明指标名和真实测量对象可能不一致。",
+      "why_it_matters": "训练前应以独立错误变体测试评分器，而非直接把Benchmark分数当作Reward。",
+      "published": "2026-12-29",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45996"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "coding"
+      ]
+    },
+    {
+      "title": "OpenGradeBench：Rubric构造与应用是开放式评价瓶颈",
+      "summary": "构建九学科手写开放题评测及25万条训练数据。两种基座中75.6%的阶段归因分歧来自评分细则生成或应用。35B评分模型准确率由55.6%升至68.4%。",
+      "intro": "Rubric构造与应用是开放式评价瓶颈",
+      "detail": "先生成题目级评分规则，再逐项核对证据、错误与遗漏。",
+      "findings": "125B模型由59.5%升至68.6%；数据含15.8万开放式及9.2万确定性样本。",
+      "why_it_matters": "面向Agent工件评价构建专业Rubric，并单独训练评分规则的生成与执行。",
+      "published": "2026-12-29",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46110"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "training",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "小米 Xiaomi-Robotics-2：少量数据适应新具身任务",
+      "summary": "12月30日发布，单一权重在未见真实环境完成200余项任务。六项复杂操作使用平均不足两小时微调数据即可匹配此前模型使用五倍数据的表现。工厂演示连续折盒20小时。",
+      "intro": "少量数据适应新具身任务",
+      "detail": "统一多本体、第一视角人类数据及UMI数据，评价开放任务与少样本适应。",
+      "findings": "全量微调数据下六项任务平均成功率70.71%，两个基线为43.06%和45.06%。",
+      "why_it_matters": "研究跨本体数据混合及单位示范数据的学习收益。",
+      "published": "2026-12-30",
+      "score": 98,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "product"
+      ]
+    },
+    {
+      "title": "Kimi生命科学：开放模型与专业科研工具结合",
+      "summary": "12月30日推出生命科学套件，提供约20项科研Skills并连接10余个专业数据库。机构可以利用开放模型与私有数据开展领域后训练，普通研究者可通过Kimi Work执行科研流程。",
+      "intro": "开放模型与专业科研工具结合",
+      "detail": "报告列举Benchling及Periodic Labs等专业模型合作案例。",
+      "findings": "产品覆盖文献检索、数据分析、专业计算及科研写作。",
+      "why_it_matters": "研究领域数据、专业工具与独立科学验证各自的贡献。",
+      "published": "2026-12-30",
+      "score": 98,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://www.yicai.com/brief/103513133.html"
+        }
+      ],
+      "topics": [
+        "science",
+        "training",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "The Label Is Not the Truth：企业Agent的标签并非真值",
+      "summary": "对四个公开Benchmark测试轨迹重新进行人工SOP标注，原标签有23%与人工不一致。按原标签调优的Judge准确率81%，改用人工标签则降至76%。决策型SOP尤其依赖经过核验的示例。",
+      "intro": "企业Agent的标签并非真值",
+      "detail": "区分最终状态成功与标准操作流程合规，比较轻量指导、通用Rubric及实例。",
+      "findings": "决策型SOP加入示例后准确率达84%；经检查标签的示例进一步改善评分。",
+      "why_it_matters": "企业Reward Model需要独立于原始Benchmark的程序级标注。",
+      "published": "2026-12-28",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45506"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "work",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Closed-World Fallacy：聊天结束并不代表用户任务结束",
+      "summary": "将真实用户对话与授权网页活动关联，发现41%的留出会话结束后一天内仍搜索同一任务。两个用户模拟模型却预测超过90%的会话会继续搜索。加入个人历史后，预测超过所有基线。",
+      "intro": "聊天结束并不代表用户任务结束",
+      "detail": "评价聊天之外的搜索及访问行为，比较基础频率、历史条件模型与聊天内真实度。",
+      "findings": "聊天内评价可能掩盖用户模拟对外部行为的预测误差。",
+      "why_it_matters": "主动Personal Agent训练环境应覆盖用户离开对话后的行为和真实任务状态。",
+      "published": "2026-12-29",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45938"
+        }
+      ],
+      "topics": [
+        "personal",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "TandemMem：多人对话记忆的稀疏写入与双向检索",
+      "summary": "保留可搜索原始消息，仅对选中邻域进行语境标注。双向检索与规划器组合互补证据，并保持注释到来源的依赖。EverMemBench及GroupMemBench准确率分别为61.08%和54.63%。",
+      "intro": "多人对话记忆的稀疏写入与双向检索",
+      "detail": "将原始留存、语义注释、证据组装分离，避免多人对话的条件与归属丢失。",
+      "findings": "EverMemBench构建耗时1.51小时，写入输入约79万Token。",
+      "why_it_matters": "研究多用户共享记忆中的证据完整性与上下文成本。",
+      "published": "2026-12-29",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46241"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "DuoRUA：提前声明行动为实时用户纠错创造机会",
+      "summary": "全双工具身Agent在行动前告知用户下一步，同时持续聆听并只修改受影响步骤。模拟实验中首次选择错误时，按时完成率由44.0%升至67.8%。说话期间关闭麦克风会显著损害纠错表现。",
+      "intro": "提前声明行动为实时用户纠错创造机会",
+      "detail": "共享时钟与版本化动作议程，标记每步不可逆节点。",
+      "findings": "另一种Fast-RUA架构中，加入可打断机制使120项变化需求的按时完成数由1升至44。",
+      "why_it_matters": "研究主动声明、用户打断和执行时机的联合学习。",
+      "published": "2026-12-29",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46803"
+        }
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "framework"
+      ]
+    },
+    {
+      "title": "Claim vs. State：工具回执丢失后的真实状态恢复",
+      "summary": "200项合成工作流、四类故障及12,000次运行研究工具回执丢失后的恢复。依赖直接状态证据的策略2,400次运行真实完成2,333次。不重放基线虽避免重复写入，却产生168次错误完成声明。",
+      "intro": "工具回执丢失后的真实状态恢复",
+      "detail": "分离实际副作用、Agent声明及Judge判断，比较重试与挂起。",
+      "findings": "状态证据策略使用了评分Oracle；实际部署需要独立可靠的状态查询。",
+      "why_it_matters": "设计具备幂等性、状态证据及未知结果处理的Agent环境。",
+      "published": "2026-12-29",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45840"
+        }
+      ],
+      "topics": [
+        "tool-use",
+        "evaluation",
+        "safety"
+      ]
+    },
+    {
+      "title": "SWE-Xplorer：迭代树搜索改善测试时计算收益",
+      "summary": "每轮探索备选路径、合并相同代码状态信息并选择后续搜索路径，最终以锦标赛选择Patch。SWE-bench Verified在gpt-5-mini下三轮到五轮从54.6%升至61.4%。相比SWE-Search报告API成本低64.9%。",
+      "intro": "迭代树搜索改善测试时计算收益",
+      "detail": "采用跨轮搜索和状态合并而非固定轨迹重复采样。",
+      "findings": "相较SWE-Search平均运行时间低32.2%。",
+      "why_it_matters": "研究根据状态等价性和不确定性分配搜索预算。",
+      "published": "2026-12-28",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.44936"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "framework"
+      ]
+    },
+    {
+      "title": "CarryBench：冻结工件并独立评价后续维护",
+      "summary": "九种Producer生成13项跨四语言仓库程序，再由固定维护者分别评价可分析、可复用及可测试性。不同维护任务产生不同模型排名。静态模块化指标不能完整预测后续工作难度。",
+      "intro": "冻结工件并独立评价后续维护",
+      "detail": "分离工件质量与后续执行者能力，并保持原始产物冻结。",
+      "findings": "复用性排名在不同维护者间更一致，分析和测试能力排名一致性较低。",
+      "why_it_matters": "可将后续维护成本纳入Coding Agent训练奖励。",
+      "published": "2026-12-29",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45894"
+        }
+      ],
+      "topics": [
+        "coding",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "TeamworkBench：协作范式应按任务与成本评价",
+      "summary": "在Minecraft构造50项建造任务、五类建筑及十档难度，允许团队自行选择协作机制。三种基座上的测试表明多数协作范式配对会随任务反转排名。同一模型可达到相同质量但推理成本近三倍不同。",
+      "intro": "协作范式应按任务与成本评价",
+      "detail": "将建设质量与资源效率分别评价，不强制预设角色或工作流。",
+      "findings": "45组范式配对中，随基座不同有36–44组出现跨任务排名反转。",
+      "why_it_matters": "训练动态团队组织与预算分配策略，而非固定多Agent结构。",
+      "published": "2026-12-29",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45869"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "work"
+      ]
+    },
+    {
+      "title": "AWS Agent Routing：千级子Agent的免训练路由",
+      "summary": "通过语义搜索、Cross-Encoder重排及LLM选择三阶段筛选子Agent。AWS Support生产数据覆盖1,200余个子Agent，Haiku 4.5达到Opus 4.8路由水平，成本约为后者10%。9,700余子Agent公开评测也接近微调模型。",
+      "intro": "千级子Agent的免训练路由",
+      "detail": "避免把全部工具定义塞入上下文，利用逐级检索缩小候选集。",
+      "findings": "在生产流量数据上对准确率、延迟和成本进行联合评价。",
+      "why_it_matters": "适合研究工具库持续扩展时的路由能力与成本。",
+      "published": "2026-12-28",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45484"
+        }
+      ],
+      "topics": [
+        "tool-use",
+        "deployment",
+        "work"
+      ]
+    },
+    {
+      "title": "腾讯小元：实测验证小程序履约与个人数据边界",
+      "summary": "12月30日实测确认可调用微信小程序及美团、京东等服务，生成含规格、优惠券和配送信息的外卖订单。付款仍需用户操作。媒体同时发现无法直接总结个人微信未读消息或读取朋友圈。",
+      "intro": "实测验证小程序履约与个人数据边界",
+      "detail": "本期只收录新增真实体验，与昨日产品上架区分。",
+      "findings": "服务工具接入不等于私人上下文授权，当前仍为邀请码内测。",
+      "why_it_matters": "将服务覆盖、上下文覆盖与具体行动授权分开评价。",
+      "published": "2026-12-30",
+      "score": 94,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://www.nbd.com.cn/articles/2026-12-30/4691932.html"
+        }
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "product"
+      ]
+    },
+    {
+      "title": "Qwen Code v0.35.0：多会话协作与执行打断",
+      "summary": "12月30日新版加入多会话Swarm协作及实时打断等工程能力。技能回滚进一步支持长任务恢复。重点改善协作状态及用户修改指令的执行。",
+      "intro": "多会话协作与执行打断",
+      "detail": "以官方版本变更记录为入口，保留本次增量。",
+      "findings": "适合持续任务及多会话编排。",
+      "why_it_matters": "研究版本化用户意图、任务取消和技能回滚一致性。",
+      "published": "2026-12-30",
+      "score": 94,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0"
+        }
+      ],
+      "topics": [
+        "coding",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "LifeTrail v2：真实生活长期多模态评测",
+      "summary": "本期收录修订版。基于150余名真实用户、最长三个月的18万余条多模态生活记录，评价记忆、主动帮助和个性化。困难子集最佳模型准确率74%，主动推理仍然困难。",
+      "intro": "真实生活长期多模态评测",
+      "detail": "以真实照片、音频转录、位置和聊天数据为基础，人工审核扩展生成的问题。",
+      "findings": "检索方法与Gold Evidence之间仍存在明显差距，增大推理预算对主动推断更有帮助。",
+      "why_it_matters": "适合评价长期生活中的证据定位和需求发现。",
+      "published": "2026-12-30",
+      "score": 93,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.09085v2"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Qwen-Image-3.5：百轮编辑的一致性与原生透明通道",
+      "summary": "12月30日发布统一生成与编辑模型，支持十张参考图及原生RGBA透明通道。官方强调百轮连续编辑后保留未修改内容。Agent模式可搜索场景相关外部资料。",
+      "intro": "百轮编辑的一致性与原生透明通道",
+      "detail": "覆盖文生图、图生图与多轮编辑。",
+      "findings": "此次是官方产品发布，编辑一致性值得独立评价。",
+      "why_it_matters": "可研究连续需求变更下的工件状态保持与多轮评价。",
+      "published": "2026-12-30",
+      "score": 93,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+        }
+      ],
+      "topics": [
+        "product",
+        "work"
+      ]
+    },
+    {
+      "title": "Hermes Canary：子Agent新指令遗漏检测与恢复",
+      "summary": "12月30日预发布版改进子Agent未收到任务调整指令的识别、停止原因及丢失回复恢复。进一步区分工具调用并限制技能文件访问范围。此次为持续运行框架的可靠性增量。",
+      "intro": "子Agent新指令遗漏检测与恢复",
+      "detail": "重点处理主Agent与后台执行器之间的状态一致性。",
+      "findings": "预发布版本，不重复此前稳定版功能。",
+      "why_it_matters": "构造任务版本变化、回复丢失与重启恢复的回归测试。",
+      "published": "2026-12-30",
+      "score": 92,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261230T064714Z-v1.1.2"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}

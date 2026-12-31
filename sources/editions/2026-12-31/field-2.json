@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-31",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "Twinkle：个人 Agent 自博弈生成任务与训练",
+      "summary": "同一Policy担任Proposer和Solver，从知识树、用户材料及可执行工具初始化任务。先执行生成工件，再构造Verifier和用户指令。4B模型十项通用评测全部改善，平均提升1.73个百分点。",
+      "intro": "个人 Agent 自博弈生成任务与训练",
+      "detail": "采用Do–Check–Describe顺序，恢复初始工作区后独立求解；外部强模型辅助生成评分器与指令。正确工件需通过，空工作区与至少一种变异工件需失败。",
+      "findings": "100名用户各自历史微调的平均配对增益3.33个百分点；八次Rollout难度奖励偏向约25%成功率。",
+      "why_it_matters": "研究任务生成器的目标技能覆盖、错误变异充分性和自博弈课程的真实学习效用。",
+      "published": "2026-12-29",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46397"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "environments",
+        "self-evolution",
+        "personal"
+      ]
+    },
+    {
+      "title": "NAVER HyperCLOVA X OMNI：完整多模态后训练配方",
+      "summary": "12月29日修订、30日新收录，披露4.4T Token多模态训练、1.286亿SFT样本及73.9万对偏好数据。Student自身错误作为DPO负例并不必然更有效。24个真实韩国网站的692项任务中，视觉模式完成率88.3%。",
+      "intro": "完整多模态后训练配方",
+      "detail": "训练包含0.4T对齐和4T继续训练、分阶段SFT、专项RL和多教师蒸馏。",
+      "findings": "单任务估计GPU成本0.0046美元；系统级约束使政策遵循率由34.4%升至47.2%。",
+      "why_it_matters": "研究不同失败类型的偏好负例、真实服务环境与模型–Harness联合训练。",
+      "published": "2026-12-29",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.43893v2"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "tool-use",
+        "work"
+      ]
+    },
+    {
+      "title": "MemGist：模型原生混合记忆与逐字证据恢复",
+      "summary": "使用选定记忆Token隐藏状态压缩历史，同时将其作为原始文本索引。模型自主决定存储、回忆或恢复逐字证据，采用三阶段SFT与RL。128K历史下解码速度为完整KV Cache基线的3.66倍。",
+      "intro": "模型原生混合记忆与逐字证据恢复",
+      "detail": "原生记忆Token充当压缩表征及可寻址文本索引，避免只能依赖有损摘要。",
+      "findings": "相较外部记忆和高效推理引擎的表现仍取决于任务及实现。",
+      "why_it_matters": "可联合训练证据恢复、记忆写入与计算预算策略。",
+      "published": "2026-12-29",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45943"
+        }
+      ],
+      "topics": [
+        "memory",
+        "training",
+        "personal"
+      ]
+    },
+    {
+      "title": "Closed-World Fallacy：聊天结束并不代表用户任务结束",
+      "summary": "将真实用户对话与授权网页活动关联，发现41%的留出会话结束后一天内仍搜索同一任务。两个用户模拟模型却预测超过90%的会话会继续搜索。加入个人历史后，预测超过所有基线。",
+      "intro": "聊天结束并不代表用户任务结束",
+      "detail": "评价聊天之外的搜索及访问行为，比较基础频率、历史条件模型与聊天内真实度。",
+      "findings": "聊天内评价可能掩盖用户模拟对外部行为的预测误差。",
+      "why_it_matters": "主动Personal Agent训练环境应覆盖用户离开对话后的行为和真实任务状态。",
+      "published": "2026-12-29",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45938"
+        }
+      ],
+      "topics": [
+        "personal",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "MemResidue：安全完成任务仍可能留下跨任务记忆风险",
+      "summary": "通过三任务链及保留/移除记忆载体的配对实验，评价风险如何跨记忆更新传播。18种模型、191个案例中，保留载体使第二代残留在回答与执行轨道分别增加12.2及5.8个百分点。",
+      "intro": "安全完成任务仍可能留下跨任务记忆风险",
+      "detail": "隐藏原始来源，单独测量写入残留与后续行为，不将二者混为一谈。",
+      "findings": "A-MEM、Mem0及A-MemGuard在所测配置中均存在正向传播差异。",
+      "why_it_matters": "长期记忆应保留来源依赖，并验证跨任务更新后的风险与实际行为。",
+      "published": "2026-12-29",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.47006"
+        }
+      ],
+      "topics": [
+        "memory",
+        "safety",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "title": "TandemMem：多人对话记忆的稀疏写入与双向检索",
+      "summary": "保留可搜索原始消息，仅对选中邻域进行语境标注。双向检索与规划器组合互补证据，并保持注释到来源的依赖。EverMemBench及GroupMemBench准确率分别为61.08%和54.63%。",
+      "intro": "多人对话记忆的稀疏写入与双向检索",
+      "detail": "将原始留存、语义注释、证据组装分离，避免多人对话的条件与归属丢失。",
+      "findings": "EverMemBench构建耗时1.51小时，写入输入约79万Token。",
+      "why_it_matters": "研究多用户共享记忆中的证据完整性与上下文成本。",
+      "published": "2026-12-29",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46241"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "work"
+      ]
+    },
+    {
+      "title": "Vayl：记忆Schema必须显式表达单值和多值语义",
+      "summary": "单纯按键名覆盖旧事实可能误删仍有效的列表项。三种真实抽取器使用仅声明名称的Schema时，列表有效信息丢失率分别升至16.7%、38.3%和82.2%。补充别名与多值语义后降至0%、0%和1.7%。",
+      "intro": "记忆Schema必须显式表达单值和多值语义",
+      "detail": "对比脚本抽取器和真实模型，在写入阶段执行规则化事实更新。",
+      "findings": "真实StaleBench变化事实的结果更复杂，抽取器是否遵循Schema同样重要。",
+      "why_it_matters": "记忆更新不仅需要冲突检测，还需要正确的数据类型及作用范围。",
+      "published": "2026-12-29",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46553"
+        }
+      ],
+      "topics": [
+        "memory",
+        "continual-learning"
+      ]
+    },
+    {
+      "title": "DuoRUA：提前声明行动为实时用户纠错创造机会",
+      "summary": "全双工具身Agent在行动前告知用户下一步，同时持续聆听并只修改受影响步骤。模拟实验中首次选择错误时，按时完成率由44.0%升至67.8%。说话期间关闭麦克风会显著损害纠错表现。",
+      "intro": "提前声明行动为实时用户纠错创造机会",
+      "detail": "共享时钟与版本化动作议程，标记每步不可逆节点。",
+      "findings": "另一种Fast-RUA架构中，加入可打断机制使120项变化需求的按时完成数由1升至44。",
+      "why_it_matters": "研究主动声明、用户打断和执行时机的联合学习。",
+      "published": "2026-12-29",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46803"
+        }
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "framework"
+      ]
+    },
+    {
+      "title": "Claim vs. State：工具回执丢失后的真实状态恢复",
+      "summary": "200项合成工作流、四类故障及12,000次运行研究工具回执丢失后的恢复。依赖直接状态证据的策略2,400次运行真实完成2,333次。不重放基线虽避免重复写入，却产生168次错误完成声明。",
+      "intro": "工具回执丢失后的真实状态恢复",
+      "detail": "分离实际副作用、Agent声明及Judge判断，比较重试与挂起。",
+      "findings": "状态证据策略使用了评分Oracle；实际部署需要独立可靠的状态查询。",
+      "why_it_matters": "设计具备幂等性、状态证据及未知结果处理的Agent环境。",
+      "published": "2026-12-29",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45840"
+        }
+      ],
+      "topics": [
+        "tool-use",
+        "evaluation",
+        "safety"
+      ]
+    },
+    {
+      "title": "Qwen-Audio-4：实时语音、合成与识别模型系列",
+      "summary": "12月30日阿里发布语音模型系列，涵盖实时对话、语音生成和语音识别。部分后训练采用国产真武芯片。为全双工语音Agent提供新的基础组件。",
+      "intro": "实时语音、合成与识别模型系列",
+      "detail": "三类模型分别服务交互、生成和识别工作负载。",
+      "findings": "本期记录正式发布与训练硬件增量。",
+      "why_it_matters": "可用于研究语音交互时机、后台任务及模型与硬件联合优化。",
+      "published": "2026-12-30",
+      "score": 94,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://businessupturn.com/technology/alibaba-releases-qwen-audio-4-voice-models-and-runs-part-of-the-training-on-its-own-chips/"
+        }
+      ],
+      "topics": [
+        "training",
+        "personal",
+        "product"
+      ]
+    },
+    {
+      "title": "腾讯小元：实测验证小程序履约与个人数据边界",
+      "summary": "12月30日实测确认可调用微信小程序及美团、京东等服务，生成含规格、优惠券和配送信息的外卖订单。付款仍需用户操作。媒体同时发现无法直接总结个人微信未读消息或读取朋友圈。",
+      "intro": "实测验证小程序履约与个人数据边界",
+      "detail": "本期只收录新增真实体验，与昨日产品上架区分。",
+      "findings": "服务工具接入不等于私人上下文授权，当前仍为邀请码内测。",
+      "why_it_matters": "将服务覆盖、上下文覆盖与具体行动授权分开评价。",
+      "published": "2026-12-30",
+      "score": 94,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://www.nbd.com.cn/articles/2026-12-30/4691932.html"
+        }
+      ],
+      "topics": [
+        "personal",
+        "tool-use",
+        "product"
+      ]
+    },
+    {
+      "title": "LifeTrail v2：真实生活长期多模态评测",
+      "summary": "本期收录修订版。基于150余名真实用户、最长三个月的18万余条多模态生活记录，评价记忆、主动帮助和个性化。困难子集最佳模型准确率74%，主动推理仍然困难。",
+      "intro": "真实生活长期多模态评测",
+      "detail": "以真实照片、音频转录、位置和聊天数据为基础，人工审核扩展生成的问题。",
+      "findings": "检索方法与Gold Evidence之间仍存在明显差距，增大推理预算对主动推断更有帮助。",
+      "why_it_matters": "适合评价长期生活中的证据定位和需求发现。",
+      "published": "2026-12-30",
+      "score": 93,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.09085v2"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Hermes Canary：子Agent新指令遗漏检测与恢复",
+      "summary": "12月30日预发布版改进子Agent未收到任务调整指令的识别、停止原因及丢失回复恢复。进一步区分工具调用并限制技能文件访问范围。此次为持续运行框架的可靠性增量。",
+      "intro": "子Agent新指令遗漏检测与恢复",
+      "detail": "重点处理主Agent与后台执行器之间的状态一致性。",
+      "findings": "预发布版本，不重复此前稳定版功能。",
+      "why_it_matters": "构造任务版本变化、回复丢失与重启恢复的回归测试。",
+      "published": "2026-12-30",
+      "score": 92,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261230T064714Z-v1.1.2"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}

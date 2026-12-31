@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-31",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "Twinkle：个人 Agent 自博弈生成任务与训练",
+      "summary": "同一Policy担任Proposer和Solver，从知识树、用户材料及可执行工具初始化任务。先执行生成工件，再构造Verifier和用户指令。4B模型十项通用评测全部改善，平均提升1.73个百分点。",
+      "intro": "个人 Agent 自博弈生成任务与训练",
+      "detail": "采用Do–Check–Describe顺序，恢复初始工作区后独立求解；外部强模型辅助生成评分器与指令。正确工件需通过，空工作区与至少一种变异工件需失败。",
+      "findings": "100名用户各自历史微调的平均配对增益3.33个百分点；八次Rollout难度奖励偏向约25%成功率。",
+      "why_it_matters": "研究任务生成器的目标技能覆盖、错误变异充分性和自博弈课程的真实学习效用。",
+      "published": "2026-12-29",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.46397"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "environments",
+        "self-evolution",
+        "personal"
+      ]
+    },
+    {
+      "title": "Beyond Warm Starts：发现更优方案不等于稳定自进化",
+      "summary": "在十项多保真物理任务上，冻结模型搜索能发现优质候选，却未必能可靠选择并部署。预注册64组实验中，选择性审核减少77%负向更新损失，同时保留90%正向收益。",
+      "intro": "发现更优方案不等于稳定自进化",
+      "detail": "区分搜索最佳候选、部署收益、父代选择及后续迁移；比较贪婪搜索、均匀审核及选择性门控。",
+      "findings": "选择性门控较均匀审核少68.6%审核，仍提高0.331个百分点；递归宏复用未稳定产生迁移优势。",
+      "why_it_matters": "RSI应独立衡量发现、接受和继承机制，优化长期净收益而非最佳候选分数。",
+      "published": "2026-12-27",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45398"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Ruler-SI：按统计噪声动态分配自进化验证预算",
+      "summary": "12月30日HF新收录。根据候选分数差及评测噪声自适应选择验证预算，提前淘汰低价值候选。四种优化器、四项Benchmark和两种基座实验中，评价Token减少35%，测试收益与原验证方式相近。",
+      "intro": "按统计噪声动态分配自进化验证预算",
+      "detail": "学习停止门控，将更多测试分配给难以区分的候选。",
+      "findings": "相同预算下保留的潜在收益较固定预算高21个百分点，较已有统计测试至少高31个百分点。",
+      "why_it_matters": "把验证预算分配视为独立学习问题，降低RSI成本。",
+      "published": "2026-12-27",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.43788"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "When Agents Can Rewrite Model Weights：直接权重编辑的能力边界",
+      "summary": "12月30日HF新收录。让Coding Agent不依赖梯度直接修改模型权重，发现推理增强仍困难，而输出格式控制、训练故障修复较有效。12次受损RL训练中，GPT-6.3恢复78.2%的丢失分数，固定脚本为23.5%。",
+      "intro": "直接权重编辑的能力边界",
+      "detail": "区分真正推理能力增长与修复重复生成等实现故障。",
+      "findings": "五项输出规则平均遵循率95.6%；800M模型修改约千个权重即可显著减少答案后重启。",
+      "why_it_matters": "对权重级RSI应使用独立任务、故障类型和未见模型测试。",
+      "published": "2026-12-28",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.44245"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "CoEMA：数据环境与在线适应技能共同进化",
+      "summary": "针对分布漂移与延迟反馈，使用反事实归因和回放验证提取学习信号。通过现实校准及反馈驱动的环境生成扩大漂移场景。实验显示适应技能能迁移至训练中未见的漂移模式。",
+      "intro": "数据环境与在线适应技能共同进化",
+      "detail": "双向循环中，模型适应失败指导新环境生成，新环境反向改进适应技能。",
+      "findings": "作者报告平均准确率超过所列对照。",
+      "why_it_matters": "可研究真实生产反馈驱动的环境生成与持续学习。",
+      "published": "2026-12-29",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45872"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "continual-learning",
+        "environments"
+      ]
+    },
+    {
+      "title": "Kimi生命科学：开放模型与专业科研工具结合",
+      "summary": "12月30日推出生命科学套件，提供约20项科研Skills并连接10余个专业数据库。机构可以利用开放模型与私有数据开展领域后训练，普通研究者可通过Kimi Work执行科研流程。",
+      "intro": "开放模型与专业科研工具结合",
+      "detail": "报告列举Benchling及Periodic Labs等专业模型合作案例。",
+      "findings": "产品覆盖文献检索、数据分析、专业计算及科研写作。",
+      "why_it_matters": "研究领域数据、专业工具与独立科学验证各自的贡献。",
+      "published": "2026-12-30",
+      "score": 98,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://www.yicai.com/brief/103513133.html"
+        }
+      ],
+      "topics": [
+        "science",
+        "training",
+        "product",
+        "tool-use"
+      ]
+    },
+    {
+      "title": "MemGist：模型原生混合记忆与逐字证据恢复",
+      "summary": "使用选定记忆Token隐藏状态压缩历史，同时将其作为原始文本索引。模型自主决定存储、回忆或恢复逐字证据，采用三阶段SFT与RL。128K历史下解码速度为完整KV Cache基线的3.66倍。",
+      "intro": "模型原生混合记忆与逐字证据恢复",
+      "detail": "原生记忆Token充当压缩表征及可寻址文本索引，避免只能依赖有损摘要。",
+      "findings": "相较外部记忆和高效推理引擎的表现仍取决于任务及实现。",
+      "why_it_matters": "可联合训练证据恢复、记忆写入与计算预算策略。",
+      "published": "2026-12-29",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45943"
+        }
+      ],
+      "topics": [
+        "memory",
+        "training",
+        "personal"
+      ]
+    },
+    {
+      "title": "ForenEvolve：假设驱动的专业视觉模型自动研发",
+      "summary": "Agent在实验前记录假设和预期结果，逐步搜索特征、图像变换及低秩训练方法。最终检测器在12项公开评测平均平衡准确率94.34%，较论文选取的最强已发表对照高9.12分。四项搜索留出评测均排名第一。",
+      "intro": "假设驱动的专业视觉模型自动研发",
+      "detail": "固定训练语料及开发子集，受控对比父代和候选，并保存实验谱系。",
+      "findings": "在相同基座和训练数据下，超过标准适配4.14个百分点。",
+      "why_it_matters": "适合研究科研Agent如何利用细粒度实验反馈形成可迁移的研究方法。",
+      "published": "2026-12-29",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.47029"
+        }
+      ],
+      "topics": [
+        "science",
+        "self-evolution",
+        "training"
+      ]
+    },
+    {
+      "title": "MemResidue：安全完成任务仍可能留下跨任务记忆风险",
+      "summary": "通过三任务链及保留/移除记忆载体的配对实验，评价风险如何跨记忆更新传播。18种模型、191个案例中，保留载体使第二代残留在回答与执行轨道分别增加12.2及5.8个百分点。",
+      "intro": "安全完成任务仍可能留下跨任务记忆风险",
+      "detail": "隐藏原始来源，单独测量写入残留与后续行为，不将二者混为一谈。",
+      "findings": "A-MEM、Mem0及A-MemGuard在所测配置中均存在正向传播差异。",
+      "why_it_matters": "长期记忆应保留来源依赖，并验证跨任务更新后的风险与实际行为。",
+      "published": "2026-12-29",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.47006"
+        }
+      ],
+      "topics": [
+        "memory",
+        "safety",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "title": "TeamworkBench：协作范式应按任务与成本评价",
+      "summary": "在Minecraft构造50项建造任务、五类建筑及十档难度，允许团队自行选择协作机制。三种基座上的测试表明多数协作范式配对会随任务反转排名。同一模型可达到相同质量但推理成本近三倍不同。",
+      "intro": "协作范式应按任务与成本评价",
+      "detail": "将建设质量与资源效率分别评价，不强制预设角色或工作流。",
+      "findings": "45组范式配对中，随基座不同有36–44组出现跨任务排名反转。",
+      "why_it_matters": "训练动态团队组织与预算分配策略，而非固定多Agent结构。",
+      "published": "2026-12-29",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.45869"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "work"
+      ]
+    },
+    {
+      "title": "Hermes Canary：子Agent新指令遗漏检测与恢复",
+      "summary": "12月30日预发布版改进子Agent未收到任务调整指令的识别、停止原因及丢失回复恢复。进一步区分工具调用并限制技能文件访问范围。此次为持续运行框架的可靠性增量。",
+      "intro": "子Agent新指令遗漏检测与恢复",
+      "detail": "重点处理主Agent与后台执行器之间的状态一致性。",
+      "findings": "预发布版本，不重复此前稳定版功能。",
+      "why_it_matters": "构造任务版本变化、回复丢失与重启恢复的回归测试。",
+      "published": "2026-12-30",
+      "score": 92,
+      "sources": [
+        {
+          "name": "发布或报道",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261230T064714Z-v1.1.2"
+        }
+      ],
+      "topics": [
+        "deployment",
+        "personal",
+        "product"
+      ]
+    }
+  ]
+}
