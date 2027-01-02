@@ -1,0 +1,437 @@
+{
+  "date": "2027-01-02",
+  "field": "field-1",
+  "items": [
+    {
+      "title": "Robust-RSI：模型分数增长不等于训练程序自我纠错",
+      "summary": "116个可执行环境覆盖SFT、DPO、GRPO及在策略蒸馏。增加试验预算使留出成绩提高14.9分，却让错误修复率从89.5%降至75.3%。超过半数最终未修复错误曾在早期试验被修复。",
+      "intro": "模型分数增长不等于训练程序自我纠错",
+      "detail": "独立跟踪训练代码错误及模型性能；在十个注入缺陷的训练管线中比较不同试验预算，记录已修复缺陷被后续搜索重新引入的现象。",
+      "findings": "超过半数最终未修复错误曾在早期试验被修复。",
+      "why_it_matters": "训练程序正确性和模型性能应作为独立目标，研究跨代缺陷回归测试。",
+      "published": "2026-12-31",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50976"
+        }
+      ],
+      "topics": [
+        "training",
+        "self-evolution",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Arcee Neo：65T Token与事实保真合成预训练",
+      "summary": "Neo-Lite为206B/4.07B激活、65T Token，Neo-Flash为426B/7.04B单次激活、18T Token。Claim Ledger先提取事实，再生成多种表达并审核保真。Flash预训练约40%为代码，含仓库级合成任务。",
+      "intro": "65T Token与事实保真合成预训练",
+      "detail": "Flash中间24层循环三次，有效深度96层，最后3T Token采用512K上下文；合成语料将源文档、改写、问答和生成过程组合。65T为累计训练Token而非独立文档规模。",
+      "findings": "Flash预训练约40%为代码，含仓库级合成任务。",
+      "why_it_matters": "比较事实约束、独立审核和多版本组合对实际学习收益的影响。",
+      "published": "2027-01-01",
+      "score": 100,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base"
+        }
+      ],
+      "topics": [
+        "training",
+        "data-synthesis",
+        "coding",
+        "product"
+      ]
+    },
+    {
+      "title": "MontageBench：从真实操作录像重建应用机制",
+      "summary": "从57个闭源应用自动录制6,871段视频，并生成11,946项未见组合任务。MontageForge提取功能、状态转移和跨页面依赖，在原应用冻结参考结果。最佳Agent原子功能通过率61.9%，完整任务仅37.6%。",
+      "intro": "从真实操作录像重建应用机制",
+      "detail": "生成器实际探查原应用，维护功能覆盖账本，再冻结录像、执行Driver和真实参考结果。未见任务重新组合已展示功能，并验证关键操作的必要性。重建Agent只能看到录像与可见控件信息。",
+      "findings": "最佳Agent原子功能通过率61.9%，完整任务仅37.6%。",
+      "why_it_matters": "用最少真实演示恢复可执行世界机制，检验组合泛化。",
+      "published": "2026-12-30",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49163"
+        }
+      ],
+      "topics": [
+        "environments",
+        "data-synthesis",
+        "evaluation",
+        "coding",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "SWE-Steer：真实错误状态的配对恢复任务",
+      "summary": "从82次真实Coding Agent失败构造164项恢复任务，保留错误工件、工作区及轨迹。同状态下增加观测到的错误症状，模型恢复率提高27.4–43.8个百分点。无反馈时GPT-6.1 Sol仅恢复自身9.5%的失败。",
+      "intro": "真实错误状态的配对恢复任务",
+      "detail": "分别测量无反馈诊断与有反馈纠正，不提供隐藏测试源码或正确Patch。13种模型、六种Harness共13,940次Rollout；反馈最多减少57%中位Token。",
+      "findings": "无反馈时GPT-6.1 Sol仅恢复自身9.5%的失败。",
+      "why_it_matters": "从部分成功状态训练诊断、局部纠正和不破坏既有成果的能力。",
+      "published": "2026-12-31",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50907"
+        }
+      ],
+      "topics": [
+        "environments",
+        "training",
+        "evaluation",
+        "coding",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Verifier²：独立校准15个Agent Benchmark的评分器",
+      "summary": "审计Agent读取任务、测试、参考解和执行记录，再由第二模型复核。已知评分缺陷召回率从简短提示的51%提升至70%。三个榜单实测重评分改变0.7%–4.4%的结果。",
+      "intro": "独立校准15个Agent Benchmark的评分器",
+      "detail": "先用维护者已记录缺陷校准审计工具，再审核15个基准。模型判断的严重缺陷比例并不直接等于真实错误率；删除被标记任务的排名敏感性检验也可能缺乏统计功效。",
+      "findings": "三个榜单实测重评分改变0.7%–4.4%的结果。",
+      "why_it_matters": "建立独立的Verifier缺陷评测集和真实重评分闭环。",
+      "published": "2026-12-31",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50941"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "River-1-Base：2.66T极端稀疏开放基座",
+      "summary": "2.66T总参数、52.8B激活参数，使用15.42T Token和2,304张GB300训练。厂商报告57.3% MFU及百万Token上下文。四人团队披露Rust/CUDA训练栈及代码、科研留出Loss。",
+      "intro": "2.66T极端稀疏开放基座",
+      "detail": "每层1536个路由专家中选16个，结合Engram条件记忆及DS-mHC。完整权重约5.32TB；代码和科学偏重也伴随一般知识及多语言召回的权衡。",
+      "findings": "四人团队披露Rust/CUDA训练栈及代码、科研留出Loss。",
+      "why_it_matters": "研究稀疏架构、专业数据配比与计算效率的独立贡献。",
+      "published": "2026-12-31",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://river.ai/river-1-base"
+        }
+      ],
+      "topics": [
+        "training",
+        "product"
+      ]
+    },
+    {
+      "title": "Apodex Flash 1.0：原生科学发现基础模型",
+      "summary": "200B总参数、约7B激活的科研MoE正式开放API。公司称构建数百万个可执行科研环境，贯穿预训练、中训及后训练。公布的FrontierPhysics 4%及Terminal-Bench 4.1的43%来自RL前版本。",
+      "intro": "原生科学发现基础模型",
+      "detail": "TRACES评价工具使用、证据判断、假设比较及错误纠正。每百万输入/输出Token分别0.15/0.60美元，完整技术报告计划1月发布。",
+      "findings": "公布的FrontierPhysics 4%及Terminal-Bench 4.1的43%来自RL前版本。",
+      "why_it_matters": "探索科研环境Scaling是否可以从预训练开始形成可迁移实验能力。",
+      "published": "2027-01-01",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://www.prnewswire.com/news-releases/introducing-apodex-flash-1-0--the-first-foundation-model-of-2027--born-in-silicon-valley-and-built-for-scientific-discovery-302977212.html"
+        }
+      ],
+      "topics": [
+        "science",
+        "training",
+        "environments",
+        "product"
+      ]
+    },
+    {
+      "title": "ABForge：从科研论文学习消融实验设计",
+      "summary": "从80,327篇论文提取实验设计监督，生成者只见任务，审核者读取完整论文。Qwen3-8B经SFT和GRPO后，消融目标识别45.8升至59.2，实验设计51.8升至67.8。移除审核使后者下降10.3分。",
+      "intro": "从科研论文学习消融实验设计",
+      "detail": "Ablation-Eval含1000个专家标注实例；论文恢复基线、控制因素及实验协议，分别训练识别值得验证的目标与设计只改变目标因素的对照。",
+      "findings": "移除审核使后者下降10.3分。",
+      "why_it_matters": "让科研Agent学习怎样提出具有因果辨别力的实验。",
+      "published": "2026-12-31",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49973"
+        }
+      ],
+      "topics": [
+        "science",
+        "training",
+        "data-synthesis",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "DreamOne：只用自生成视频改善机器人动作",
+      "summary": "统一世界—动作模型生成未见任务的未来视频，并用自身视觉理解选择成功轨迹。仅使用筛选视频微调，不增加动作示范或实际交互。Cosmos3-Nano分布外任务成功率由5.0%升至38.3%。",
+      "intro": "只用自生成视频改善机器人动作",
+      "detail": "生成视频、评价视频及测试时微调构成迭代闭环；在模拟及Franka机器人操作任务中验证泛化。",
+      "findings": "Cosmos3-Nano分布外任务成功率由5.0%升至38.3%。",
+      "why_it_matters": "研究视频可验证性如何转化为动作模型学习收益。",
+      "published": "2026-12-31",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.51192"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "training",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "RoboITT：失败前预防与失败后恢复双重监督",
+      "summary": "在真实失败轨迹的两个节点恢复状态，分别生成预防和恢复纠正。训练屏蔽回放动作和局部缺陷，保留有效纠正段。五项真机任务平均成功率从14%经两轮升至84%。",
+      "intro": "失败前预防与失败后恢复双重监督",
+      "detail": "50项RoboTwin 2.0任务中Clean成功率70.68%升至83.28%，Random由43.74%升至57.14%。模拟由策略或程序接管，真机由策略或人接管。",
+      "findings": "五项真机任务平均成功率从14%经两轮升至84%。",
+      "why_it_matters": "比较错误前后的局部监督在防错与恢复上的独立价值。",
+      "published": "2026-12-31",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.51119"
+        }
+      ],
+      "topics": [
+        "training",
+        "environments",
+        "data-synthesis"
+      ]
+    },
+    {
+      "title": "OrgWorld：共享工作流程与组织局部规则分离",
+      "summary": "SERG维护可执行工作图及带适用范围的错误修复图。OrgWorld构造相同流程、不同组织规则的企业环境。三种模型相较最强普通或Few-shot基线提升4.2–15个百分点。",
+      "intro": "共享工作流程与组织局部规则分离",
+      "detail": "将流程状态转移与局部规则分开表示，利用真实错误反馈验证修复后再决定是否迁移到其他组织。",
+      "findings": "三种模型相较最强普通或Few-shot基线提升4.2–15个百分点。",
+      "why_it_matters": "构造反事实政策环境及作用域明确的持续学习任务。",
+      "published": "2026-12-31",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.51092"
+        }
+      ],
+      "topics": [
+        "work",
+        "environments",
+        "continual-learning"
+      ]
+    },
+    {
+      "title": "WebDevHorizon：真实产品功能的跨层交付",
+      "summary": "从24个公开仓库52次发布中恢复114项真实产品功能。以可执行检查覆盖前端、API、持久状态及浏览器流程。九个模型完整解决率13.16%–54.39%。",
+      "intro": "真实产品功能的跨层交付",
+      "detail": "从维护者历史恢复需求，人工验证环境及测试；目标与回归检查必须全部通过。",
+      "findings": "九个模型完整解决率13.16%–54.39%。",
+      "why_it_matters": "研究跨层状态依赖和真实需求完整性，而不只测局部修复。",
+      "published": "2026-12-31",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50184"
+        }
+      ],
+      "topics": [
+        "coding",
+        "environments",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Self-Critic RL：训练评价能力迁移至生成",
+      "summary": "同一个模型对原始及自动破坏的数学解答进行结构化Rubric评价。仅训练Critic、不对答案Token计算梯度，也可改善生成。Qwen3-1.7B在AIME 2024–2026由41.3%升至47.2%。",
+      "intro": "训练评价能力迁移至生成",
+      "detail": "在线训练可选择只优化批评任务或同时优化在策略答案；在多个留出竞赛数学集合观察迁移。",
+      "findings": "Qwen3-1.7B在AIME 2024–2026由41.3%升至47.2%。",
+      "why_it_matters": "研究评价能力与求解能力的共享表征及自监督训练。",
+      "published": "2026-12-31",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49345"
+        }
+      ],
+      "topics": [
+        "training",
+        "self-evolution",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "TokenWave CWE-Sweep：真实仓库安全修复数据集",
+      "summary": "新公开数据集以真实开源仓库构造多缺陷修复任务。重点检查缺陷变体修复及原功能回归，而非只检查单一目标。使用隔离执行环境和隐藏测试评价完整修复。",
+      "intro": "真实仓库安全修复数据集",
+      "detail": "真实代码作为Seed，按仓库组织任务及验证规则；本期记录公开数据集发布增量。",
+      "findings": "使用隔离执行环境和隐藏测试评价完整修复。",
+      "why_it_matters": "研究开放式缺陷修复的覆盖度和独立验证。",
+      "published": "2027-01-01",
+      "score": 96,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://huggingface.co/datasets/Tokenwave-AI/CWE-Sweep"
+        }
+      ],
+      "topics": [
+        "coding",
+        "data-synthesis",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "CausalMix：语义先验与实验数据联合发现因果图",
+      "summary": "在31个因果图上分别改变变量语义和数值证据。GPT-6-Astra加入样本后平均有向边F1由53.32%升至62.63%。机制改变但变量名不变时，仅恢复52.13%的新边。",
+      "intro": "语义先验与实验数据联合发现因果图",
+      "detail": "可控制标签、样本预算、干预及机制改变；大图受到上下文限制。本期为HF新收录。",
+      "findings": "机制改变但变量名不变时，仅恢复52.13%的新边。",
+      "why_it_matters": "用反事实机制变化训练科研Agent修订错误先验。",
+      "published": "2026-12-29",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.47348"
+        }
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "environments"
+      ]
+    },
+    {
+      "title": "RepairBench：工业调度的局部状态修复",
+      "summary": "十个柔性车间构造145项任务，每项含50–300条自然语言工厂规则。LLM生成局部重调度选择器，CP-SAT在其余约束保持下求解。修复率88%对73%，共同成功任务中中位耗时3.8秒对27.9秒。",
+      "intro": "工业调度的局部状态修复",
+      "detail": "将规则映射至求解器模板并固定选择器；以规则检查器作为可行性评价。",
+      "findings": "修复率88%对73%，共同成功任务中中位耗时3.8秒对27.9秒。",
+      "why_it_matters": "研究专业执行工具与局部状态恢复的结合。",
+      "published": "2026-12-31",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50905"
+        }
+      ],
+      "topics": [
+        "work",
+        "environments",
+        "tool-use",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "SingGuard-RSI：策略与监督模型快慢共同进化",
+      "summary": "4B监督模型根据Harness选择的适用策略并行评价轨迹。快速循环冻结权重优化策略池，慢速循环固定Harness更新模型。五轮后Agent安全宏F1由79.58%升至81.08%。",
+      "intro": "策略与监督模型快慢共同进化",
+      "detail": "内容安全F1也由86.60%升至89.62%，动态策略遵循使用独立DPA-Bench评价。",
+      "findings": "五轮后Agent安全宏F1由79.58%升至81.08%。",
+      "why_it_matters": "研究监督器的策略与权重进化是否保持独立迁移收益。",
+      "published": "2026-12-31",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49854"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "safety"
+      ]
+    },
+    {
+      "title": "Grok 5 Beta：1.8T循环模型与3.6T训练增量",
+      "summary": "Grok 5进入有限Beta，使用1.8T循环基座。负责人披露3.6T模型预训练约完成35%，预计周期18天。后续补充说明其NLL尚未超过1.8T模型。",
+      "intro": "1.8T循环模型与3.6T训练增量",
+      "detail": "与12月26日已报道的训练计划不同，本期保留实际Beta和新训练进度。",
+      "findings": "后续补充说明其NLL尚未超过1.8T模型。",
+      "why_it_matters": "跟踪循环计算架构、蒸馏及训练效率。",
+      "published": "2027-01-01",
+      "score": 95,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://teslanorth.com/2027/01/01/spacex-grok-3-6t-training-progress/"
+        }
+      ],
+      "topics": [
+        "training",
+        "product"
+      ]
+    },
+    {
+      "title": "The Value of Feedback：自适应抽样测量模型退化",
+      "summary": "研究新旧模型在同一问题上的成功率下降，而非用平均增益掩盖退化。允许一轮反馈后可集中抽样罕见退化案例。两批估计器模拟实验平均RMSE比均衡抽样低17.2%。",
+      "intro": "自适应抽样测量模型退化",
+      "detail": "将罕见成功转失败事件的频率与估计所需调用次数联系；精度要求较高时预先固定抽样成本可能持续增长。",
+      "findings": "两批估计器模拟实验平均RMSE比均衡抽样低17.2%。",
+      "why_it_matters": "研究RSI候选更新的动态回归验证预算。",
+      "published": "2026-12-31",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49212"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "Anthropic与OpenAI披露个人数据处理问题",
+      "summary": "Anthropic披露部分Claude标题及位置数据被意外传给反欺诈供应商，宣布审计数据及供应商关系。OpenAI亦披露一项数据上传故障并禁用相关功能。两起事件说明实际数据流必须与用户授权及产品设置一致。",
+      "intro": "Anthropic与OpenAI披露个人数据处理问题",
+      "detail": "Anthropic正与供应商处理受影响数据；OpenAI表示故障上传数据未被使用。补充来源：https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude",
+      "findings": "两起事件说明实际数据流必须与用户授权及产品设置一致。",
+      "why_it_matters": "研究数据最小化、第三方审计及长期Agent记忆治理。",
+      "published": "2027-01-01",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/"
+        },
+        {
+          "name": "补充报道",
+          "url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude"
+        }
+      ],
+      "topics": [
+        "personal",
+        "safety",
+        "product"
+      ]
+    }
+  ]
+}

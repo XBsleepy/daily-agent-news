@@ -1,0 +1,287 @@
+{
+  "date": "2027-01-02",
+  "field": "field-2",
+  "items": [
+    {
+      "title": "PersonalOSWorld：真实电脑中的跨会话个人助手",
+      "summary": "46个持续个人世界包含约一年跨应用历史，构造102项、每项4–8次会话的任务。Agent在真实GUI中处理需求变化和授权。最强系统子任务通过率64.7%，完整通过率仅24.5%。",
+      "intro": "真实电脑中的跨会话个人助手",
+      "detail": "12种以上相互关联的桌面和网页应用；用户模拟器支持澄清、所有者暂时不可用和规则约束。评测同时检查进度及实际履约。",
+      "findings": "最强系统子任务通过率64.7%，完整通过率仅24.5%。",
+      "why_it_matters": "构建连续生活环境，将长期记忆与真实执行联合训练。",
+      "published": "2026-12-31",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.51073"
+        }
+      ],
+      "topics": [
+        "personal",
+        "environments",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "ICME：限制反馈信息量的记忆进化",
+      "summary": "冻结执行模型和检索器，训练记忆编辑器评价每次修改对整个记忆库的影响。限制反复使用评测任务所泄露的反馈信息。Qwen3-14B在未见ALFWorld及ScienceWorld比Auto-Dreamer提高3.9及5.9个百分点。",
+      "intro": "限制反馈信息量的记忆进化",
+      "detail": "采用有限比特反馈训练编辑器；训练后无需评测反馈即可更新新记忆库。将反馈容量与最终性能高估的理论界联系起来。",
+      "findings": "Qwen3-14B在未见ALFWorld及ScienceWorld比Auto-Dreamer提高3.9及5.9个百分点。",
+      "why_it_matters": "研究记忆编辑及Harness进化的评价集过拟合。",
+      "published": "2026-12-31",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49604"
+        }
+      ],
+      "topics": [
+        "memory",
+        "self-evolution",
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "TCAL：相关记忆不等于适用记忆",
+      "summary": "利用中间层分类七种语用角色，区分所有者、参与者和已撤销偏好。通过反事实训练学习记忆适用性。Qwen3.5-27B在BenchPreS错误使用率由76.5%降至2.8%。",
+      "intro": "相关记忆不等于适用记忆",
+      "detail": "保持原检索排序，增加中间层分支及偏好撤销核验器；四项基准9076个任务中平均表现改善。",
+      "findings": "Qwen3.5-27B在BenchPreS错误使用率由76.5%降至2.8%。",
+      "why_it_matters": "在长期记忆训练中分离相关性和行动适用性。",
+      "published": "2026-12-31",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50226"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "training"
+      ]
+    },
+    {
+      "title": "MiniMe：个性化集中于移动任务第一步",
+      "summary": "真实Android日志显示4B模型的个性化差距主要集中在第一个动作。阶段门控只在起始步骤注入个人证据，其余步骤共享通用策略。AndroidIntent用户宏平均累计成功率50.95，单步724个提示Token。",
+      "intro": "个性化集中于移动任务第一步",
+      "detail": "将真实日志反向改写成含糊请求及显式个人证据；相较检索方案每步快5.4倍，且换成他人历史后收益消失。",
+      "findings": "AndroidIntent用户宏平均累计成功率50.95，单步724个提示Token。",
+      "why_it_matters": "按执行阶段分配个性化记忆和模型计算。",
+      "published": "2026-12-31",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49894"
+        }
+      ],
+      "topics": [
+        "personal",
+        "memory",
+        "training"
+      ]
+    },
+    {
+      "title": "SuperMem：原生全模态双层超图记忆",
+      "summary": "一层超边绑定文本与原生音视频图像，二层超边组织事件。检索返回完整原始媒体，保守合并重复信息和版本更新。九项评测、三个冻结模型平均超过最强对照9.5分。",
+      "intro": "原生全模态双层超图记忆",
+      "detail": "使用跨模态独立相似度门槛避免单一模态主导召回，合并时不删除原始单元。",
+      "findings": "九项评测、三个冻结模型平均超过最强对照9.5分。",
+      "why_it_matters": "研究低成本跨模态证据追溯和时间版本维护。",
+      "published": "2026-12-31",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.51000"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "framework"
+      ]
+    },
+    {
+      "title": "EasyMem：小模型记忆的确定性模块设计",
+      "summary": "五种复杂记忆系统在50组对照中39组不如原始对话检索。EasyMem保留逐字记录，将检索控制、时间对齐和形式验证交给确定性模块。十组配置较原始检索提升2.2–13.2个百分点。",
+      "intro": "小模型记忆的确定性模块设计",
+      "detail": "端到端Qwen3-4B在LoCoMo和LongMemEval-S达81.3%及74.6%。轻量语义路由负责需要模型判断的部分。",
+      "findings": "十组配置较原始检索提升2.2–13.2个百分点。",
+      "why_it_matters": "根据模型能力选择记忆架构而非盲目增加生成步骤。",
+      "published": "2026-12-31",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50633"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "framework"
+      ]
+    },
+    {
+      "title": "Learning What to Improve：从群体活动学习改进目标",
+      "summary": "群体Agent的能力缺口可能分散在多人对话中。系统从活动与反馈学习可修订的缺口定义，并决定是否接纳修改。四种检测模型在合成和生产数据的平均召回率分别提高14.8%及38.2%。",
+      "intro": "从群体活动学习改进目标",
+      "detail": "使用Insight Extractor和Refiner归纳跨会话信号，并通过更新策略控制定义演化。生产数据仅有弱监督。",
+      "findings": "四种检测模型在合成和生产数据的平均召回率分别提高14.8%及38.2%。",
+      "why_it_matters": "让自进化系统学习发现需要改进什么，而非依赖固定奖励。",
+      "published": "2026-12-31",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50973"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "work",
+        "continual-learning"
+      ]
+    },
+    {
+      "title": "Chorus：主动会议助手将建议生成与执行时机分离",
+      "summary": "四个专业Agent共享会议工作区，使用Plan-and-Pace决定立即执行、推迟、合并或丢弃建议。用户实验显示角色边界更清楚。九人时机研究中，带Pacing的干预更常被评价为相关且适时。",
+      "intro": "主动会议助手将建议生成与执行时机分离",
+      "detail": "先以12人形成性研究确定协作目标，再用12人与9人研究检验角色与节奏。",
+      "findings": "九人时机研究中，带Pacing的干预更常被评价为相关且适时。",
+      "why_it_matters": "主动帮助的时机应作为独立于内容质量的学习目标。",
+      "published": "2026-12-31",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49926"
+        }
+      ],
+      "topics": [
+        "personal",
+        "work",
+        "framework"
+      ]
+    },
+    {
+      "title": "ClawDojo：真实Personal Agent的可编程防御评测",
+      "summary": "在未修改的个人Agent中运行防御代码，区分预置内容、模拟状态和真实沙箱执行。分别评价任务完成与攻击是否成功。五种模型11个配置显示逐调用策略约束的正常任务效用成本差异明显。",
+      "intro": "真实Personal Agent的可编程防御评测",
+      "detail": "模拟和原生执行对照用于检验环境评价一致性；正常任务另行测量效用。",
+      "findings": "五种模型11个配置显示逐调用策略约束的正常任务效用成本差异明显。",
+      "why_it_matters": "将权限与正常任务履约共同纳入长期环境评价。",
+      "published": "2026-12-31",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50412"
+        }
+      ],
+      "topics": [
+        "personal",
+        "environments",
+        "safety",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Memory Decision Instability：记忆压缩不保证行为稳定",
+      "summary": "固定任务和标签，比较原始记忆及整理后记忆。两者Hit@3均为87.06%，总体准确率近似不变。跨条件决策分歧仍比同条件重复多5.24个百分点。",
+      "intro": "记忆压缩不保证行为稳定",
+      "detail": "通过交叉控制区分证据身份变化和表示变化；脆弱实例在更换消费模型和检索器后仍重复出现。",
+      "findings": "跨条件决策分歧仍比同条件重复多5.24个百分点。",
+      "why_it_matters": "用逐任务行为一致性评价记忆压缩与长期更新。",
+      "published": "2026-12-31",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49782"
+        }
+      ],
+      "topics": [
+        "memory",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.1.3：独立专业Agent与本地语音",
+      "summary": "稳定版新增13种可添加的专业Agent及独立会话配置。默认本地TinyASR，支持自然语言自动化配置和集中收件箱。新增Agent的预置自动化默认暂停。",
+      "intro": "独立专业Agent与本地语音",
+      "detail": "本次合并此前多个Canary的功能，保留稳定版及独立Agent市场的新增里程碑。",
+      "findings": "新增Agent的预置自动化默认暂停。",
+      "why_it_matters": "研究多Agent个人记忆隔离、共享和端云协作。",
+      "published": "2027-01-01",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "OpenClaw 2027 Beta：共享历史与持续个人知识",
+      "summary": "新Beta支持从全部历史会话持续学习知识，并实验性共享分支Transcript。支持归档会话搜索及运行任务调整。归档聊天时暂停相关临时自动化。",
+      "intro": "共享历史与持续个人知识",
+      "detail": "共享历史不等于共享未来执行状态，Transcript v2仍为实验功能。",
+      "findings": "归档聊天时暂停相关临时自动化。",
+      "why_it_matters": "研究分支感知记忆及任务生命周期一致性。",
+      "published": "2027-01-01",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2027.1.1-beta.1"
+        }
+      ],
+      "topics": [
+        "memory",
+        "personal",
+        "deployment",
+        "product"
+      ]
+    },
+    {
+      "title": "Anthropic与OpenAI披露个人数据处理问题",
+      "summary": "Anthropic披露部分Claude标题及位置数据被意外传给反欺诈供应商，宣布审计数据及供应商关系。OpenAI亦披露一项数据上传故障并禁用相关功能。两起事件说明实际数据流必须与用户授权及产品设置一致。",
+      "intro": "Anthropic与OpenAI披露个人数据处理问题",
+      "detail": "Anthropic正与供应商处理受影响数据；OpenAI表示故障上传数据未被使用。补充来源：https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude",
+      "findings": "两起事件说明实际数据流必须与用户授权及产品设置一致。",
+      "why_it_matters": "研究数据最小化、第三方审计及长期Agent记忆治理。",
+      "published": "2027-01-01",
+      "score": 93,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/"
+        },
+        {
+          "name": "补充报道",
+          "url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude"
+        }
+      ],
+      "topics": [
+        "personal",
+        "safety",
+        "product"
+      ]
+    }
+  ]
+}

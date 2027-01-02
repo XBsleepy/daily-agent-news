@@ -1,0 +1,345 @@
+{
+  "date": "2027-01-02",
+  "field": "field-4",
+  "items": [
+    {
+      "title": "Robust-RSI：模型分数增长不等于训练程序自我纠错",
+      "summary": "116个可执行环境覆盖SFT、DPO、GRPO及在策略蒸馏。增加试验预算使留出成绩提高14.9分，却让错误修复率从89.5%降至75.3%。超过半数最终未修复错误曾在早期试验被修复。",
+      "intro": "模型分数增长不等于训练程序自我纠错",
+      "detail": "独立跟踪训练代码错误及模型性能；在十个注入缺陷的训练管线中比较不同试验预算，记录已修复缺陷被后续搜索重新引入的现象。",
+      "findings": "超过半数最终未修复错误曾在早期试验被修复。",
+      "why_it_matters": "训练程序正确性和模型性能应作为独立目标，研究跨代缺陷回归测试。",
+      "published": "2026-12-31",
+      "score": 100,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50976"
+        }
+      ],
+      "topics": [
+        "training",
+        "self-evolution",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Verifier²：独立校准15个Agent Benchmark的评分器",
+      "summary": "审计Agent读取任务、测试、参考解和执行记录，再由第二模型复核。已知评分缺陷召回率从简短提示的51%提升至70%。三个榜单实测重评分改变0.7%–4.4%的结果。",
+      "intro": "独立校准15个Agent Benchmark的评分器",
+      "detail": "先用维护者已记录缺陷校准审计工具，再审核15个基准。模型判断的严重缺陷比例并不直接等于真实错误率；删除被标记任务的排名敏感性检验也可能缺乏统计功效。",
+      "findings": "三个榜单实测重评分改变0.7%–4.4%的结果。",
+      "why_it_matters": "建立独立的Verifier缺陷评测集和真实重评分闭环。",
+      "published": "2026-12-31",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50941"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "Apodex Flash 1.0：原生科学发现基础模型",
+      "summary": "200B总参数、约7B激活的科研MoE正式开放API。公司称构建数百万个可执行科研环境，贯穿预训练、中训及后训练。公布的FrontierPhysics 4%及Terminal-Bench 4.1的43%来自RL前版本。",
+      "intro": "原生科学发现基础模型",
+      "detail": "TRACES评价工具使用、证据判断、假设比较及错误纠正。每百万输入/输出Token分别0.15/0.60美元，完整技术报告计划1月发布。",
+      "findings": "公布的FrontierPhysics 4%及Terminal-Bench 4.1的43%来自RL前版本。",
+      "why_it_matters": "探索科研环境Scaling是否可以从预训练开始形成可迁移实验能力。",
+      "published": "2027-01-01",
+      "score": 99,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://www.prnewswire.com/news-releases/introducing-apodex-flash-1-0--the-first-foundation-model-of-2027--born-in-silicon-valley-and-built-for-scientific-discovery-302977212.html"
+        }
+      ],
+      "topics": [
+        "science",
+        "training",
+        "environments",
+        "product"
+      ]
+    },
+    {
+      "title": "ABForge：从科研论文学习消融实验设计",
+      "summary": "从80,327篇论文提取实验设计监督，生成者只见任务，审核者读取完整论文。Qwen3-8B经SFT和GRPO后，消融目标识别45.8升至59.2，实验设计51.8升至67.8。移除审核使后者下降10.3分。",
+      "intro": "从科研论文学习消融实验设计",
+      "detail": "Ablation-Eval含1000个专家标注实例；论文恢复基线、控制因素及实验协议，分别训练识别值得验证的目标与设计只改变目标因素的对照。",
+      "findings": "移除审核使后者下降10.3分。",
+      "why_it_matters": "让科研Agent学习怎样提出具有因果辨别力的实验。",
+      "published": "2026-12-31",
+      "score": 99,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49973"
+        }
+      ],
+      "topics": [
+        "science",
+        "training",
+        "data-synthesis",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Physical RSI Gym：具身自进化的持续收益评价",
+      "summary": "统一七种具身RSI方法和三项机器人Benchmark。66.7%的多次更新轨迹出现性能退化，跨任务遗忘为过拟合的2.6倍。83%的正迁移案例在适应期间初始优势缩小。",
+      "intro": "具身自进化的持续收益评价",
+      "detail": "将执行基础设施与原生改进逻辑解耦，分别评价初始迁移、后续学习、能力保持和进化稳定性。",
+      "findings": "83%的正迁移案例在适应期间初始优势缩小。",
+      "why_it_matters": "区分一次性任务改进与真正持续能力积累。",
+      "published": "2026-12-31",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50975"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "continual-learning",
+        "evaluation",
+        "benchmark"
+      ]
+    },
+    {
+      "title": "ICME：限制反馈信息量的记忆进化",
+      "summary": "冻结执行模型和检索器，训练记忆编辑器评价每次修改对整个记忆库的影响。限制反复使用评测任务所泄露的反馈信息。Qwen3-14B在未见ALFWorld及ScienceWorld比Auto-Dreamer提高3.9及5.9个百分点。",
+      "intro": "限制反馈信息量的记忆进化",
+      "detail": "采用有限比特反馈训练编辑器；训练后无需评测反馈即可更新新记忆库。将反馈容量与最终性能高估的理论界联系起来。",
+      "findings": "Qwen3-14B在未见ALFWorld及ScienceWorld比Auto-Dreamer提高3.9及5.9个百分点。",
+      "why_it_matters": "研究记忆编辑及Harness进化的评价集过拟合。",
+      "published": "2026-12-31",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49604"
+        }
+      ],
+      "topics": [
+        "memory",
+        "self-evolution",
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "DreamOne：只用自生成视频改善机器人动作",
+      "summary": "统一世界—动作模型生成未见任务的未来视频，并用自身视觉理解选择成功轨迹。仅使用筛选视频微调，不增加动作示范或实际交互。Cosmos3-Nano分布外任务成功率由5.0%升至38.3%。",
+      "intro": "只用自生成视频改善机器人动作",
+      "detail": "生成视频、评价视频及测试时微调构成迭代闭环；在模拟及Franka机器人操作任务中验证泛化。",
+      "findings": "Cosmos3-Nano分布外任务成功率由5.0%升至38.3%。",
+      "why_it_matters": "研究视频可验证性如何转化为动作模型学习收益。",
+      "published": "2026-12-31",
+      "score": 98,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.51192"
+        }
+      ],
+      "topics": [
+        "data-synthesis",
+        "training",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "EvoCost：以真实推理成本为目标的Harness进化",
+      "summary": "根据执行依赖和真实结果识别可跳过、合并或批处理的交互。将节省策略写入Harness并验证性能。12种配置全部降低成本，平均22.7%，其中10种保持或改善成绩。",
+      "intro": "以真实推理成本为目标的Harness进化",
+      "detail": "依据任务执行历史发现机会，保留满足分阶段性能条件的更新。优化的是产生交互的行为，而不是仅压缩上下文。",
+      "findings": "12种配置全部降低成本，平均22.7%，其中10种保持或改善成绩。",
+      "why_it_matters": "将未来使用成本与改进成本纳入RSI优化。",
+      "published": "2026-12-31",
+      "score": 97,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50163"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "tool-use",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Learning What to Improve：从群体活动学习改进目标",
+      "summary": "群体Agent的能力缺口可能分散在多人对话中。系统从活动与反馈学习可修订的缺口定义，并决定是否接纳修改。四种检测模型在合成和生产数据的平均召回率分别提高14.8%及38.2%。",
+      "intro": "从群体活动学习改进目标",
+      "detail": "使用Insight Extractor和Refiner归纳跨会话信号，并通过更新策略控制定义演化。生产数据仅有弱监督。",
+      "findings": "四种检测模型在合成和生产数据的平均召回率分别提高14.8%及38.2%。",
+      "why_it_matters": "让自进化系统学习发现需要改进什么，而非依赖固定奖励。",
+      "published": "2026-12-31",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.50973"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "work",
+        "continual-learning"
+      ]
+    },
+    {
+      "title": "Self-Critic RL：训练评价能力迁移至生成",
+      "summary": "同一个模型对原始及自动破坏的数学解答进行结构化Rubric评价。仅训练Critic、不对答案Token计算梯度，也可改善生成。Qwen3-1.7B在AIME 2024–2026由41.3%升至47.2%。",
+      "intro": "训练评价能力迁移至生成",
+      "detail": "在线训练可选择只优化批评任务或同时优化在策略答案；在多个留出竞赛数学集合观察迁移。",
+      "findings": "Qwen3-1.7B在AIME 2024–2026由41.3%升至47.2%。",
+      "why_it_matters": "研究评价能力与求解能力的共享表征及自监督训练。",
+      "published": "2026-12-31",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49345"
+        }
+      ],
+      "topics": [
+        "training",
+        "self-evolution",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "MetaEnv：从适应经验构造Agent原生接口",
+      "summary": "从人机能力差异归纳通用适配原则，并检索相似环境的局部经验。结合新环境探索自动构造专属Adapter。多类真实场景评测超过论文所列基线。",
+      "intro": "从适应经验构造Agent原生接口",
+      "detail": "将世界接口本身作为优化对象，而非仅训练模型适应既有GUI。1月1日HF收录补读。",
+      "findings": "多类真实场景评测超过论文所列基线。",
+      "why_it_matters": "评价接口改变后真实任务能力与跨环境迁移收益。",
+      "published": "2026-12-23",
+      "score": 96,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.39189"
+        }
+      ],
+      "topics": [
+        "environments",
+        "tool-use",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "CausalMix：语义先验与实验数据联合发现因果图",
+      "summary": "在31个因果图上分别改变变量语义和数值证据。GPT-6-Astra加入样本后平均有向边F1由53.32%升至62.63%。机制改变但变量名不变时，仅恢复52.13%的新边。",
+      "intro": "语义先验与实验数据联合发现因果图",
+      "detail": "可控制标签、样本预算、干预及机制改变；大图受到上下文限制。本期为HF新收录。",
+      "findings": "机制改变但变量名不变时，仅恢复52.13%的新边。",
+      "why_it_matters": "用反事实机制变化训练科研Agent修订错误先验。",
+      "published": "2026-12-29",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.47348"
+        }
+      ],
+      "topics": [
+        "science",
+        "evaluation",
+        "environments"
+      ]
+    },
+    {
+      "title": "SingGuard-RSI：策略与监督模型快慢共同进化",
+      "summary": "4B监督模型根据Harness选择的适用策略并行评价轨迹。快速循环冻结权重优化策略池，慢速循环固定Harness更新模型。五轮后Agent安全宏F1由79.58%升至81.08%。",
+      "intro": "策略与监督模型快慢共同进化",
+      "detail": "内容安全F1也由86.60%升至89.62%，动态策略遵循使用独立DPA-Bench评价。",
+      "findings": "五轮后Agent安全宏F1由79.58%升至81.08%。",
+      "why_it_matters": "研究监督器的策略与权重进化是否保持独立迁移收益。",
+      "published": "2026-12-31",
+      "score": 95,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49854"
+        }
+      ],
+      "topics": [
+        "self-evolution",
+        "training",
+        "safety"
+      ]
+    },
+    {
+      "title": "Memory Decision Instability：记忆压缩不保证行为稳定",
+      "summary": "固定任务和标签，比较原始记忆及整理后记忆。两者Hit@3均为87.06%，总体准确率近似不变。跨条件决策分歧仍比同条件重复多5.24个百分点。",
+      "intro": "记忆压缩不保证行为稳定",
+      "detail": "通过交叉控制区分证据身份变化和表示变化；脆弱实例在更换消费模型和检索器后仍重复出现。",
+      "findings": "跨条件决策分歧仍比同条件重复多5.24个百分点。",
+      "why_it_matters": "用逐任务行为一致性评价记忆压缩与长期更新。",
+      "published": "2026-12-31",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49782"
+        }
+      ],
+      "topics": [
+        "memory",
+        "evaluation",
+        "personal"
+      ]
+    },
+    {
+      "title": "The Value of Feedback：自适应抽样测量模型退化",
+      "summary": "研究新旧模型在同一问题上的成功率下降，而非用平均增益掩盖退化。允许一轮反馈后可集中抽样罕见退化案例。两批估计器模拟实验平均RMSE比均衡抽样低17.2%。",
+      "intro": "自适应抽样测量模型退化",
+      "detail": "将罕见成功转失败事件的频率与估计所需调用次数联系；精度要求较高时预先固定抽样成本可能持续增长。",
+      "findings": "两批估计器模拟实验平均RMSE比均衡抽样低17.2%。",
+      "why_it_matters": "研究RSI候选更新的动态回归验证预算。",
+      "published": "2026-12-31",
+      "score": 94,
+      "sources": [
+        {
+          "name": "论文",
+          "url": "https://arxiv.org/abs/2612.49212"
+        }
+      ],
+      "topics": [
+        "evaluation",
+        "self-evolution"
+      ]
+    },
+    {
+      "title": "Hermes Agent v1.1.3：独立专业Agent与本地语音",
+      "summary": "稳定版新增13种可添加的专业Agent及独立会话配置。默认本地TinyASR，支持自然语言自动化配置和集中收件箱。新增Agent的预置自动化默认暂停。",
+      "intro": "独立专业Agent与本地语音",
+      "detail": "本次合并此前多个Canary的功能，保留稳定版及独立Agent市场的新增里程碑。",
+      "findings": "新增Agent的预置自动化默认暂停。",
+      "why_it_matters": "研究多Agent个人记忆隔离、共享和端云协作。",
+      "published": "2027-01-01",
+      "score": 94,
+      "sources": [
+        {
+          "name": "原始来源",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3"
+        }
+      ],
+      "topics": [
+        "personal",
+        "deployment",
+        "product"
+      ]
+    }
+  ]
+}
